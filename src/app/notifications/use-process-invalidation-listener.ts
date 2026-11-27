@@ -14,6 +14,7 @@ import {
     invalidateProcessExecutionsLists,
     invalidateProcessExecutionSteps,
     isProcessExecutionUpdateNotification,
+    isProcessStepUpdateNotification,
 } from 'shared/api/monitor-api';
 
 import { useAppDispatch } from '../store/hooks';
@@ -28,6 +29,9 @@ export const useProcessInvalidationsListener = () => {
                 invalidateProcessExecutionsLists(dispatch);
                 if (eventData.headers?.processExecutionId) {
                     invalidateProcessExecution(dispatch, eventData.headers.processExecutionId);
+                }
+            } else if (isProcessStepUpdateNotification(eventData)) {
+                if (eventData.headers?.processExecutionId) {
                     invalidateProcessExecutionSteps(dispatch, eventData.headers.processExecutionId);
                     invalidateProcessExecutionReports(dispatch, eventData.headers.processExecutionId);
                     invalidateProcessExecutionReportsSeverities(dispatch, eventData.headers.processExecutionId);

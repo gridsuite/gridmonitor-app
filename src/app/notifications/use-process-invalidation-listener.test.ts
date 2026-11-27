@@ -78,7 +78,7 @@ describe('useProcessInvalidationListener', () => {
         expect(invalidateProcessExecutionsLists).toHaveBeenCalledTimes(1);
     });
 
-    it('invalidates process execution and steps when receiving a matching update type and executionId', () => {
+    it('invalidates a process execution when receiving an execution update with executionId', () => {
         const { wrapper } = createTestContext();
 
         renderHook(() => useProcessInvalidationsListener(), { wrapper });
@@ -95,8 +95,32 @@ describe('useProcessInvalidationListener', () => {
             }),
         } as MessageEvent);
 
-        expect(invalidateProcessExecution).toHaveBeenCalledTimes(2);
-        expect(invalidateProcessExecutionSteps).toHaveBeenCalledTimes(2);
+        expect(invalidateProcessExecution).toHaveBeenNthCalledWith(1, expect.anything(), 'execution-1');
+        expect(invalidateProcessExecution).toHaveBeenNthCalledWith(2, expect.anything(), 'execution-2');
+        expect(invalidateProcessExecutionSteps).not.toHaveBeenCalled();
+        expect(invalidateProcessExecutionReports).not.toHaveBeenCalled();
+        expect(invalidateProcessExecutionReportsSeverities).not.toHaveBeenCalled();
+    });
+
+    it('invalidates process steps and reports when receiving a step update with executionId', () => {
+        const { wrapper } = createTestContext();
+
+        renderHook(() => useProcessInvalidationsListener(), { wrapper });
+
+        listenerCallbackMessage?.({
+            data: JSON.stringify({
+                headers: { updateType: 'PROCESS_EXECUTION_STEPS_UPDATED', processExecutionId: 'execution-1' },
+            }),
+        } as MessageEvent);
+
+        listenerCallbackMessage?.({
+            data: JSON.stringify({
+                headers: { updateType: 'PROCESS_EXECUTION_STEPS_UPDATED', processExecutionId: 'execution-2' },
+            }),
+        } as MessageEvent);
+
+        expect(invalidateProcessExecutionSteps).toHaveBeenNthCalledWith(1, expect.anything(), 'execution-1');
+        expect(invalidateProcessExecutionSteps).toHaveBeenNthCalledWith(2, expect.anything(), 'execution-2');
 
         expect(invalidateProcessExecutionReports).toHaveBeenNthCalledWith(1, expect.anything(), 'execution-1');
         expect(invalidateProcessExecutionReports).toHaveBeenNthCalledWith(2, expect.anything(), 'execution-2');
@@ -111,6 +135,7 @@ describe('useProcessInvalidationListener', () => {
             expect.anything(),
             'execution-2'
         );
+        expect(invalidateProcessExecution).not.toHaveBeenCalled();
     });
 
     it('does nothing when updateType is not matching', () => {
