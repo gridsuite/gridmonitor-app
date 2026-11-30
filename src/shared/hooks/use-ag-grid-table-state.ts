@@ -21,7 +21,6 @@ type UseAgGridTableStateArgs = {
 export function useAgGridTableState({ gridRef, tableSort, tableFilters, sortStore, tab }: UseAgGridTableStateArgs) {
     const sortState = tableSort?.[sortStore]?.[tab];
     const filters = tableFilters?.[sortStore]?.[tab];
-    console.log('SORT STATE', sortState);
     const onGridReady = useCallback(
         ({ api }: { api: GridApi }) => {
             api.applyColumnState({ state: sortState ?? [], defaultState: { sort: null } });
