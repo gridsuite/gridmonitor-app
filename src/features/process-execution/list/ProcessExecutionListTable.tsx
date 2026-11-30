@@ -49,7 +49,6 @@ export function ProcessExecutionListTable({ executions }: Readonly<ProcessExecut
     const tableSort = useAppSelector((state) => state.processExecutionList.tableSort);
     const tableFilters = useAppSelector((state) => state.processExecutionList.tableFilters);
 
-    console.log('FILTRE', tableFilters);
     const { onGridReady } = useAgGridTableState({
         gridRef,
         tableSort,
