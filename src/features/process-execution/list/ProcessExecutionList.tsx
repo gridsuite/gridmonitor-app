@@ -11,7 +11,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { ProcessExecutionListAlert } from './ProcessExecutionListAlert';
 import { ProcessExecutionListTable } from './ProcessExecutionListTable';
 import { useProcessExecutionList } from './hooks/use-process-execution-list';
-import { ProcessExecutionListProvider } from './process-execution-list-provider';
+import { ProcessExecutionListProvider } from './ProcessExecutionListProvider';
 
 export function ProcessExecutionList() {
     const intl = useIntl();

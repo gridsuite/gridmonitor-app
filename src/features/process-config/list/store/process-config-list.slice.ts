@@ -6,14 +6,12 @@
  */
 
 import { createSlice } from '@reduxjs/toolkit';
-import { SortWay, TableColumnFilter, TableSort } from '@gridsuite/commons-ui';
+import { SortWay } from '@gridsuite/commons-ui';
 import { tableStateReducers } from '../../../../shared/lib/aggrid-table-state/table-state.reducers';
 import { PROCESS_CONFIG_ACTIVE, PROCESS_CONFIG_HISTORY, PROCESS_CONFIG_LIST } from './process-config-list.constants';
+import { TableState } from '../../../../shared/lib/aggrid-table-state/table-state.type';
 
-export interface ProcessConfigListState {
-    tableSort: TableSort;
-    tableFilters: TableColumnFilter;
-}
+export interface ProcessConfigListState extends TableState {}
 
 const initialState: ProcessConfigListState = {
     tableSort: {
