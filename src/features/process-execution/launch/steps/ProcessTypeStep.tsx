@@ -27,7 +27,7 @@ export function ProcessTypeStep({ control }: Readonly<{ control: any }>) {
                 render={({ field }) => (
                     <FormControlLabel
                         control={<Checkbox {...field} checked={field.value} />}
-                        label={intl.formatMessage({ id: 'activateDebugMode' })}
+                        label={intl.formatMessage({ id: 'process.execution.run.debugModeCheckbox' })}
                     />
                 )}
             />

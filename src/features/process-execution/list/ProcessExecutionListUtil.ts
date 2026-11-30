@@ -217,7 +217,6 @@ export const processExecutionListColumnsDefinition = (
 
         // Process details
         makeAgGridCustomHeaderColumn({
-            headerName: intl.formatMessage({ id: 'ProcessShowDetails' }),
             colId: 'ProcessShowDetails',
             field: 'ProcessShowDetails',
             minWidth: 72,

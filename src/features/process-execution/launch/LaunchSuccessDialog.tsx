@@ -25,7 +25,7 @@ export function LaunchSuccessDialog({
     const intl = useIntl();
     const navigate = useNavigate();
     const path = APP_PATHS.process.stepInfos(executionId);
-    const title = intl.formatMessage({ id: 'analysisLaunched' });
+    const title = intl.formatMessage({ id: 'process.execution.run.started.title' });
 
     const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
         const isModifiedClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
@@ -60,7 +60,7 @@ export function LaunchSuccessDialog({
                     sx={{ color: 'primary.main' }}
                     underline="hover"
                 >
-                    <FormattedMessage id="followExecution" />
+                    <FormattedMessage id="process.execution.run.started.followExecution" />
                 </Link>
             </Box>
         </AppDialog>

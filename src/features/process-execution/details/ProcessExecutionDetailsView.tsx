@@ -194,9 +194,13 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                                 value={getFormattedDate(intl.locale, execution.completedAt).formattedDate}
                             />
 
-                            <InfoItem label="configuration" value={processConfigName} infoType={InfoItemType.Url} />
+                            <InfoItem
+                                label="process.execution.details.configuration"
+                                value={processConfigName}
+                                infoType={InfoItemType.Url}
+                            />
 
-                            <InfoItem label="case" value={caseName} />
+                            <InfoItem label="process.execution.details.case" value={caseName} />
                         </Grid>
                     </AccordionDetails>
                 </Accordion>

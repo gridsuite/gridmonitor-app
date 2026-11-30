@@ -25,10 +25,10 @@ function ProcessConfig() {
                     }}
                 >
                     <Typography variant="h5">
-                        <FormattedMessage id="referenceConfigs" />
+                        <FormattedMessage id="process.config.title" />
                     </Typography>
                     <Button variant="contained" onClick={() => setDialogOpen(true)} startIcon={<Add />}>
-                        <FormattedMessage id="createConfig" />
+                        <FormattedMessage id="process.config.createButton" />
                     </Button>
                 </Grid>
                 <CreateProcessConfigDialog open={dialogOpen} onClose={() => setDialogOpen(false)} />

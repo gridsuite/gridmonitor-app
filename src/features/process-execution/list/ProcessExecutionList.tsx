@@ -31,11 +31,11 @@ export function ProcessExecutionList() {
                         }}
                     >
                         <Typography variant="h5" sx={{ mt: 3, mb: 3 }}>
-                            <FormattedMessage id="ProcessExecutionHistory" />
+                            <FormattedMessage id="process.execution.history.title" />
                         </Typography>
 
                         <Button startIcon={<RefreshIcon />} onClick={refresh} variant="outlined" color="primary">
-                            {intl.formatMessage({ id: 'Refresh' })}
+                            {intl.formatMessage({ id: 'process.execution.history.refreshButton' })}
                         </Button>
                     </Box>
                     <ProcessExecutionListTable executions={executions} />

@@ -24,7 +24,7 @@ export function ProcessConfigStep({
                 name="configSource"
                 options={[
                     { id: 'configurations', label: 'Configurations' },
-                    { id: 'reference', label: 'referenceConfigurations', disabled: true },
+                    { id: 'reference', label: 'process.execution.run.referenceConfig', disabled: true },
                 ]}
             />
 
@@ -38,8 +38,8 @@ export function ProcessConfigStep({
                 hideErrorMessage={false}
                 allowMultiSelect={false}
                 showPlaceHolder={false}
-                label="selectConfiguration"
-                titleId="selectConfiguration"
+                label="process.execution.run.selectConfig"
+                titleId="process.execution.run.selectConfig"
             />
         </Stack>
     );

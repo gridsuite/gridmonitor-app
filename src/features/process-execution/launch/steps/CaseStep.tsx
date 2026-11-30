@@ -17,8 +17,8 @@ export function CaseStep({ processTypeLabel }: Readonly<{ processTypeLabel?: str
                 formProps={{ sx: { paddingLeft: 2 } }}
                 name="caseSource"
                 options={[
-                    { id: 'auto', label: 'autoGenCase', disabled: true },
-                    { id: 'gridExplore', label: 'gridExploreCase' },
+                    { id: 'auto', label: 'process.execution.run.autoGenCase', disabled: true },
+                    { id: 'gridExplore', label: 'process.execution.run.gridExploreCase' },
                 ]}
             />
 
@@ -28,8 +28,8 @@ export function CaseStep({ processTypeLabel }: Readonly<{ processTypeLabel?: str
                 hideErrorMessage={false}
                 allowMultiSelect={false}
                 showPlaceHolder={false}
-                label="selectSituation"
-                titleId="selectSituation"
+                label="process.execution.run.selectCase"
+                titleId="process.execution.run.selectCase"
             />
         </Stack>
     );
