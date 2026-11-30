@@ -26,6 +26,16 @@ const injectedRtkApi = api.injectEndpoints({
         method: "DELETE",
       }),
     }),
+    updateAutomaticProcessConfig: build.mutation<
+      UpdateAutomaticProcessConfigApiResponse,
+      UpdateAutomaticProcessConfigApiArg
+    >({
+      query: (queryArg) => ({
+        url: `/v1/automatic-process-configs/${queryArg.processType}`,
+        method: "PUT",
+        body: queryArg.body,
+      }),
+    }),
     getProcessConfigs: build.query<
       GetProcessConfigsApiResponse,
       GetProcessConfigsApiArg
@@ -71,6 +81,15 @@ const injectedRtkApi = api.injectEndpoints({
           sort: queryArg.sort,
           filters: queryArg.filters,
         },
+      }),
+    }),
+    cancelProcess: build.mutation<
+      CancelProcessApiResponse,
+      CancelProcessApiArg
+    >({
+      query: (queryArg) => ({
+        url: `/v1/executions/${queryArg.executionId}/cancel`,
+        method: "POST",
       }),
     }),
     executeProcess: build.mutation<
@@ -199,6 +218,17 @@ const injectedRtkApi = api.injectEndpoints({
         url: `/v1/executions/${queryArg.executionId}/debug-infos`,
       }),
     }),
+    getAutomaticProcessConfig: build.query<
+      GetAutomaticProcessConfigApiResponse,
+      GetAutomaticProcessConfigApiArg
+    >({
+      query: (queryArg) => ({
+        url: `/v1/automatic-process-configs`,
+        params: {
+          processType: queryArg.processType,
+        },
+      }),
+    }),
   }),
   overrideExisting: false,
 });
@@ -213,12 +243,19 @@ export type UpdateProcessConfigApiResponse = unknown;
 export type UpdateProcessConfigApiArg = {
   /** process config UUID */
   uuid: string;
-  body: LoadFlowConfig | SecurityAnalysisConfig | ShortCircuitConfig;
+  body:
+    LoadFlowConfig | PccMinConfig | SecurityAnalysisConfig | ShortCircuitConfig;
 };
 export type DeleteProcessConfigApiResponse = unknown;
 export type DeleteProcessConfigApiArg = {
   /** process config UUID */
   uuid: string;
+};
+export type UpdateAutomaticProcessConfigApiResponse = unknown;
+export type UpdateAutomaticProcessConfigApiArg = {
+  /** process type */
+  processType: ProcessType;
+  body: string;
 };
 export type GetProcessConfigsApiResponse =
   /** status 200 The process configs of the given type were returned */ PersistedProcessConfig[];
@@ -229,7 +266,8 @@ export type GetProcessConfigsApiArg = {
 export type CreateProcessConfigApiResponse =
   /** status 200 process config was created */ string;
 export type CreateProcessConfigApiArg = {
-  body: LoadFlowConfig | SecurityAnalysisConfig | ShortCircuitConfig;
+  body:
+    LoadFlowConfig | PccMinConfig | SecurityAnalysisConfig | ShortCircuitConfig;
 };
 export type DuplicateProcessConfigApiResponse =
   /** status 200 process config was duplicated */ string;
@@ -250,6 +288,11 @@ export type ExportExecutionResultsCsvApiArg = {
   sort?: string[];
   filters?: string;
   csvExportRequest: CsvExportRequest;
+};
+export type CancelProcessApiResponse = unknown;
+export type CancelProcessApiArg = {
+  /** Execution UUID */
+  executionId: string;
 };
 export type ExecuteProcessApiResponse =
   /** status 200 The process execution has been started */ string;
@@ -354,6 +397,12 @@ export type GetDebugInfosApiArg = {
   /** Execution UUID */
   executionId: string;
 };
+export type GetAutomaticProcessConfigApiResponse =
+  /** status 200 Automatic process config */ string;
+export type GetAutomaticProcessConfigApiArg = {
+  /** Process type */
+  processType: ProcessType;
+};
 export type ProcessConfigBase = {
   processType: string;
 };
@@ -367,6 +416,14 @@ export type LoadFlowConfig = {
 } & ProcessConfigBase & {
     loadflowParametersUuid: string;
     modifications: ModificationInfo[];
+  };
+export type PccMinConfig = {
+  processType: "PccMinConfig";
+} & ProcessConfigBase & {
+    shortCircuitParametersUuid: string;
+    pccMinParametersUuid: string;
+    modifications: ModificationInfo[];
+    watchedGenerators: string[];
   };
 export type SecurityAnalysisConfig = {
   processType: "SecurityAnalysisConfig";
@@ -383,7 +440,8 @@ export type ShortCircuitConfig = {
   };
 export type PersistedProcessConfig = {
   id?: string;
-  processConfig?: LoadFlowConfig | SecurityAnalysisConfig | ShortCircuitConfig;
+  processConfig?:
+    LoadFlowConfig | PccMinConfig | SecurityAnalysisConfig | ShortCircuitConfig;
 };
 export type CsvExportRequest = {
   headers?: string[];
@@ -415,6 +473,7 @@ export type ProcessExecution = {
   caseUuid: string;
   processConfigId: string;
   status: ProcessStatus;
+  triggerType: ProcessExecutionTriggerType;
   executionEnvName: string;
   scheduledAt?: string;
   startedAt?: string;
@@ -461,12 +520,19 @@ export enum ProcessType {
   SecurityAnalysis = "SECURITY_ANALYSIS",
   Loadflow = "LOADFLOW",
   ShortCircuit = "SHORT_CIRCUIT",
+  PccMin = "PCC_MIN",
 }
 export enum ProcessStatus {
   Scheduled = "SCHEDULED",
   Running = "RUNNING",
+  Canceling = "CANCELING",
+  Canceled = "CANCELED",
   Completed = "COMPLETED",
   Failed = "FAILED",
+}
+export enum ProcessExecutionTriggerType {
+  Manual = "MANUAL",
+  Auto = "AUTO",
 }
 export enum StepStatus {
   Scheduled = "SCHEDULED",
@@ -474,6 +540,7 @@ export enum StepStatus {
   Completed = "COMPLETED",
   Failed = "FAILED",
   Skipped = "SKIPPED",
+  Canceled = "CANCELED",
 }
 export enum ResultType {
   SecurityAnalysis = "SECURITY_ANALYSIS",
@@ -494,10 +561,12 @@ export const {
   useGetProcessConfigQuery,
   useUpdateProcessConfigMutation,
   useDeleteProcessConfigMutation,
+  useUpdateAutomaticProcessConfigMutation,
   useGetProcessConfigsQuery,
   useCreateProcessConfigMutation,
   useDuplicateProcessConfigMutation,
   useExportExecutionResultsCsvMutation,
+  useCancelProcessMutation,
   useExecuteProcessMutation,
   useGetProcessConfigsMetadataQuery,
   useCompareProcessConfigsQuery,
@@ -511,4 +580,5 @@ export const {
   useGetExecutionLogsQuery,
   useGetExecutionLogsSearchQuery,
   useGetDebugInfosQuery,
+  useGetAutomaticProcessConfigQuery,
 } = injectedRtkApi;
