@@ -55,7 +55,7 @@ describe('useReportViewerProvider', () => {
 
         const { wrapper } = createTestProviders({
             state: {
-                processExecutionList: {
+                processLogs: {
                     tableSort: {},
                     tableFilters: {
                         [PROCESS_EXECUTION_LOGS_STORE]: {
@@ -168,9 +168,7 @@ describe('useReportViewerProvider', () => {
 
         await waitFor(() => {
             expect(
-                store.getState().processExecutionList.tableFilters?.[PROCESS_EXECUTION_LOGS_STORE]?.[
-                    PROCESS_EXECUTION_LOGS
-                ]
+                store.getState().processLogs.tableFilters?.[PROCESS_EXECUTION_LOGS_STORE]?.[PROCESS_EXECUTION_LOGS]
             ).toEqual(filters);
         });
     });
