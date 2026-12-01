@@ -24,8 +24,23 @@ import { useAgGridTableState } from '../../../../shared/hooks/use-ag-grid-table-
 import { PROCESS_CONFIG_ACTIVE, PROCESS_CONFIG_LIST } from '../store/process-config-list.constants';
 import { useAppSelector } from '../../../../app/store/hooks';
 
+// if a ProcessType does not have any associated active config, we display an empty row for it
+function addMissingProcessConfig(activeConfigs: AutomaticProcessConfigInfos[]) {
+    const activeProcessTypes =
+        activeConfigs?.map((config) => config.processType).filter((type) => type !== undefined) ?? [];
+
+    const missingConfigs: AutomaticProcessConfigInfos[] = Object.values(ProcessType)
+        .filter((processType) => !activeProcessTypes.includes(processType))
+        .map((processType) => ({
+            processType,
+        }));
+
+    return [...activeConfigs, ...missingConfigs];
+}
+
 export function ActiveProcessConfigTable() {
-    const { data: activeConfigs } = useGetAutomaticProcessConfigsQuery();
+    const { data: activeConfigs = [] } = useGetAutomaticProcessConfigsQuery();
+    const displayedConfigs = useMemo(() => addMissingProcessConfig(activeConfigs), [activeConfigs]);
     const gridRef = useRef<AgGridReact>(null);
 
     const intl = useIntl();
@@ -65,7 +80,7 @@ export function ActiveProcessConfigTable() {
                     <MonitorAGGrid
                         gridRef={gridRef}
                         onGridReady={onGridReady}
-                        rowData={activeConfigs}
+                        rowData={displayedConfigs}
                         columnDefs={columns}
                         defaultColDef={MONITOR_DEFAULT_COL_DEF}
                     />
