@@ -49,8 +49,6 @@ export function ActiveProcessConfigTable() {
         tab: PROCESS_CONFIG_ACTIVE,
     });
 
-    const tableSize = useMemo(() => 4 + 48 + 41 * (activeConfigs?.length ?? 0), [activeConfigs]);
-
     return (
         <>
             <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>
@@ -60,8 +58,8 @@ export function ActiveProcessConfigTable() {
             <ProcessConfigListProvider>
                 <Box
                     sx={{
-                        minHeight: tableSize,
-                        maxHeight: tableSize,
+                        minHeight: 300,
+                        maxHeight: 300,
                     }}
                 >
                     <MonitorAGGrid
