@@ -11,7 +11,7 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { ProcessExecutionListAlert } from './ProcessExecutionListAlert';
 import { ProcessExecutionListTable } from './ProcessExecutionListTable';
 import { useProcessExecutionList } from './hooks/use-process-execution-list';
-import { ProcessExecutionListProvider } from './process-execution-list-provider';
+import { ProcessExecutionListProvider } from './ProcessExecutionListProvider';
 
 export function ProcessExecutionList() {
     const intl = useIntl();
@@ -21,7 +21,9 @@ export function ProcessExecutionList() {
         <ProcessExecutionListProvider>
             <ProcessExecutionListAlert isEmpty={isEmpty} isError={isError} isLoading={isLoading} />
             {!isError && (
-                <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', px: 3 }}>
+                <Box
+                    sx={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', px: 3, pb: 1 }}
+                >
                     <Box
                         sx={{
                             display: 'flex',

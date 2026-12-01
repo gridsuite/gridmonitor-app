@@ -27,7 +27,7 @@ import { ProcessStatus, downloadExecutionResultsCsv } from 'shared/api/monitor-a
 import type { ColDef, GridReadyEvent } from 'ag-grid-community';
 import { useSecurityAnalysisExecutionResults } from './hooks/use-execution-results';
 import { useResultPagination } from './hooks/use-result-pagination';
-import { ProcessExecutionListProvider } from '../list/process-execution-list-provider';
+import { ProcessExecutionListProvider } from '../list/ProcessExecutionListProvider';
 import { EMPTY_RESULT_FILTERS, EMPTY_RESULT_SORT, makeResultFilterColumn } from './result-column-filters';
 import { prepareSecurityAnalysisQuery, serializeResultQuery } from './result-query-adapters';
 import { useAppSelector } from '../../../app/store/hooks';

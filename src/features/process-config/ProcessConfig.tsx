@@ -13,8 +13,8 @@ import { CreateProcessConfigButton } from './create/CreateProcessConfigButton';
 
 function ProcessConfig() {
     return (
-        <Box sx={{ p: 3 }}>
-            <Stack>
+        <Box sx={{ p: 3, height: '100%', boxSizing: 'border-box' }}>
+            <Stack sx={{ height: '100%' }}>
                 <Grid
                     container
                     sx={{

@@ -8,9 +8,9 @@
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useMemo, useRef } from 'react';
 import { AgGridReact } from 'ag-grid-react';
-import { Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useGetAutomaticProcessConfigsHistoryQuery } from '../../../../shared/api/monitor-api';
-import { getHistoryColumns } from '../ProcessConfigListUtil';
+import { getHistoryColumns } from '../process-config-util';
 import { useAppSelector } from '../../../../app/store/hooks';
 import { PROCESS_CONFIG_HISTORY, PROCESS_CONFIG_LIST } from '../store/process-config-list.constants';
 import { MonitorAGGrid } from '../../../../shared/components/ag-grid/MonitorAGGrid';
@@ -47,7 +47,7 @@ export function HistoryProcessConfigTable() {
     );
 
     return (
-        <>
+        <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 300, pb: 1 }}>
             <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>
                 <FormattedMessage id="configsHistory" />
             </Typography>
@@ -58,9 +58,8 @@ export function HistoryProcessConfigTable() {
                     columnDefs={columns}
                     defaultColDef={MONITOR_DEFAULT_COL_DEF_WITH_FRONTEND_FILTER}
                     onGridReady={onGridReady}
-                    height={300}
                 />
             </ProcessConfigListProvider>
-        </>
+        </Box>
     );
 }

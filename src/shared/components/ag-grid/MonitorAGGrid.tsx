@@ -13,8 +13,8 @@ import { AgGridReact } from 'ag-grid-react';
 import { RowStyle } from 'ag-grid-community';
 import { AGGRID_LOCALES } from '../../translations/not-intl/aggrid-locales';
 
-type SharedTableGridProps<T> = CustomAGGridProps<T> & {
-    gridRef?: RefObject<AgGridReact | null>;
+type MonitorAGGridProps<T> = CustomAGGridProps<T> & {
+    gridRef: RefObject<AgGridReact | null>;
     height?: number | string;
 };
 
@@ -25,9 +25,8 @@ export function MonitorAGGrid<T>({
     gridRef,
     onGridReady,
     onRowClicked,
-    height = '100%',
     sx,
-}: Readonly<SharedTableGridProps<T>>) {
+}: Readonly<MonitorAGGridProps<T>>) {
     const theme = useTheme();
 
     const getRowStyle = useCallback((): RowStyle => {
@@ -39,7 +38,7 @@ export function MonitorAGGrid<T>({
     }, [theme]);
 
     return (
-        <Box sx={mergeSx({ display: 'flex', flexDirection: 'column', height, width: '100%', ml: 1 }, sx)}>
+        <Box sx={mergeSx({ display: 'flex', flexDirection: 'column', height: '100%', width: '100%', ml: 1 }, sx)}>
             <CustomAGGrid
                 ref={gridRef}
                 rowData={rowData}

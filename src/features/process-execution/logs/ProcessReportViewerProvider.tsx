@@ -14,7 +14,7 @@ import {
     useNotificationsListener,
 } from '@gridsuite/commons-ui';
 import { isProcessExecutionUpdateNotification } from 'shared/api/monitor-api';
-import { ProcessExecutionListProvider } from '../list/process-execution-list-provider';
+import { ProcessExecutionListProvider } from '../list/ProcessExecutionListProvider';
 import { useReportViewerProvider } from './hooks/use-report-viewer-provider';
 
 type ProcessReportViewerProviderProps = PropsWithChildren<{

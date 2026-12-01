@@ -10,7 +10,7 @@ import { useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { AgGridReact } from 'ag-grid-react';
 import { ProcessExecutionInfos } from '../models/process-execution';
-import { processExecutionListColumnsDefinition } from './ProcessExecutionListUtil';
+import { processExecutionListColumnsDefinition } from './process-execution-list-util';
 import { APP_PATHS } from '../../../app/router/paths';
 import { useAppSelector } from '../../../app/store/hooks';
 import { PROCESS_EXECUTION_LIST, PROCESS_EXECUTION_LIST_STORE } from './store/process-execution-list.constants';

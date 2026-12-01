@@ -11,7 +11,7 @@ import { useIntl } from 'react-intl';
 import type { ColDef } from 'ag-grid-community';
 import { LimitViolationResult, RunningStatus, TableType } from '@gridsuite/commons-ui';
 import { ProcessStatus } from 'shared/api/monitor-api';
-import { ProcessExecutionListProvider } from '../list/process-execution-list-provider';
+import { ProcessExecutionListProvider } from '../list/ProcessExecutionListProvider';
 import { EMPTY_RESULT_FILTERS, EMPTY_RESULT_SORT, makeResultFilterColumn } from './result-column-filters';
 import { prepareLoadFlowQuery } from './result-query-adapters';
 import { useLoadFlowExecutionResults } from './hooks/use-execution-results';

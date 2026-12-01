@@ -7,14 +7,14 @@
 
 import { FormattedMessage, useIntl } from 'react-intl';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { AgGridReact } from 'ag-grid-react';
 import {
     AutomaticProcessConfigInfos,
     ProcessType,
     useGetAutomaticProcessConfigsQuery,
 } from '../../../../shared/api/monitor-api';
-import { getActiveColumns } from '../ProcessConfigListUtil';
+import { getActiveColumns } from '../process-config-util';
 import { ChangeAutomaticProcessConfigDialog } from './ChangeAutomaticProcessConfigDialog';
 import { MonitorAGGrid } from '../../../../shared/components/ag-grid/MonitorAGGrid';
 import { MONITOR_DEFAULT_COL_DEF } from '../../../../shared/components/ag-grid/ag-grid-default-col-def';
@@ -49,6 +49,8 @@ export function ActiveProcessConfigTable() {
         tab: PROCESS_CONFIG_ACTIVE,
     });
 
+    const tableSize = useMemo(() => 4 + 48 + 41 * (activeConfigs?.length ?? 0), [activeConfigs]);
+
     return (
         <>
             <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>
@@ -56,13 +58,20 @@ export function ActiveProcessConfigTable() {
             </Typography>
             {/* makeAgGridCustomHeaderColumn requires this provider even when filtering and sorting are not used. */}{' '}
             <ProcessConfigListProvider>
-                <MonitorAGGrid
-                    onGridReady={onGridReady}
-                    rowData={activeConfigs}
-                    columnDefs={columns}
-                    defaultColDef={MONITOR_DEFAULT_COL_DEF}
-                    height={300}
-                />
+                <Box
+                    sx={{
+                        minHeight: tableSize,
+                        maxHeight: tableSize,
+                    }}
+                >
+                    <MonitorAGGrid
+                        gridRef={gridRef}
+                        onGridReady={onGridReady}
+                        rowData={activeConfigs}
+                        columnDefs={columns}
+                        defaultColDef={MONITOR_DEFAULT_COL_DEF}
+                    />
+                </Box>
             </ProcessConfigListProvider>
             {editedProcessType && (
                 <ChangeAutomaticProcessConfigDialog

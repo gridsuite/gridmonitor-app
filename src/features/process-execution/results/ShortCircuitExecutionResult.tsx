@@ -23,7 +23,7 @@ import type { DisplayedColumnsChangedEvent, GridReadyEvent, RowDataUpdatedEvent 
 import { ProcessStatus, downloadExecutionResultsCsv } from 'shared/api/monitor-api';
 import { SHORT_CIRCUIT_RESULT_TYPES } from 'shared/api/monitor-api/result-subtypes';
 import { useShortCircuitExecutionResults } from './hooks/use-execution-results';
-import { ProcessExecutionListProvider } from '../list/process-execution-list-provider';
+import { ProcessExecutionListProvider } from '../list/ProcessExecutionListProvider';
 import { EMPTY_RESULT_FILTERS, EMPTY_RESULT_SORT } from './result-column-filters';
 import { prepareShortCircuitQuery, serializeResultQuery } from './result-query-adapters';
 import { useResultPagination } from './hooks/use-result-pagination';
