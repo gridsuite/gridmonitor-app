@@ -9,28 +9,12 @@
     "topBar.executeProcess": "Lancer une analyse",
     "topBar.configuration": "Configuration",
 
-    "filter.filterOoo": "Filtrer...",
-    "filter.startsWith": "Commence par",
-    "filter.contains": "Contient",
-    "filter.blank": "Est vide",
-    "filter.notBlank": "N'est pas vide",
-
     "table.column.processType": "Type",
     "table.column.processExecutionStatus": "Statut",
     "table.column.launchedBy": "Lancé par",
     "table.column.scheduledAt": "Programmé",
     "table.column.startedAt": "Commencé",
     "table.column.completedAt": "Terminé",
-
-    "SECURITY_ANALYSIS": "Analyse de sécurité",
-    "LOADFLOW": "Calcul de répartition",
-    "SHORT_CIRCUIT": "Calcul de court-circuit",
-
-    "SCHEDULED": "Programmé",
-    "RUNNING": "En cours",
-    "COMPLETED": "Terminé",
-    "FAILED": "Echec",
-
     "process.execution.history.title": "Historique d'exécution des chaînes",
     "process.execution.history.refreshButton": "Actualiser",
     "topBar.launchHistory": "Historique d'exécution",
@@ -49,22 +33,14 @@
     "process.execution.run.gridExploreCase": "Situation de GridExplore",
     "process.execution.run.started.followExecution": "Suivre l'exécution",
     "process.execution.run.started.title": "Analyse lancée",
-    "Configurations": "Configurations",
+    "process.execution.run.config": "Configurations",
 
-    "compare.agregate": "Comparer / Agréger",
-    "finishedAt": "Terminé à {date}",
-    "elapsedTime": "Temps écoulé : {date}",
-    "pending": "En attente",
-    "skipped": "Non exécutée",
+    "process.execution.details.compareAggregate": "Comparer / Agréger",
+    "process.execution.details.completedAtDate": "Terminé à {date}",
+    "process.execution.details.elapsedTime": "Temps écoulé : {date}",
+    "process.execution.details.pendingState": "En attente",
+    "process.execution.details.skippedState": "Non exécutée",
 
-    "processLaunchHistory": "Historique d’exécution des chaînes",
-    "analysisProgress": "Avancement de l’analyse",
-    "resultsNotAvailable": "Résultat non disponible.",
-    "executionResultsError": "Les résultats de l’exécution n’ont pas pu être chargés.",
-
-    "APPLY_MODIFICATIONS": "Application des modifications",
-    "LOAD_NETWORK": "Récupération de la situation",
-    "RUN_SC_COMPUTATION": "Simulation",
-    "RUN_SA_COMPUTATION": "Simulation",
-    "RUN_LF_COMPUTATION": "Simulation"
+    "process.execution.details.analysisProgress": "Avancement de l’analyse",
+    "table.resultsNotAvailable": "Résultat non disponible."
 }

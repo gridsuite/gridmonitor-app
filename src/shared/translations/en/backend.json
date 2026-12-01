@@ -1,0 +1,16 @@
+{
+    "SECURITY_ANALYSIS": "Security analysis",
+    "LOADFLOW": "LoadFlow",
+    "SHORT_CIRCUIT": "Short-Circuit analysis",
+
+    "SCHEDULED": "Scheduled",
+    "RUNNING": "Running",
+    "COMPLETED": "Finished",
+    "FAILED": "Failed",
+
+    "APPLY_MODIFICATIONS": "Apply modifications",
+    "LOAD_NETWORK": "Load case",
+    "RUN_SC_COMPUTATION": "Simulate",
+    "RUN_SA_COMPUTATION": "Simulate",
+    "RUN_LF_COMPUTATION": "Simulate"
+}

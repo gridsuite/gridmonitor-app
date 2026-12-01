@@ -26,16 +26,26 @@ function StepStatusText({
     switch (step.status) {
         case StepStatus.Completed:
         case StepStatus.Failed:
-            return <FormattedMessage id="finishedAt" values={{ date: formatCompletedAt(locale, step.completedAt) }} />;
+            return (
+                <FormattedMessage
+                    id="process.execution.details.completedAtDate"
+                    values={{ date: formatCompletedAt(locale, step.completedAt) }}
+                />
+            );
 
         case StepStatus.Running:
-            return <FormattedMessage id="elapsedTime" values={{ date: formatDuration(elapsed) }} />;
+            return (
+                <FormattedMessage
+                    id="process.execution.details.elapsedTime"
+                    values={{ date: formatDuration(elapsed) }}
+                />
+            );
 
         case StepStatus.Scheduled:
-            return <FormattedMessage id="pending" />;
+            return <FormattedMessage id="process.execution.details.pendingState" />;
 
         case StepStatus.Skipped:
-            return <FormattedMessage id="skipped" />;
+            return <FormattedMessage id="process.execution.details.skippedState" />;
 
         default:
             return '';

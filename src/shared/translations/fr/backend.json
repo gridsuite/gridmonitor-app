@@ -1,0 +1,16 @@
+{
+    "SECURITY_ANALYSIS": "Analyse de sécurité",
+    "LOADFLOW": "Calcul de répartition",
+    "SHORT_CIRCUIT": "Calcul de court-circuit",
+
+    "SCHEDULED": "Programmé",
+    "RUNNING": "En cours",
+    "COMPLETED": "Terminé",
+    "FAILED": "Echec",
+
+    "APPLY_MODIFICATIONS": "Application des modifications",
+    "LOAD_NETWORK": "Récupération de la situation",
+    "RUN_SC_COMPUTATION": "Simulation",
+    "RUN_SA_COMPUTATION": "Simulation",
+    "RUN_LF_COMPUTATION": "Simulation"
+}

@@ -1,0 +1,25 @@
+{
+    "LoadingRemoteData": "Chargement des données…",
+
+    "grid.noCalculation": "Aucun calcul disponible",
+    "grid.running": "Calcul en cours",
+    "grid.failed": "Échec du calcul",
+    "grid.noRowsToShow": "Aucune donnée",
+    "grid.noMatchedFilters": "Aucune donnée ne correspond aux filtres",
+    "grid.noLimitViolation": "Aucune violation de limite",
+
+    "filter.startsWith": "Commence par",
+    "filter.contains": "Contient",
+    "filter.notEqual": "N'est pas égal à",
+    "filter.equals": "Égal à",
+    "filter.lessThanOrEqual": "Inférieur ou égal",
+    "filter.lessThan": "Inférieur",
+    "filter.greaterThanOrEqual": "Supérieur ou égal",
+    "filter.greaterThan": "Supérieur",
+    "filter.blank": "Est vide",
+    "filter.notBlank": "N'est pas vide",
+    "filter.filterOoo": "Filtrer...",
+    "filter.rounded": "Précision du filtrage à",
+    "filter.roundedToOne": "Précision du filtrage à l'unité.",
+    "filter.warnRounding": "À partir de 13 décimales après la virgule, les filtres deviennent imprécis."
+}

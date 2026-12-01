@@ -43,10 +43,16 @@ import messagesEn from 'shared/translations/en/common.json';
 import resultsEn from 'shared/translations/en/results.json';
 import messagesFr from 'shared/translations/fr/common.json';
 import resultsFr from 'shared/translations/fr/results.json';
+import backendMessageFr from 'shared/translations/fr/backend.json';
+import backendMessageEn from 'shared/translations/en/backend.json';
+import commonsUiMessageFr from 'shared/translations/fr/commons-ui.json';
+import commonsUiMessageEn from 'shared/translations/en/commons-ui.json';
 
 export const appMessages: Record<GsLangUser, IntlConfig['messages']> = {
     en: {
+        ...commonsUiMessageEn,
         ...messagesEn,
+        ...backendMessageEn,
         ...resultsEn,
         ...loginEn,
         ...topBarEn,
@@ -65,7 +71,9 @@ export const appMessages: Record<GsLangUser, IntlConfig['messages']> = {
         ...pluginMessagesEn, // keep it at the end to allow translation overwriting
     },
     fr: {
+        ...commonsUiMessageFr,
         ...messagesFr,
+        ...backendMessageFr,
         ...resultsFr,
         ...loginFr,
         ...topBarFr,

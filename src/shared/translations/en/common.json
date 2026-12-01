@@ -9,27 +9,12 @@
     "topBar.executeProcess": "Execute process",
     "topBar.configuration": "Configuration",
 
-    "filter.filterOoo": "Filter...",
-    "filter.startsWith": "Starts with",
-    "filter.contains": "Contains",
-    "filter.blank": "Is empty",
-    "filter.notBlank": "Is not empty",
-
     "table.column.processType": "Type",
     "table.column.processStatus": "Status",
     "table.column.launchedBy": "Launched by",
     "table.column.scheduledAt": "Scheduled",
     "table.column.startedAt": "Started",
     "table.column.completedAt": "Finished",
-
-    "SECURITY_ANALYSIS": "Security analysis",
-    "LOADFLOW": "LoadFlow",
-    "SHORT_CIRCUIT": "Short-Circuit analysis",
-
-    "SCHEDULED": "Scheduled",
-    "RUNNING": "Running",
-    "COMPLETED": "Finished",
-    "FAILED": "Failed",
 
     "process.execution.history.title": "Process execution history",
     "process.execution.history.refreshButton": "Refresh",
@@ -49,22 +34,14 @@
     "process.execution.run.gridExploreCase": "Case from GridExplore",
     "process.execution.run.started.followExecution": "Follow execution",
     "process.execution.run.started.title": "Analysis started",
-    "Configurations": "Configurations",
+    "process.execution.run.config": "Configurations",
 
-    "compare.agregate": "Compare / Aggregate",
-    "finishedAt": "Finished at {date}",
-    "elapsedTime": "Elapsed time : {date}",
-    "pending": "Pending",
-    "skipped": "Skipped",
+    "process.execution.details.compareAggregate": "Compare / Aggregate",
+    "process.execution.details.completedAtDate": "Finished at {date}",
+    "process.execution.details.elapsedTime": "Elapsed time : {date}",
+    "process.execution.details.pendingState": "Pending",
+    "process.execution.details.skippedState": "Skipped",
 
-    "processLaunchHistory": "Process launch history",
-    "analysisProgress": "Analysis Progress",
-    "resultsNotAvailable": "Results not available.",
-    "executionResultsError": "The execution results could not be loaded.",
-
-    "APPLY_MODIFICATIONS": "Apply modifications",
-    "LOAD_NETWORK": "Load case",
-    "RUN_SC_COMPUTATION": "Simulate",
-    "RUN_SA_COMPUTATION": "Simulate",
-    "RUN_LF_COMPUTATION": "Simulate"
+    "process.execution.details.analysisProgress": "Analysis Progress",
+    "table.resultsNotAvailable": "Results not available."
 }
