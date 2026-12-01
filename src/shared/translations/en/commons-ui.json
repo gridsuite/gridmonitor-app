@@ -21,5 +21,20 @@
     "filter.filterOoo": "Filter...",
     "filter.rounded": "Filtering precision rounded to",
     "filter.roundedToOne": "Filtering precision rounded to the nearest unit.",
-    "filter.warnRounding": "From 13 decimal places after the comma, filters become imprecise."
+    "filter.warnRounding": "From 13 decimal places after the comma, filters become imprecise.",
+
+    "muiTablePaginationLabelRowsPerPageAllBusesSCA": "Faults per page: ",
+
+    "IDNode": "Bus",
+    "busVoltageLevel": "Voltage level",
+    "Type": "Type",
+    "Feeders": "Feeders",
+    "IscKA": "Isc (kA)",
+    "LimitType": "Limit type",
+    "IscMinKA": "Isc min (kA)",
+    "IscMaxKA": "Isc max (kA)",
+    "PscMVA": "Psc (MVA)",
+    "deltaCurrentIpMin": "Isc - Isc min (kA)",
+    "deltaCurrentIpMax": "Isc - Isc max (kA)",
+    "Side": "Side"
 }

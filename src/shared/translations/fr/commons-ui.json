@@ -21,5 +21,20 @@
     "filter.filterOoo": "Filtrer...",
     "filter.rounded": "Précision du filtrage à",
     "filter.roundedToOne": "Précision du filtrage à l'unité.",
-    "filter.warnRounding": "À partir de 13 décimales après la virgule, les filtres deviennent imprécis."
+    "filter.warnRounding": "À partir de 13 décimales après la virgule, les filtres deviennent imprécis.",
+
+    "muiTablePaginationLabelRowsPerPageAllBusesSCA": "Défauts par page : ",
+
+    "IDNode": "Nœud électrique",
+    "busVoltageLevel": "Poste",
+    "Type": "Type",
+    "Feeders": "Départs",
+    "IscKA": "Icc (kA)",
+    "LimitType": "Type de limite",
+    "IscMinKA": "Icc min (kA)",
+    "IscMaxKA": "IMACC (kA)",
+    "PscMVA": "Pcc (MVA)",
+    "deltaCurrentIpMin": "Icc - Icc min (kA)",
+    "deltaCurrentIpMax": "Icc - IMACC (kA)",
+    "Side": "Côté"
 }

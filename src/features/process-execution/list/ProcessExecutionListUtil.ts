@@ -76,7 +76,7 @@ export const processExecutionListColumnsDefinition = (
     return [
         // Process type
         makeAgGridCustomHeaderColumn<CustomAggridAutocompleteFilterParams>({
-            headerName: intl.formatMessage({ id: 'ProcessType' }),
+            headerName: intl.formatMessage({ id: 'table.column.processType' }),
             colId: 'processType',
             field: 'type',
             pinned: 'left',
@@ -107,7 +107,7 @@ export const processExecutionListColumnsDefinition = (
 
         // Process status
         makeAgGridCustomHeaderColumn<CustomAggridAutocompleteFilterParams>({
-            headerName: intl.formatMessage({ id: 'ProcessStatus' }),
+            headerName: intl.formatMessage({ id: 'table.column.processStatus' }),
             colId: 'processStatus',
             field: 'status',
             minWidth: 174,
@@ -135,7 +135,7 @@ export const processExecutionListColumnsDefinition = (
 
         // Process launched by
         makeAgGridCustomHeaderColumn({
-            headerName: intl.formatMessage({ id: 'ProcessLaunchedBy' }),
+            headerName: intl.formatMessage({ id: 'table.column.launchedBy' }),
             colId: 'processLaunchedBy',
             field: 'userIdentity',
             minWidth: 174,
@@ -163,7 +163,7 @@ export const processExecutionListColumnsDefinition = (
 
         // Process scheduled at
         makeAgGridCustomHeaderColumn({
-            headerName: intl.formatMessage({ id: 'ProcessScheduledAt' }),
+            headerName: intl.formatMessage({ id: 'table.column.scheduledAt' }),
             colId: 'processScheduledAt',
             field: 'scheduledAt',
             minWidth: 183,
@@ -181,7 +181,7 @@ export const processExecutionListColumnsDefinition = (
 
         // Process started at
         makeAgGridCustomHeaderColumn({
-            headerName: intl.formatMessage({ id: 'ProcessStartedAt' }),
+            headerName: intl.formatMessage({ id: 'table.column.startedAt' }),
             colId: 'processStartedAt',
             field: 'startedAt',
             minWidth: 183,
@@ -199,7 +199,7 @@ export const processExecutionListColumnsDefinition = (
 
         // Process completed at
         makeAgGridCustomHeaderColumn({
-            headerName: intl.formatMessage({ id: 'ProcessCompletedAt' }),
+            headerName: intl.formatMessage({ id: 'table.column.completedAt' }),
             colId: 'processCompletedAt',
             field: 'completedAt',
             minWidth: 183,
@@ -217,6 +217,7 @@ export const processExecutionListColumnsDefinition = (
 
         // Process details
         makeAgGridCustomHeaderColumn({
+            headerName: '',
             colId: 'ProcessShowDetails',
             field: 'ProcessShowDetails',
             minWidth: 72,

@@ -12,5 +12,23 @@
     "LOAD_NETWORK": "Récupération de la situation",
     "RUN_SC_COMPUTATION": "Simulation",
     "RUN_SA_COMPUTATION": "Simulation",
-    "RUN_LF_COMPUTATION": "Simulation"
+    "RUN_LF_COMPUTATION": "Simulation",
+
+    "ACTIVE_POWER": "Puissance active",
+    "APPARENT_POWER": "Puissance apparente",
+    "BRANCH": "Quadripôle",
+    "BUS": "Nœud électrique",
+    "CONVERGED": "Convergence",
+    "CURRENT": "Intensité",
+    "HIGH_SHORT_CIRCUIT_CURRENT": "Icc max",
+    "HIGH_VOLTAGE": "Tension haute",
+    "LOW_SHORT_CIRCUIT_CURRENT": "Icc min",
+    "LOW_VOLTAGE": "Tension basse",
+    "MAX_ITERATION_REACHED": "Nombre maximum d’itérations atteint",
+    "NO_CALCULATION": "Pas de calcul",
+    "SINGLE_PHASE": "Monophasé",
+    "ONE": "Côté 1",
+    "THREE": "Côté 3",
+    "THREE_PHASE": "Triphasé",
+    "TWO": "Côté 2"
 }

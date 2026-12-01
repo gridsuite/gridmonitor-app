@@ -10,11 +10,12 @@
     "topBar.configuration": "Configuration",
 
     "table.column.processType": "Type",
-    "table.column.processExecutionStatus": "Statut",
+    "table.column.processStatus": "Statut",
     "table.column.launchedBy": "Lancé par",
     "table.column.scheduledAt": "Programmé",
     "table.column.startedAt": "Commencé",
     "table.column.completedAt": "Terminé",
+
     "process.execution.history.title": "Historique d'exécution des chaînes",
     "process.execution.history.refreshButton": "Actualiser",
     "topBar.launchHistory": "Historique d'exécution",
@@ -40,6 +41,10 @@
     "process.execution.details.elapsedTime": "Temps écoulé : {date}",
     "process.execution.details.pendingState": "En attente",
     "process.execution.details.skippedState": "Non exécutée",
+    "process.execution.details.launchedBy": "Lancé par",
+    "process.execution.details.scheduledAt": "Programmé",
+    "process.execution.details.startedAt": "Commencé",
+    "process.execution.details.completedAt": "Terminé",
 
     "process.execution.details.analysisProgress": "Avancement de l’analyse",
     "table.resultsNotAvailable": "Résultat non disponible."

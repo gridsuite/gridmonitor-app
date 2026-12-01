@@ -174,23 +174,23 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                             }}
                         >
                             <InfoItem
-                                label="ProcessLaunchedBy"
+                                label="process.execution.details.launchedBy"
                                 value={execution.userIdentity ?? execution.userId}
                                 infoType={InfoItemType.User}
                             />
 
                             <InfoItem
-                                label="ProcessScheduledAt"
+                                label="process.execution.details.scheduledAt"
                                 value={getFormattedDate(intl.locale, execution.scheduledAt).formattedDate}
                             />
 
                             <InfoItem
-                                label="ProcessStartedAt"
+                                label="process.execution.details.startedAt"
                                 value={getFormattedDate(intl.locale, execution.startedAt).formattedDate}
                             />
 
                             <InfoItem
-                                label="ProcessCompletedAt"
+                                label="process.execution.details.completedAt"
                                 value={getFormattedDate(intl.locale, execution.completedAt).formattedDate}
                             />
 

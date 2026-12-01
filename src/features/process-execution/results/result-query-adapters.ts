@@ -89,7 +89,7 @@ function translateLimitNames(filters: FilterConfig[], intl: IntlShape): FilterCo
         let { value } = filter;
         if (value === intl.formatMessage({ id: 'PermanentLimitName' })) {
             value = 'permanent';
-        } else if (value === intl.formatMessage({ id: 'Undefined' }).toUpperCase()) {
+        } else if (value === intl.formatMessage({ id: 'common.undefined' }).toUpperCase()) {
             value = 'N/A';
         }
         return { ...filter, value };

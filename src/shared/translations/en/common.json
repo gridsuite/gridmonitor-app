@@ -41,6 +41,10 @@
     "process.execution.details.elapsedTime": "Elapsed time : {date}",
     "process.execution.details.pendingState": "Pending",
     "process.execution.details.skippedState": "Skipped",
+    "process.execution.details.launchedBy": "Launched by",
+    "process.execution.details.scheduledAt": "Scheduled",
+    "process.execution.details.startedAt": "Started",
+    "process.execution.details.completedAt": "Finished",
 
     "process.execution.details.analysisProgress": "Analysis Progress",
     "table.resultsNotAvailable": "Results not available."
