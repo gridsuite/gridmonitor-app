@@ -23,10 +23,10 @@ export type MonitorExecutionEventData = {
 
 // Predicates
 
-export function isProcessExecutionUpdateNotification(notif: any): notif is MonitorExecutionEventData {
+export function isProcessExecutionUpdateNotification(notif: any): boolean {
     return notif?.headers?.updateType === NotificationType.PROCESS_EXECUTION_UPDATED;
 }
 
-export function isProcessStepUpdateNotification(notif: any): notif is MonitorExecutionEventData {
+export function isProcessStepUpdateNotification(notif: any): boolean {
     return notif?.headers?.updateType === NotificationType.PROCESS_EXECUTION_STEPS_UPDATED;
 }
