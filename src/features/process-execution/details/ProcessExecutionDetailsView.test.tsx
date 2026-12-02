@@ -5,12 +5,15 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { screen } from '@testing-library/react';
+import { screen, waitFor } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
+import { Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProcessStatus, StepStatus, type ProcessExecution } from '../../../shared/api/monitor-api';
 import { renderWithProviders } from '../../../test-utils/render-with-providers';
 import { ProcessExecutionDetailsView } from './ProcessExecutionDetailsView';
 import type { ProcessStepModel } from '../models/process-execution';
+import { server } from '../../../test-utils/msw/server';
 
 vi.mock('@gridsuite/commons-ui', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@gridsuite/commons-ui')>();
@@ -121,5 +124,60 @@ describe('ProcessExecutionDetailsView', () => {
         expect(screen.queryByTestId('execution-result-panel')).not.toBeInTheDocument();
         expect(screen.getByText('Results not available.')).toBeInTheDocument();
         expect(await screen.findByText('Load-flow configuration')).toBeInTheDocument();
+    });
+
+    describe('delete execution', () => {
+        const renderWithRoutes = () =>
+            renderWithProviders(
+                <Routes>
+                    <Route
+                        path="/process/results/:id"
+                        element={<ProcessExecutionDetailsView execution={execution} steps={steps} />}
+                    />
+                    <Route path="/process/results" element={<div>executions list</div>} />
+                </Routes>,
+                { initialEntries: ['/process/results/execution-1'] }
+            );
+
+        it('deletes the execution after confirmation and goes back to the list', async () => {
+            const onDelete = vi.fn();
+            server.use(
+                http.delete('*/v1/executions/execution-1', () => {
+                    onDelete();
+                    return new HttpResponse(null, { status: 200 });
+                })
+            );
+            const { user } = renderWithRoutes();
+
+            await user.click(screen.getByRole('button', { name: 'more' }));
+            await user.click(await screen.findByRole('menuitem', { name: 'Delete' }));
+
+            expect(await screen.findByText('Delete the execution and its results ?')).toBeInTheDocument();
+            await user.click(screen.getByRole('button', { name: 'Delete' }));
+
+            expect(await screen.findByText('executions list')).toBeInTheDocument();
+            expect(onDelete).toHaveBeenCalledTimes(1);
+        });
+
+        it('does not delete the execution when the confirmation is cancelled', async () => {
+            const onDelete = vi.fn();
+            server.use(
+                http.delete('*/v1/executions/execution-1', () => {
+                    onDelete();
+                    return new HttpResponse(null, { status: 200 });
+                })
+            );
+            const { user } = renderWithRoutes();
+
+            await user.click(screen.getByRole('button', { name: 'more' }));
+            await user.click(await screen.findByRole('menuitem', { name: 'Delete' }));
+            await user.click(await screen.findByRole('button', { name: 'Cancel' }));
+
+            await waitFor(() => {
+                expect(screen.queryByText('Delete the execution and its results ?')).not.toBeInTheDocument();
+            });
+            expect(onDelete).not.toHaveBeenCalled();
+            expect(screen.queryByText('executions list')).not.toBeInTheDocument();
+        });
     });
 });

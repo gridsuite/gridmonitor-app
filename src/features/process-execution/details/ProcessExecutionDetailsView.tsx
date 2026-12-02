@@ -19,14 +19,16 @@ import {
     useTheme,
 } from '@mui/material';
 
-import { ExpandMore, RotateRightOutlined } from '@mui/icons-material';
+import { Delete as DeleteIcon, ExpandMore, MoreVert as MoreVertIcon, RotateRightOutlined } from '@mui/icons-material';
 import { grey } from '@mui/material/colors';
-import { useEffect, useState } from 'react';
+import { MouseEvent, useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { Link as RouterLink } from 'react-router';
-import { fetchElementNames } from '@gridsuite/commons-ui';
+import { Link as RouterLink, useNavigate } from 'react-router';
+import { fetchElementNames, PopupConfirmationDialog } from '@gridsuite/commons-ui';
 import { ExecutionStatus } from '../../../shared/ui/ExecutionStatus';
+import CommonContextualMenu, { MenuItemType } from '../../../shared/ui/CommonContextualMenu';
 import { ProcessExecution, ProcessStatus } from '../../../shared/api/monitor-api';
+import { useDeleteExecution } from './hooks/use-delete-execution';
 import { getFormattedDate } from '../../../shared/lib/date-time-formatter';
 import { APP_PATHS } from '../../../app/router/paths';
 import ResponsiveStepper from './steps/ResponsiveStepper';
@@ -44,8 +46,12 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     const [isOpen, setIsOpen] = useState(!executionCompleted);
 
     const [names, setNames] = useState<Record<string, string>>({});
+    const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
+    const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
     const intl = useIntl();
+    const navigate = useNavigate();
+    const { deleteExecution } = useDeleteExecution();
 
     const theme = useTheme();
 
@@ -67,6 +73,30 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     }, [execution.processConfigId, execution.caseUuid]);
 
     const boxBackground = theme.palette.mode === 'dark' ? grey[900] : grey[100];
+
+    const handleOpenMenu = (event: MouseEvent<HTMLElement>) => setMenuAnchorEl(event.currentTarget);
+    const handleCloseMenu = () => setMenuAnchorEl(null);
+
+    const handleDeleteExecution = async () => {
+        try {
+            await deleteExecution(execution.id);
+        } catch {
+            setIsDeleteDialogOpen(false);
+            return;
+        }
+        navigate(APP_PATHS.process.results);
+    };
+
+    const menuItems: MenuItemType[] = [
+        {
+            messageDescriptorId: 'delete',
+            icon: <DeleteIcon fontSize="small" />,
+            callback: () => {
+                handleCloseMenu();
+                setIsDeleteDialogOpen(true);
+            },
+        },
+    ];
 
     const handleAccordionChange = (_event: React.SyntheticEvent, expanded: boolean) => {
         setIsOpen(expanded);
@@ -132,6 +162,16 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                         >
                             <FormattedMessage id="Logs" />
                         </Button>
+
+                        <Button variant="outlined" color="secondary" onClick={handleOpenMenu} aria-label="more">
+                            <MoreVertIcon />
+                        </Button>
+                        <CommonContextualMenu
+                            open={Boolean(menuAnchorEl)}
+                            anchorEl={menuAnchorEl}
+                            onClose={handleCloseMenu}
+                            menuItems={menuItems}
+                        />
 
                         <Button variant="contained" disabled>
                             <FormattedMessage id="compare.agregate" />
@@ -225,6 +265,14 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                     </Stack>
                 )}
             </Stack>
+            <PopupConfirmationDialog
+                title="popupConfirmationDialog.deleteExecutionConfirmation.title"
+                message="popupConfirmationDialog.deleteExecutionConfirmation.description"
+                validateButtonLabel="delete"
+                openConfirmationPopup={isDeleteDialogOpen}
+                setOpenConfirmationPopup={setIsDeleteDialogOpen}
+                handlePopupConfirmation={handleDeleteExecution}
+            />
         </Box>
     );
 }

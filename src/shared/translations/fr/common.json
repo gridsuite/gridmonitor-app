@@ -6,6 +6,7 @@
     "modifier": "Modifier",
     "next": "Suivant",
     "launch": "Lancer",
+    "delete": "Supprimer",
     "parameters": "Paramètres",
     "configurationMode": "Mode configuration",
     "nav.executeProcess": "Lancer une analyse",
@@ -60,6 +61,8 @@
     "analysisLaunched": "Analyse lancée",
     "Configurations": "Configurations",
 
+    "popupConfirmationDialog.deleteExecutionConfirmation.title": "Supprimer",
+    "popupConfirmationDialog.deleteExecutionConfirmation.description": "Supprimer l'exécution et ses résultats ?",
     "compare.agregate": "Comparer / Agréger",
     "finishedAt": "Terminé à {date}",
     "elapsedTime": "Temps écoulé : {date}",
