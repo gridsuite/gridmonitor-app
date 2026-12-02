@@ -181,7 +181,7 @@ export function SecurityAnalysisExecutionResultTable({
                 makeResultFilterColumn(
                     field,
                     intl.formatMessage({
-                        id: `processExecution.results.${COLUMN_LABELS[field]}`,
+                        id: `processExecution.results.column.${COLUMN_LABELS[field]}`,
                         defaultMessage: field,
                     }),
                     TableType.SecurityAnalysis,

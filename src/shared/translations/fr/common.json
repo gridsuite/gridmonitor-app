@@ -4,58 +4,13 @@
     "dialog.validate": "Valider",
     "dialog.back": "Précédent",
     "dialog.next": "Suivant",
-    "process.launch": "Lancer",
+
     "topBar.configurationMode": "Mode configuration",
     "topBar.executeProcess": "Lancer une analyse",
     "topBar.configuration": "Configuration",
     "topBar.launchHistory": "Historique d'exécution",
 
-    "processExecution.processType": "Type",
-    "processExecution.processStatus": "Statut",
-    "processExecution.launchedBy": "Lancé par",
-    "processExecution.scheduledAt": "Programmé",
-    "processExecution.startedAt": "Commencé",
-    "processExecution.completedAt": "Terminé",
-
-    "processExecution.title": "Historique d'exécution des chaînes",
-    "processExecution.refreshButton": "Actualiser",
-    "process.config.createButton": "Créer une configuration",
-    "process.config.title": "Configurations de référence",
-
-    "processExecution.details.configuration": "Configuration",
-    "processExecution.details.case": "Situation",
-    "processExecution.run.debugModeCheckbox": "Lancer en mode débug",
-    "processExecution.run.debugModeChipLabel": "Mode Debug activé",
-    "processExecution.run.title": "Lancer une analyse",
-    "processExecution.run.selectConfig": "Sélectionner une configuration",
-    "processExecution.run.selectCase": "Sélectionner une situation",
-    "processExecution.run.referenceConfig": "Configurations de références",
-    "processExecution.run.autoGenCase": "Situation générée par un processus automatique",
-    "processExecution.run.gridExploreCase": "Situation de GridExplore",
-    "processExecution.run.started.followExecution": "Suivre l'exécution",
-    "processExecution.run.started.title": "Analyse lancée",
-    "processExecution.run.config": "Configurations",
-
-    "processExecution.details.compareAggregate": "Comparer / Agréger",
-    "processExecution.details.completedAtDate": "Terminé à {date}",
-    "processExecution.details.elapsedTime": "Temps écoulé : {date}",
-    "processExecution.details.pendingState": "En attente",
-    "processExecution.details.skippedState": "Non exécutée",
-    "processExecution.details.launchedBy": "Lancé par",
-    "processExecution.details.scheduledAt": "Programmé",
-    "processExecution.details.startedAt": "Commencé",
-    "processExecution.details.completedAt": "Terminé",
-
-    "processExecution.details.analysisProgress": "Avancement de l’analyse",
     "table.resultsNotAvailable": "Résultat non disponible.",
 
-    "common.undefined": "Non défini",
-
-    "autoRunConfig": "Configuration des chaînes automatiques",
-    "activeConfigs": "Actives",
-    "configsHistory": "Historique",
-    "AnalysisType": "Type d'analyse",
-    "Name": "Nom",
-    "Since": "Depuis",
-    "ModifiedBy": "Modifié par"
+    "common.undefined": "Non défini"
 }

@@ -76,7 +76,7 @@ type ColumnsArgs = FilterableColumnArgs | NotFilterableColumnArgs;
 const typeColumn = (columnsArgs: ColumnsArgs): ColDef => {
     const { intl, isSortableAndFilterable, getEnumLabel } = columnsArgs;
     return makeAgGridCustomHeaderColumn<CustomAggridAutocompleteFilterParams>({
-        headerName: intl.formatMessage({ id: 'AnalysisType' }),
+        headerName: intl.formatMessage({ id: 'processConfig.column.analysisType' }),
         colId: 'processType',
         field: 'processType',
         pinned: true,
@@ -99,7 +99,7 @@ const typeColumn = (columnsArgs: ColumnsArgs): ColDef => {
 
 const nameColumn = ({ intl, isSortableAndFilterable = false }: ColumnsArgs): ColDef => {
     return makeAgGridCustomHeaderColumn({
-        headerName: intl.formatMessage({ id: 'Name' }),
+        headerName: intl.formatMessage({ id: 'processConfig.column.name' }),
         colId: 'processConfigName',
         field: 'processConfigName',
         minWidth: 300,
@@ -112,7 +112,7 @@ const nameColumn = ({ intl, isSortableAndFilterable = false }: ColumnsArgs): Col
 
 const sinceColumn = ({ intl, isSortableAndFilterable = false }: ColumnsArgs): ColDef => {
     return makeAgGridCustomHeaderColumn({
-        headerName: intl.formatMessage({ id: 'Since' }),
+        headerName: intl.formatMessage({ id: 'processConfig.column.since' }),
         colId: 'processConfigChangedAt',
         field: 'changedAt',
         minWidth: 180,
@@ -124,7 +124,7 @@ const sinceColumn = ({ intl, isSortableAndFilterable = false }: ColumnsArgs): Co
 
 const modifiedByColumn = ({ intl, isSortableAndFilterable = false }: ColumnsArgs): ColDef => {
     return makeAgGridCustomHeaderColumn({
-        headerName: intl.formatMessage({ id: 'ModifiedBy' }),
+        headerName: intl.formatMessage({ id: 'processConfig.column.modifiedBy' }),
         colId: 'processConfigChangedBy',
         field: 'changedBy',
         minWidth: 170,

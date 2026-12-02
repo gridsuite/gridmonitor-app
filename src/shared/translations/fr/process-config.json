@@ -1,0 +1,14 @@
+{
+    "processConfig.createConfigButton": "Créer une configuration",
+    "processConfig.title": "Configuration des chaînes automatiques",
+
+    "processConfig.actives": "Actives",
+    "processConfig.history": "Historique",
+    "processConfig.column.analysisType": "Type d'analyse",
+    "processConfig.column.name": "Nom",
+    "processConfig.column.since": "Depuis",
+    "processConfig.column.modifiedBy": "Modifié par",
+
+    "processConfig.modify.button": "Modifier",
+    "processConfig.modify.title": "Changer la configuration de l'analyse automatique"
+}

@@ -1,6 +1,8 @@
 {
     "LoadingRemoteData": "Chargement des données…",
 
+    "cancel": "Annuler",
+
     "grid.noCalculation": "Aucun calcul disponible",
     "grid.running": "Calcul en cours",
     "grid.failed": "Échec du calcul",

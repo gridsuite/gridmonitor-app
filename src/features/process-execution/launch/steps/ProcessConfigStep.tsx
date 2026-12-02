@@ -23,7 +23,7 @@ export function ProcessConfigStep({
                 formProps={{ sx: { paddingLeft: 2 } }}
                 name="configSource"
                 options={[
-                    { id: 'configurations', label: processExecution.run.config },
+                    { id: 'configurations', label: 'processExecution.run.config' },
                     { id: 'reference', label: 'processExecution.run.referenceConfig', disabled: true },
                 ]}
             />

@@ -4,58 +4,13 @@
     "dialog.validate": "Validate",
     "dialog.back": "Back",
     "dialog.next": "Next",
-    "process.launch": "Run",
+
     "topBar.configurationMode": "Configuration mode",
     "topBar.executeProcess": "Execute process",
     "topBar.configuration": "Configuration",
     "topBar.launchHistory": "Launch history",
 
-    "processExecution.processType": "Type",
-    "processExecution.processStatus": "Status",
-    "processExecution.launchedBy": "Launched by",
-    "processExecution.scheduledAt": "Scheduled",
-    "processExecution.startedAt": "Started",
-    "processExecution.completedAt": "Finished",
-
-    "processExecution.title": "Process execution history",
-    "processExecution.refreshButton": "Refresh",
-    "process.config.createButton": "Create a configuration",
-    "process.config.title": "Reference Configurations",
-
-    "processExecution.details.configuration": "Configuration",
-    "processExecution.details.case": "Case",
-    "processExecution.run.debugModeCheckbox": "Debug mode",
-    "processExecution.run.debugModeChipLabel": "Debug mode activated",
-    "processExecution.run.title": "Run analysis",
-    "processExecution.run.selectConfig": "Select a configuration",
-    "processExecution.run.selectCase": "Select a case",
-    "processExecution.run.referenceConfig": "Reference configurations",
-    "processExecution.run.autoGenCase": "Case from automatic process",
-    "processExecution.run.gridExploreCase": "Case from GridExplore",
-    "processExecution.run.started.followExecution": "Follow execution",
-    "processExecution.run.started.title": "Analysis started",
-    "processExecution.run.config": "Configurations",
-
-    "processExecution.details.compareAggregate": "Compare / Aggregate",
-    "processExecution.details.completedAtDate": "Finished at {date}",
-    "processExecution.details.elapsedTime": "Elapsed time : {date}",
-    "processExecution.details.pendingState": "Pending",
-    "processExecution.details.skippedState": "Skipped",
-    "processExecution.details.launchedBy": "Launched by",
-    "processExecution.details.scheduledAt": "Scheduled",
-    "processExecution.details.startedAt": "Started",
-    "processExecution.details.completedAt": "Finished",
-
-    "processExecution.details.analysisProgress": "Analysis Progress",
     "table.resultsNotAvailable": "Results not available.",
 
-    "common.undefined": "Undefined",
-
-    "autoRunConfig": "Automatic run configuration",
-    "activeConfigs": "Actives",
-    "configsHistory": "History",
-    "AnalysisType": "Analysis type",
-    "Name": "Name",
-    "Since": "Since",
-    "ModifiedBy": "Modified by"
+    "common.undefined": "Undefined"
 }
