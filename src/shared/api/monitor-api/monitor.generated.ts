@@ -218,16 +218,17 @@ const injectedRtkApi = api.injectEndpoints({
         url: `/v1/executions/${queryArg.executionId}/debug-infos`,
       }),
     }),
-    getAutomaticProcessConfig: build.query<
-      GetAutomaticProcessConfigApiResponse,
-      GetAutomaticProcessConfigApiArg
+    getAutomaticProcessConfigs: build.query<
+      GetAutomaticProcessConfigsApiResponse,
+      GetAutomaticProcessConfigsApiArg
     >({
-      query: (queryArg) => ({
-        url: `/v1/automatic-process-configs`,
-        params: {
-          processType: queryArg.processType,
-        },
-      }),
+      query: () => ({ url: `/v1/automatic-process-configs` }),
+    }),
+    getAutomaticProcessConfigsHistory: build.query<
+      GetAutomaticProcessConfigsHistoryApiResponse,
+      GetAutomaticProcessConfigsHistoryApiArg
+    >({
+      query: () => ({ url: `/v1/automatic-process-configs/history` }),
     }),
   }),
   overrideExisting: false,
@@ -397,12 +398,12 @@ export type GetDebugInfosApiArg = {
   /** Execution UUID */
   executionId: string;
 };
-export type GetAutomaticProcessConfigApiResponse =
-  /** status 200 Automatic process config */ string;
-export type GetAutomaticProcessConfigApiArg = {
-  /** Process type */
-  processType: ProcessType;
-};
+export type GetAutomaticProcessConfigsApiResponse =
+  /** status 200 Current automatic process configs */ AutomaticProcessConfigInfos[];
+export type GetAutomaticProcessConfigsApiArg = void;
+export type GetAutomaticProcessConfigsHistoryApiResponse =
+  /** status 200 Automatic process configs history */ AutomaticProcessConfigInfos[];
+export type GetAutomaticProcessConfigsHistoryApiArg = void;
 export type ProcessConfigBase = {
   processType: string;
 };
@@ -516,6 +517,13 @@ export type MatchPosition = {
   page?: number;
   rowIndex?: number;
 };
+export type AutomaticProcessConfigInfos = {
+  processConfigUuid?: string;
+  processConfigName?: string;
+  processType?: ProcessType;
+  changedAt?: string;
+  changedBy?: string;
+};
 export enum ProcessType {
   SecurityAnalysis = "SECURITY_ANALYSIS",
   Loadflow = "LOADFLOW",
@@ -580,5 +588,6 @@ export const {
   useGetExecutionLogsQuery,
   useGetExecutionLogsSearchQuery,
   useGetDebugInfosQuery,
-  useGetAutomaticProcessConfigQuery,
+  useGetAutomaticProcessConfigsQuery,
+  useGetAutomaticProcessConfigsHistoryQuery,
 } = injectedRtkApi;
