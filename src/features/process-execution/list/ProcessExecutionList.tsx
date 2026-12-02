@@ -11,17 +11,19 @@ import { FormattedMessage, useIntl } from 'react-intl';
 import { ProcessExecutionListAlert } from './ProcessExecutionListAlert';
 import { ProcessExecutionListTable } from './ProcessExecutionListTable';
 import { useProcessExecutionList } from './hooks/use-process-execution-list';
-import { CustomAggridReduxProvider } from './custom-aggrid-redux-provider';
+import { ProcessExecutionListProvider } from './ProcessExecutionListProvider';
 
 export function ProcessExecutionList() {
     const intl = useIntl();
     const { executions, isEmpty, isError, isLoading, refresh } = useProcessExecutionList();
 
     return (
-        <CustomAggridReduxProvider>
+        <ProcessExecutionListProvider>
             <ProcessExecutionListAlert isEmpty={isEmpty} isError={isError} isLoading={isLoading} />
             {!isError && (
-                <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', px: 3 }}>
+                <Box
+                    sx={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', px: 3, pb: 1 }}
+                >
                     <Box
                         sx={{
                             display: 'flex',
@@ -41,6 +43,6 @@ export function ProcessExecutionList() {
                     <ProcessExecutionListTable executions={executions} />
                 </Box>
             )}
-        </CustomAggridReduxProvider>
+        </ProcessExecutionListProvider>
     );
 }

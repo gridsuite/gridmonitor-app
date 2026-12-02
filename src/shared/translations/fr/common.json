@@ -49,5 +49,13 @@
     "processExecution.details.analysisProgress": "Avancement de l’analyse",
     "table.resultsNotAvailable": "Résultat non disponible.",
 
-    "common.undefined": "Non défini"
+    "common.undefined": "Non défini",
+
+    "autoRunConfig": "Configuration des chaînes automatiques",
+    "activeConfigs": "Actives",
+    "configsHistory": "Historique",
+    "AnalysisType": "Type d'analyse",
+    "Name": "Nom",
+    "Since": "Depuis",
+    "ModifiedBy": "Modifié par"
 }

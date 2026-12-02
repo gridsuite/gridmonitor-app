@@ -49,5 +49,13 @@
     "processExecution.details.analysisProgress": "Analysis Progress",
     "table.resultsNotAvailable": "Results not available.",
 
-    "common.undefined": "Undefined"
+    "common.undefined": "Undefined",
+
+    "autoRunConfig": "Automatic run configuration",
+    "activeConfigs": "Actives",
+    "configsHistory": "History",
+    "AnalysisType": "Analysis type",
+    "Name": "Name",
+    "Since": "Since",
+    "ModifiedBy": "Modified by"
 }
