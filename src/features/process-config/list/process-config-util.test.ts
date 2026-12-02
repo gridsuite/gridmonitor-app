@@ -7,7 +7,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import { IntlShape } from 'react-intl';
-import { getActiveColumns, getHistoryColumns } from './ProcessConfigListUtil';
+import { getActiveColumns, getHistoryColumns } from './process-config-util';
 
 const intl = { formatMessage: ({ id }: { id: string }) => id } as unknown as IntlShape;
 const getEnumLabel = (value: string) => value;

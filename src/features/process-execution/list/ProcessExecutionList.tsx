@@ -21,7 +21,9 @@ export function ProcessExecutionList() {
         <ProcessExecutionListProvider>
             <ProcessExecutionListAlert isEmpty={isEmpty} isError={isError} isLoading={isLoading} />
             {!isError && (
-                <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', px: 3 }}>
+                <Box
+                    sx={{ display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden', px: 3, pb: 1 }}
+                >
                     <Box
                         sx={{
                             display: 'flex',
