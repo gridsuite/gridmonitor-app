@@ -30,5 +30,7 @@
     "ONE": "Côté 1",
     "THREE": "Côté 3",
     "THREE_PHASE": "Triphasé",
-    "TWO": "Côté 2"
+    "TWO": "Côté 2",
+
+    "PermanentLimitName": "IST"
 }

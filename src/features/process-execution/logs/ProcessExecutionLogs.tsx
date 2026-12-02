@@ -33,7 +33,7 @@ export function ProcessExecutionLogs({ executionId = '' }: Readonly<{ executionI
             <Breadcrumbs separator="/">
                 <Link component={RouterLink} to={APP_PATHS.process.results} underline="hover">
                     <Typography variant="subtitle1">
-                        <FormattedMessage id="process.execution.history.title" />
+                        <FormattedMessage id="processExecution.title" />
                     </Typography>
                 </Link>
 

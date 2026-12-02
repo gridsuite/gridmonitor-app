@@ -132,8 +132,8 @@ export function ExecuteProcessConfigDialog({ open, onClose, onLaunch }: Readonly
             confirmLabel={
                 isLastStep ? intl.formatMessage({ id: 'process.launch' }) : intl.formatMessage({ id: 'dialog.next' })
             }
-            title={<FormattedMessage id="process.execution.run.title" />}
-            chipLabel={debugMode && activeStep !== 0 ? 'process.execution.run.debugModeChipLabel' : undefined}
+            title={<FormattedMessage id="processExecution.run.title" />}
+            chipLabel={debugMode && activeStep !== 0 ? 'processExecution.run.debugModeChipLabel' : undefined}
         >
             <CustomFormProvider {...form} validationSchema={validationSchema}>
                 <Box sx={{ width: '100%', mt: 2.5 }}>

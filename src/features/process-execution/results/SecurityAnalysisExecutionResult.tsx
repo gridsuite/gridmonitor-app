@@ -111,7 +111,7 @@ const COLUMN_LABELS: Record<string, string> = {
     upcomingAcceptableDuration: 'upComingOverloadDuration',
     nextLimitName: 'nextLimitNameCurrentViolation',
     limit: 'limitLabelAOrKv',
-    patlLimit: 'patlLimitValue',
+    patlLimit: 'patlLimit',
     value: 'calculatedValue',
     side: 'limitSide',
     disconnectedLoadActivePower: 'disconnectedLoadActivePower',
@@ -122,15 +122,15 @@ const noopGridReady = (_event: GridReadyEvent) => undefined;
 
 export const NMK_SUBTABS = [
     {
-        messageId: 'process.execution.results.sa.constraintsFromContingencies',
+        messageId: 'processExecution.results.sa.constraintsFromContingencies',
         value: NmkType.CONSTRAINTS_FROM_CONTINGENCIES,
     },
     {
-        messageId: 'process.execution.results.sa.contingenciesFromConstraints',
+        messageId: 'processExecution.results.sa.contingenciesFromConstraints',
         value: NmkType.CONTINGENCIES_FROM_CONSTRAINTS,
     },
     {
-        messageId: 'process.execution.results.sa.cutOffPowerFromConstraints',
+        messageId: 'processExecution.results.sa.cutOffPowerFromConstraints',
         value: NmkType.CUT_OFF_POWER_FROM_CONSTRAINTS,
     },
 ] as const;
@@ -181,7 +181,10 @@ export function SecurityAnalysisExecutionResultTable({
             COLUMN_FIELDS_BY_RESULT_TYPE[nmkType].map((field) =>
                 makeResultFilterColumn(
                     field,
-                    intl.formatMessage({ id: `table.column.${COLUMN_LABELS[field]}`, defaultMessage: field }),
+                    intl.formatMessage({
+                        id: `processExecution.results.${COLUMN_LABELS[field]}`,
+                        defaultMessage: field,
+                    }),
                     TableType.SecurityAnalysis,
                     nmkType,
                     intl
@@ -195,7 +198,7 @@ export function SecurityAnalysisExecutionResultTable({
 
     const handleExportError = useCallback(
         (error: unknown) => {
-            snackWithFallback(snackError, error, { headerId: 'process.execution.results.sa.csvDownloadError' });
+            snackWithFallback(snackError, error, { headerId: 'processExecution.results.sa.csvDownloadError' });
         },
         [snackError]
     );

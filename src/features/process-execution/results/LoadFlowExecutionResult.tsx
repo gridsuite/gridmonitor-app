@@ -59,7 +59,7 @@ export function LoadFlowExecutionResultTable({
             COLUMN_FIELDS.map((field) =>
                 makeResultFilterColumn(
                     field,
-                    intl.formatMessage({ id: `table.column.${field}`, defaultMessage: field }),
+                    intl.formatMessage({ id: `processExecution.results.${field}`, defaultMessage: field }),
                     TableType.Loadflow,
                     RESULT_TYPE,
                     intl

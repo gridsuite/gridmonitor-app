@@ -30,5 +30,7 @@
     "ONE": "Side 1",
     "THREE": "Side 3",
     "THREE_PHASE": "Three-phase",
-    "TWO": "Side 2"
+    "TWO": "Side 2",
+
+    "PermanentLimitName": "PATL"
 }
