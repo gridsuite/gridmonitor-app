@@ -78,13 +78,13 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     const handleCloseMenu = () => setMenuAnchorEl(null);
 
     const handleDeleteExecution = async () => {
-        try {
-            await deleteExecution(execution.id);
-        } catch {
+        await deleteExecution(execution.id)
+        .then(() => {
+            navigate(APP_PATHS.process.results);
+        })
+        .catch(() => {
             setIsDeleteDialogOpen(false);
-            return;
-        }
-        navigate(APP_PATHS.process.results);
+        });
     };
 
     const menuItems: MenuItemType[] = [
