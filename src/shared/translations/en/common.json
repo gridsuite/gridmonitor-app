@@ -40,6 +40,7 @@
     "RUNNING": "Running",
     "COMPLETED": "Finished",
     "FAILED": "Failed",
+    "CANCELED": "Canceled",
 
     "ProcessExecutionHistory": "Process execution history",
     "Refresh": "Refresh",

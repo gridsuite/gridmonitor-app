@@ -7,6 +7,8 @@
 
 import { screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
+import type { ReactNode } from 'react';
+import { IntlProvider, useIntl } from 'react-intl';
 import { Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProcessStatus, StepStatus, type ProcessExecution } from '../../../shared/api/monitor-api';
@@ -82,6 +84,15 @@ const steps: ProcessStepModel[] = [
     },
 ];
 
+function TestMessages({ children }: Readonly<{ children: ReactNode }>) {
+    const intl = useIntl();
+    return (
+        <IntlProvider locale={intl.locale} messages={{ ...intl.messages, UNKNOWN: 'Unknown' }}>
+            {children}
+        </IntlProvider>
+    );
+}
+
 describe('ProcessExecutionDetailsView', () => {
     beforeEach(() => {
         vi.stubGlobal('ResizeObserver', ResizeObserverMock);
@@ -127,12 +138,43 @@ describe('ProcessExecutionDetailsView', () => {
     });
 
     describe('delete execution', () => {
+        it.each([
+            [ProcessStatus.Completed, false],
+            [ProcessStatus.Failed, false],
+            [ProcessStatus.Canceled, false],
+            [ProcessStatus.Running, true],
+            [ProcessStatus.Scheduled, true],
+            ['UNKNOWN' as ProcessStatus, true],
+        ])('sets delete disabled for status %s to %s', async (status, disabled) => {
+            const { user } = renderWithProviders(
+                <TestMessages>
+                    <ProcessExecutionDetailsView execution={{ ...execution, status }} steps={steps} />
+                </TestMessages>
+            );
+
+            await user.click(screen.getByRole('button', { name: 'more' }));
+            const deleteItem = await screen.findByRole('menuitem', { name: 'Delete' });
+            if (disabled) {
+                expect(deleteItem).toHaveAttribute('aria-disabled', 'true');
+                expect(screen.queryByText('Delete the execution and its results ?')).not.toBeInTheDocument();
+            } else {
+                expect(deleteItem).not.toHaveAttribute('aria-disabled', 'true');
+                await user.click(deleteItem);
+                expect(await screen.findByText('Delete the execution and its results ?')).toBeInTheDocument();
+            }
+        });
+
         const renderWithRoutes = () =>
             renderWithProviders(
                 <Routes>
                     <Route
                         path="/process/results/:id"
-                        element={<ProcessExecutionDetailsView execution={execution} steps={steps} />}
+                        element={
+                            <ProcessExecutionDetailsView
+                                execution={{ ...execution, status: ProcessStatus.Completed }}
+                                steps={steps}
+                            />
+                        }
                     />
                     <Route path="/process/results" element={<div>executions list</div>} />
                 </Routes>,

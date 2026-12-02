@@ -467,6 +467,7 @@ export enum ProcessStatus {
   Running = "RUNNING",
   Completed = "COMPLETED",
   Failed = "FAILED",
+  Canceled = "CANCELED"
 }
 export enum StepStatus {
   Scheduled = "SCHEDULED",

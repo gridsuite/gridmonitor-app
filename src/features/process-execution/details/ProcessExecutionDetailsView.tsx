@@ -91,6 +91,9 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
         {
             messageDescriptorId: 'delete',
             icon: <DeleteIcon fontSize="small" />,
+            disabled: ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].some(
+                (status) => status === execution.status?.toUpperCase()
+            ),
             callback: () => {
                 handleCloseMenu();
                 setIsDeleteDialogOpen(true);
@@ -163,19 +166,20 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                             <FormattedMessage id="Logs" />
                         </Button>
 
-                        <Button variant="outlined" color="secondary" onClick={handleOpenMenu} aria-label="more">
+                        <Button variant="contained" disabled>
+                            <FormattedMessage id="compare.agregate" />
+                        </Button>
+
+                        <Button variant="outlined" onClick={handleOpenMenu} aria-label="more">
                             <MoreVertIcon />
                         </Button>
+
                         <CommonContextualMenu
                             open={Boolean(menuAnchorEl)}
                             anchorEl={menuAnchorEl}
                             onClose={handleCloseMenu}
                             menuItems={menuItems}
                         />
-
-                        <Button variant="contained" disabled>
-                            <FormattedMessage id="compare.agregate" />
-                        </Button>
                     </Stack>
                 </Stack>
                 {!executionCompleted && (
