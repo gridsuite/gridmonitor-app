@@ -7,7 +7,6 @@
 import { createCustomAggridReduxProvider } from '../../../shared/lib/aggrid-table-state/create-custom-aggrid-redux-provider';
 import { setTableFilters, setTableSort } from './store/process-execution-list.slice';
 
-// TODO: divide this provider into multiple ones to prevent its usage between different features
 export const ProcessExecutionListProvider = createCustomAggridReduxProvider({
     selectState: (state) => state.processExecutionList,
     setTableSort,

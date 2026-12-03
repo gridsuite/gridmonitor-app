@@ -7,5 +7,5 @@
 
 import { LogType, TableType } from '@gridsuite/commons-ui';
 
-export const PROCESS_EXECUTION_LOGS_STORE = 'processExecutionLogsStore' as unknown as TableType;
+export const PROCESS_EXECUTION_LOGS_STORE = TableType.Logs;
 export const PROCESS_EXECUTION_LOGS = 'processExecutionLogs' as unknown as LogType;

@@ -8,20 +8,24 @@
 import { createSlice } from '@reduxjs/toolkit';
 import { SortWay } from '@gridsuite/commons-ui';
 import { tableStateReducers } from '../../../../shared/lib/aggrid-table-state/table-state.reducers';
-import { PROCESS_CONFIG_ACTIVE, PROCESS_CONFIG_HISTORY, PROCESS_CONFIG_LIST } from './process-config-list.constants';
+import {
+    PROCESS_CONFIG_ACTIVE,
+    PROCESS_CONFIG_HISTORY,
+    PROCESS_CONFIG_LIST_STORE,
+} from './process-config-list.constants';
 import { TableState } from '../../../../shared/lib/aggrid-table-state/table-state.type';
 
 export interface ProcessConfigListState extends TableState {}
 
 const initialState: ProcessConfigListState = {
     tableSort: {
-        [PROCESS_CONFIG_LIST]: {
+        [PROCESS_CONFIG_LIST_STORE]: {
             [PROCESS_CONFIG_ACTIVE]: [{ colId: 'processType', sort: SortWay.ASC }],
             [PROCESS_CONFIG_HISTORY]: [],
         },
     },
     tableFilters: {
-        [PROCESS_CONFIG_LIST]: {
+        [PROCESS_CONFIG_LIST_STORE]: {
             [PROCESS_CONFIG_HISTORY]: [],
         },
     },

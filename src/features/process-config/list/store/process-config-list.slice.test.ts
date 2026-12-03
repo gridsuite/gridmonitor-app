@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import { SortWay } from '@gridsuite/commons-ui';
 import { processConfigListReducer, setTableFilters, setTableSort } from './process-config-list.slice';
-import { PROCESS_CONFIG_HISTORY, PROCESS_CONFIG_LIST } from './process-config-list.constants';
+import { PROCESS_CONFIG_HISTORY, PROCESS_CONFIG_LIST_STORE } from './process-config-list.constants';
 
 describe('processConfigList slice', () => {
     it('keeps sort and filters independent between the two tables', () => {
@@ -16,22 +16,22 @@ describe('processConfigList slice', () => {
         const sorted = processConfigListReducer(
             initial,
             setTableSort({
-                table: PROCESS_CONFIG_LIST,
+                table: PROCESS_CONFIG_LIST_STORE,
                 tab: PROCESS_CONFIG_HISTORY,
                 sorts: [{ colId: 'processConfigChangedAt', sort: SortWay.DESC }],
             })
         );
-        expect(sorted.tableSort[PROCESS_CONFIG_LIST][PROCESS_CONFIG_HISTORY]).toHaveLength(1);
+        expect(sorted.tableSort[PROCESS_CONFIG_LIST_STORE][PROCESS_CONFIG_HISTORY]).toHaveLength(1);
 
         const filtered = processConfigListReducer(
             sorted,
             setTableFilters({
-                filterType: PROCESS_CONFIG_LIST,
+                filterType: PROCESS_CONFIG_LIST_STORE,
                 filterSubType: PROCESS_CONFIG_HISTORY,
                 filters: [{ column: 'processType', value: 'LOADFLOW' } as never],
             })
         );
-        const filters = filtered.tableFilters[PROCESS_CONFIG_LIST];
+        const filters = filtered.tableFilters[PROCESS_CONFIG_LIST_STORE];
         expect(filters[PROCESS_CONFIG_HISTORY]).toHaveLength(1);
     });
 });
