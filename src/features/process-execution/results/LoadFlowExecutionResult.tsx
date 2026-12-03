@@ -86,7 +86,7 @@ export function LoadFlowExecutionResultTable({
                         result={violations}
                         isLoadingResult={isFetching}
                         columnDefs={columns}
-                        tableName={intl.formatMessage({ id: 'LoadFlowResultsCurrentViolations' })}
+                        tableName={intl.formatMessage({ id: 'processExecution.results.lf.exportFileName' })}
                         computationStatus={
                             isError || executionStatus === ProcessStatus.Failed
                                 ? RunningStatus.FAILED

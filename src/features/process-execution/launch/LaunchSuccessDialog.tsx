@@ -44,7 +44,7 @@ export function LaunchSuccessDialog({
             open={open}
             onClose={onClose}
             title={title}
-            cancelLabel={<FormattedMessage id="close" />}
+            cancelLabel={<FormattedMessage id="dialog.close" />}
             showTitle={false}
             maxWidth="xs"
         >
