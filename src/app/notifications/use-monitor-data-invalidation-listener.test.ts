@@ -105,7 +105,7 @@ describe('useProcessInvalidationListener', () => {
     it('invalidates process steps and reports when receiving a step update with executionId', () => {
         const { wrapper } = createTestContext();
 
-        renderHook(() => useProcessInvalidationsListener(), { wrapper });
+        renderHook(() => useMonitorDataInvalidationsListener(), { wrapper });
 
         listenerCallbackMessage?.({
             data: JSON.stringify({
