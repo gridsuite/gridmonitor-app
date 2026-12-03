@@ -19,14 +19,13 @@ import {
     useTheme,
 } from '@mui/material';
 
-import { Delete as DeleteIcon, ExpandMore, MoreVert as MoreVertIcon, RotateRightOutlined } from '@mui/icons-material';
+import { ExpandMore, MoreVert as MoreVertIcon, RotateRightOutlined } from '@mui/icons-material';
 import { grey } from '@mui/material/colors';
 import { MouseEvent, useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Link as RouterLink, useNavigate } from 'react-router';
-import { fetchElementNames, PopupConfirmationDialog } from '@gridsuite/commons-ui';
+import { CommonContextualMenu, fetchElementNames, MenuItemType, PopupConfirmationDialog } from '@gridsuite/commons-ui';
 import { ExecutionStatus } from '../../../shared/ui/ExecutionStatus';
-import CommonContextualMenu, { MenuItemType } from '../../../shared/ui/CommonContextualMenu';
 import { ProcessExecution, ProcessStatus } from '../../../shared/api/monitor-api';
 import { useDeleteExecution } from './hooks/use-delete-execution';
 import { getFormattedDate } from '../../../shared/lib/date-time-formatter';
@@ -79,18 +78,17 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
 
     const handleDeleteExecution = async () => {
         await deleteExecution(execution.id)
-        .then(() => {
-            navigate(APP_PATHS.process.results);
-        })
-        .catch(() => {
-            setIsDeleteDialogOpen(false);
-        });
+            .then(() => {
+                navigate(APP_PATHS.process.results);
+            })
+            .catch(() => {
+                setIsDeleteDialogOpen(false);
+            });
     };
 
     const menuItems: MenuItemType[] = [
         {
             messageDescriptorId: 'delete',
-            icon: <DeleteIcon fontSize="small" />,
             disabled: ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].some(
                 (status) => status === execution.status?.toUpperCase()
             ),

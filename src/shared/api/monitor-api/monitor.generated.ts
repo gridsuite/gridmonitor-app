@@ -524,8 +524,7 @@ export enum ProcessStatus {
   Canceling = "CANCELING",
   Canceled = "CANCELED",
   Completed = "COMPLETED",
-  Failed = "FAILED",
-  Canceled = "CANCELED"
+  Failed = "FAILED"
 }
 export enum ProcessExecutionTriggerType {
   Manual = "MANUAL",
