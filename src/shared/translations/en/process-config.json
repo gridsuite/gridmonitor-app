@@ -1,14 +1,12 @@
 {
-    "processConfig.createConfigButton": "Create a configuration",
-    "processConfig.title": "Automatic run configuration",
-
     "processConfig.actives": "Actives",
-    "processConfig.history": "History",
     "processConfig.column.analysisType": "Analysis type",
+    "processConfig.column.modifiedBy": "Modified by",
     "processConfig.column.name": "Name",
     "processConfig.column.since": "Since",
-    "processConfig.column.modifiedBy": "Modified by",
-
+    "processConfig.createConfigButton": "Create a configuration",
+    "processConfig.history": "History",
     "processConfig.modify.button": "Modify",
-    "processConfig.modify.title": "Change the automatic analysis configuration"
+    "processConfig.modify.title": "Change the automatic analysis configuration",
+    "processConfig.title": "Automatic run configuration"
 }

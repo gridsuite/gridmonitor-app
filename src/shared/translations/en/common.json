@@ -1,16 +1,16 @@
 {
-    "dialog.close": "Close",
-    "dialog.cancel": "Cancel",
-    "dialog.validate": "Validate",
-    "dialog.back": "Back",
-    "dialog.next": "Next",
+    "common.undefined": "Undefined",
 
-    "topBar.configurationMode": "Configuration mode",
-    "topBar.executeProcess": "Execute process",
-    "topBar.configuration": "Configuration",
-    "topBar.launchHistory": "Launch history",
+    "dialog.back": "Back",
+    "dialog.cancel": "Cancel",
+    "dialog.close": "Close",
+    "dialog.next": "Next",
+    "dialog.validate": "Validate",
 
     "table.resultsNotAvailable": "Results not available.",
 
-    "common.undefined": "Undefined"
+    "topBar.configuration": "Configuration",
+    "topBar.configurationMode": "Configuration mode",
+    "topBar.executeProcess": "Execute process",
+    "topBar.launchHistory": "Launch history"
 }
