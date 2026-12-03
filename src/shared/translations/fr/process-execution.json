@@ -2,12 +2,12 @@
     "processExecution.title": "Historique d'exécution des chaînes",
     "processExecution.refreshButton": "Actualiser",
 
-    "processExecution.processType": "Type",
-    "processExecution.processStatus": "Statut",
-    "processExecution.launchedBy": "Lancé par",
-    "processExecution.scheduledAt": "Programmé",
-    "processExecution.startedAt": "Commencé",
-    "processExecution.completedAt": "Terminé",
+    "processExecution.column.processType": "Type",
+    "processExecution.column.processStatus": "Statut",
+    "processExecution.column.launchedBy": "Lancé par",
+    "processExecution.column.scheduledAt": "Programmé",
+    "processExecution.column.startedAt": "Commencé",
+    "processExecution.column.completedAt": "Terminé",
 
     "processExecution.details.configuration": "Configuration",
     "processExecution.details.case": "Situation",

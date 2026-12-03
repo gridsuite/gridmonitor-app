@@ -2,12 +2,12 @@
     "processExecution.title": "Process execution history",
     "processExecution.refreshButton": "Refresh",
 
-    "processExecution.processType": "Type",
-    "processExecution.processStatus": "Status",
-    "processExecution.launchedBy": "Launched by",
-    "processExecution.scheduledAt": "Scheduled",
-    "processExecution.startedAt": "Started",
-    "processExecution.completedAt": "Finished",
+    "processExecution.column.processType": "Type",
+    "processExecution.column.processStatus": "Status",
+    "processExecution.column.launchedBy": "Launched by",
+    "processExecution.column.scheduledAt": "Scheduled",
+    "processExecution.column.startedAt": "Started",
+    "processExecution.column.completedAt": "Finished",
 
     "processExecution.details.configuration": "Configuration",
     "processExecution.details.case": "Case",
