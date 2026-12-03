@@ -21,7 +21,7 @@ import { MONITOR_DEFAULT_COL_DEF } from '../../../../shared/components/ag-grid/a
 import { useEnumLabel } from '../../../../shared/hooks/use-enum-label';
 import { ProcessConfigListProvider } from '../ProcessConfigListProvider';
 import { useAgGridTableState } from '../../../../shared/hooks/use-ag-grid-table-state';
-import { PROCESS_CONFIG_ACTIVE, PROCESS_CONFIG_LIST } from '../store/process-config-list.constants';
+import { PROCESS_CONFIG_ACTIVE, PROCESS_CONFIG_LIST_STORE } from '../store/process-config-list.constants';
 import { useAppSelector } from '../../../../app/store/hooks';
 
 // if a ProcessType does not have any associated active config, we display an empty row for it
@@ -60,7 +60,7 @@ export function ActiveProcessConfigTable() {
     const { onGridReady } = useAgGridTableState({
         gridRef,
         tableSort,
-        sortStore: PROCESS_CONFIG_LIST,
+        sortStore: PROCESS_CONFIG_LIST_STORE,
         tab: PROCESS_CONFIG_ACTIVE,
     });
 
