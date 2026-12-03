@@ -12,7 +12,7 @@ import { Box, Typography } from '@mui/material';
 import { useGetAutomaticProcessConfigsHistoryQuery } from '../../../../shared/api/monitor-api';
 import { getHistoryColumns } from '../process-config-util';
 import { useAppSelector } from '../../../../app/store/hooks';
-import { PROCESS_CONFIG_HISTORY, PROCESS_CONFIG_LIST } from '../store/process-config-list.constants';
+import { PROCESS_CONFIG_HISTORY, PROCESS_CONFIG_LIST_STORE } from '../store/process-config-list.constants';
 import { MonitorAGGrid } from '../../../../shared/components/ag-grid/MonitorAGGrid';
 import { MONITOR_DEFAULT_COL_DEF_WITH_FRONTEND_FILTER } from '../../../../shared/components/ag-grid/ag-grid-default-col-def';
 import { useAgGridTableState } from '../../../../shared/hooks/use-ag-grid-table-state';
@@ -37,7 +37,7 @@ export function HistoryProcessConfigTable() {
         gridRef,
         tableSort,
         tableFilters,
-        sortStore: PROCESS_CONFIG_LIST,
+        sortStore: PROCESS_CONFIG_LIST_STORE,
         tab: PROCESS_CONFIG_HISTORY,
     });
 

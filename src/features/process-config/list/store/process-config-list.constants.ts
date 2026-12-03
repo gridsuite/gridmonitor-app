@@ -8,6 +8,6 @@
 import { TableType } from '@gridsuite/commons-ui';
 
 // TODO: fix this, I think commons-ui should not be aware of all local states of all apps. Maybe change TableType by simple string ?
-export const PROCESS_CONFIG_LIST = 'processConfigList' as unknown as TableType;
+export const PROCESS_CONFIG_LIST_STORE = 'processConfigList' as unknown as TableType;
 export const PROCESS_CONFIG_ACTIVE = 'processConfigActive';
 export const PROCESS_CONFIG_HISTORY = 'processConfigHistory';

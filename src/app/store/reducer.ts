@@ -13,6 +13,8 @@ import { studyApi } from 'shared/api/study-api';
 import { monitorApi } from 'shared/api/monitor-api';
 import { processConfigListReducer } from '../../features/process-config/list/store/process-config-list.slice';
 import { processExecutionListReducer } from '../../features/process-execution/list/store/process-execution-list.slice';
+import { processLogsReducer } from '../../features/process-execution/logs/store/process-logs.slice';
+import { processExecutionResultReducer } from '../../features/process-execution/results/store/process-execution-result.slice';
 
 export const reducer = combineReducers({
     authentication: authenticationReducer,
@@ -20,6 +22,8 @@ export const reducer = combineReducers({
     [configApi.reducerPath]: configApi.reducer,
     [studyApi.reducerPath]: studyApi.reducer,
     processExecutionList: processExecutionListReducer,
+    processLogs: processLogsReducer,
+    processExecutionResult: processExecutionResultReducer,
     processConfigList: processConfigListReducer,
     [exploreApi.reducerPath]: exploreApi.reducer,
 });
