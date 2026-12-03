@@ -49,7 +49,7 @@ export function HistoryProcessConfigTable() {
     return (
         <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 300, pb: 1 }}>
             <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>
-                <FormattedMessage id="configsHistory" />
+                <FormattedMessage id="processConfig.history" />
             </Typography>
             <ProcessConfigListProvider>
                 <MonitorAGGrid

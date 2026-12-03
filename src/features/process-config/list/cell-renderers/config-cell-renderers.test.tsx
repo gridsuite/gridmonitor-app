@@ -26,7 +26,7 @@ describe('ConfigUserCellRenderer', () => {
 describe('ConfigModifyCellRenderer', () => {
     const renderRenderer = (props: Partial<ConfigModifyCellRendererParams>) =>
         render(
-            <IntlProvider locale="en" messages={{ modify: 'Modify' }}>
+            <IntlProvider locale="en" messages={{ 'processConfig.modify.button': 'Modify' }}>
                 <ConfigModifyCellRenderer {...(props as ConfigModifyCellRendererParams)} />
             </IntlProvider>
         );

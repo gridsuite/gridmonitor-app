@@ -99,21 +99,21 @@ const COLUMN_FIELDS_BY_RESULT_TYPE: Record<NmkType, string[]> = {
 };
 
 const COLUMN_LABELS: Record<string, string> = {
-    contingencyId: 'results.columns.contingencyId',
-    status: 'results.columns.status',
-    subjectId: 'Equipment',
-    locationId: 'Bus',
-    limitType: 'ViolationType',
-    limitName: 'LimitNameCurrentViolation',
-    loading: 'LimitLoading',
-    patlLoading: 'PatlLoading',
+    contingencyId: 'contingencyId',
+    status: 'status',
+    subjectId: 'equipment',
+    locationId: 'bus',
+    limitType: 'violationType',
+    limitName: 'limitNameCurrentViolation',
+    loading: 'limitLoading',
+    patlLoading: 'patlLoading',
     acceptableDuration: 'actualOverloadDuration',
     upcomingAcceptableDuration: 'upComingOverloadDuration',
-    nextLimitName: 'NextLimitNameCurrentViolation',
-    limit: 'LimitLabelAOrKv',
-    patlLimit: 'PatlLimitValue',
-    value: 'CalculatedValue',
-    side: 'LimitSide',
+    nextLimitName: 'nextLimitNameCurrentViolation',
+    limit: 'limitLabelAOrKv',
+    patlLimit: 'patlLimit',
+    value: 'calculatedValue',
+    side: 'limitSide',
     disconnectedLoadActivePower: 'disconnectedLoadActivePower',
     disconnectedGenerationActivePower: 'disconnectedGenerationActivePower',
 };
@@ -121,9 +121,18 @@ const COLUMN_LABELS: Record<string, string> = {
 const noopGridReady = (_event: GridReadyEvent) => undefined;
 
 export const NMK_SUBTABS = [
-    { messageId: 'ConstraintsFromContingencies', value: NmkType.CONSTRAINTS_FROM_CONTINGENCIES },
-    { messageId: 'ContingenciesFromConstraints', value: NmkType.CONTINGENCIES_FROM_CONSTRAINTS },
-    { messageId: 'CutOffPowerFromConstraints', value: NmkType.CUT_OFF_POWER_FROM_CONSTRAINTS },
+    {
+        messageId: 'processExecution.results.sa.constraintsFromContingencies',
+        value: NmkType.CONSTRAINTS_FROM_CONTINGENCIES,
+    },
+    {
+        messageId: 'processExecution.results.sa.contingenciesFromConstraints',
+        value: NmkType.CONTINGENCIES_FROM_CONSTRAINTS,
+    },
+    {
+        messageId: 'processExecution.results.sa.cutOffPowerFromConstraints',
+        value: NmkType.CUT_OFF_POWER_FROM_CONSTRAINTS,
+    },
 ] as const;
 
 const RESULT_TYPES: Record<NmkType, SecurityAnalysisResultType> = {
@@ -171,7 +180,10 @@ export function SecurityAnalysisExecutionResultTable({
             COLUMN_FIELDS_BY_RESULT_TYPE[nmkType].map((field) =>
                 makeResultFilterColumn(
                     field,
-                    intl.formatMessage({ id: COLUMN_LABELS[field], defaultMessage: field }),
+                    intl.formatMessage({
+                        id: `processExecution.results.column.${COLUMN_LABELS[field]}`,
+                        defaultMessage: field,
+                    }),
                     TableType.SecurityAnalysis,
                     nmkType,
                     intl
@@ -185,7 +197,7 @@ export function SecurityAnalysisExecutionResultTable({
 
     const handleExportError = useCallback(
         (error: unknown) => {
-            snackWithFallback(snackError, error, { headerId: 'securityAnalysisCsvResultsError' });
+            snackWithFallback(snackError, error, { headerId: 'processExecution.results.sa.csvDownloadError' });
         },
         [snackError]
     );

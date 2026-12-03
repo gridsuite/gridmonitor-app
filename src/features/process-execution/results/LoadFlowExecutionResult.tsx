@@ -57,7 +57,7 @@ export function LoadFlowExecutionResultTable({
             COLUMN_FIELDS.map((field) =>
                 makeResultFilterColumn(
                     field,
-                    intl.formatMessage({ id: `results.columns.${field}`, defaultMessage: field }),
+                    intl.formatMessage({ id: `processExecution.results.column.${field}`, defaultMessage: field }),
                     TableType.Loadflow,
                     RESULT_TYPE,
                     intl
@@ -86,7 +86,7 @@ export function LoadFlowExecutionResultTable({
                         result={violations}
                         isLoadingResult={isFetching}
                         columnDefs={columns}
-                        tableName={intl.formatMessage({ id: 'LoadFlowResultsCurrentViolations' })}
+                        tableName={intl.formatMessage({ id: 'processExecution.results.lf.exportFileName' })}
                         computationStatus={
                             isError || executionStatus === ProcessStatus.Failed
                                 ? RunningStatus.FAILED

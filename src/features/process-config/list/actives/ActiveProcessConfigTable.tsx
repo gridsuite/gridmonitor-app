@@ -67,7 +67,7 @@ export function ActiveProcessConfigTable() {
     return (
         <>
             <Typography variant="h6" sx={{ mt: 3, mb: 1 }}>
-                <FormattedMessage id="activeConfigs" />
+                <FormattedMessage id="processConfig.actives" />
             </Typography>
             {/* makeAgGridCustomHeaderColumn requires this provider even when filtering and sorting are not used. */}{' '}
             <ProcessConfigListProvider>

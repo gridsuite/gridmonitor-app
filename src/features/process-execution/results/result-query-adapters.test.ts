@@ -16,7 +16,10 @@ import {
     serializeResultQuery,
 } from './result-query-adapters';
 
-const intl = createIntl({ locale: 'en', messages: { PermanentLimitName: 'Permanent', Undefined: 'Undefined' } });
+const intl = createIntl({
+    locale: 'en',
+    messages: { PermanentLimitName: 'Permanent', 'common.undefined': 'UNDEFINED' },
+});
 const textFilter = (column: string, value: unknown): FilterConfig => ({
     column,
     value,

@@ -37,7 +37,7 @@ export function ExecutionResultPanel({
         default:
             return (
                 <Alert severity="info">
-                    <FormattedMessage id="resultsNotAvailable" />
+                    <FormattedMessage id="table.resultsNotAvailable" />
                 </Alert>
             );
     }

@@ -1,0 +1,36 @@
+{
+    "SECURITY_ANALYSIS": "Security analysis",
+    "LOADFLOW": "LoadFlow",
+    "SHORT_CIRCUIT": "Short-Circuit analysis",
+
+    "SCHEDULED": "Scheduled",
+    "RUNNING": "Running",
+    "COMPLETED": "Finished",
+    "FAILED": "Failed",
+
+    "APPLY_MODIFICATIONS": "Apply modifications",
+    "LOAD_NETWORK": "Load case",
+    "RUN_SC_COMPUTATION": "Simulate",
+    "RUN_SA_COMPUTATION": "Simulate",
+    "RUN_LF_COMPUTATION": "Simulate",
+
+    "ACTIVE_POWER": "Active power",
+    "APPARENT_POWER": "Apparent power",
+    "BRANCH": "Branch",
+    "BUS": "Bus",
+    "CONVERGED": "Converged",
+    "CURRENT": "Current",
+    "HIGH_SHORT_CIRCUIT_CURRENT": "Isc max",
+    "HIGH_VOLTAGE": "High voltage",
+    "LOW_SHORT_CIRCUIT_CURRENT": "Isc min",
+    "LOW_VOLTAGE": "Low voltage",
+    "MAX_ITERATION_REACHED": "Maximum number of iterations reached",
+    "NO_CALCULATION": "No calculation",
+    "SINGLE_PHASE": "Single-phase",
+    "ONE": "Side 1",
+    "THREE": "Side 3",
+    "THREE_PHASE": "Three-phase",
+    "TWO": "Side 2",
+
+    "PermanentLimitName": "PATL"
+}

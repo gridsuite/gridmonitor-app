@@ -22,7 +22,7 @@ export function ConfigurationModeToggle({ isConfigurationMode }: { readonly isCo
     return (
         <FormControlLabel
             control={<Switch color="secondary" checked={isConfigurationMode} onChange={handleToggle} />}
-            label={intl.formatMessage({ id: 'configurationMode' })}
+            label={intl.formatMessage({ id: 'topBar.configurationMode' })}
             labelPlacement="start"
             slotProps={{ typography: { sx: { color: 'secondary.main' } } }}
             sx={{ mx: 0, flexShrink: 0, whiteSpace: 'nowrap' }}

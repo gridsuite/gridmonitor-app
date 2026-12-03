@@ -18,7 +18,11 @@ import { CaseStep } from './steps/CaseStep';
 import { ProcessConfigStep } from './steps/ProcessConfigStep';
 import { ProcessTypeStep } from './steps/ProcessTypeStep';
 
-const STEP_LABELS = ['processType', 'configuration', 'case'];
+const STEP_LABELS = [
+    'processExecution.run.step.processType',
+    'processExecution.run.step.configuration',
+    'processExecution.run.step.case',
+];
 const LAST_STEP = STEP_LABELS.length - 1;
 
 const configOptions = Object.values(PROCESS_CONFIG_TYPES);
@@ -129,9 +133,13 @@ export function ExecuteProcessConfigDialog({ open, onClose, onLaunch }: Readonly
             onBack={activeStep > 0 ? handleBack : undefined}
             onConfirm={handleConfirm}
             confirmDisabled={isCreating || (isLastStep ? !isValid : !currentStepIsValid)}
-            confirmLabel={isLastStep ? intl.formatMessage({ id: 'launch' }) : intl.formatMessage({ id: 'next' })}
-            title={<FormattedMessage id="runAnalysisTitle" />}
-            chipLabel={debugMode && activeStep !== 0 ? 'debugMode' : undefined}
+            confirmLabel={
+                isLastStep
+                    ? intl.formatMessage({ id: 'processExecution.run.launchButton' })
+                    : intl.formatMessage({ id: 'dialog.next' })
+            }
+            title={<FormattedMessage id="processExecution.run.title" />}
+            chipLabel={debugMode && activeStep !== 0 ? 'processExecution.run.debugModeChipLabel' : undefined}
         >
             <CustomFormProvider {...form} validationSchema={validationSchema}>
                 <Box sx={{ width: '100%', mt: 2.5 }}>

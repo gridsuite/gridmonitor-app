@@ -94,7 +94,7 @@ export function ShortCircuitExecutionResultTable({
 
     const handleExportError = useCallback(
         (error: unknown) => {
-            snackWithFallback(snackError, error, { headerId: 'shortCircuitAnalysisCsvResultsError' });
+            snackWithFallback(snackError, error, { headerId: 'processExecution.results.sc.csvDownloadError' });
         },
         [snackError]
     );

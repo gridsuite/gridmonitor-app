@@ -115,7 +115,7 @@ export function AppDialog({
                     </Box>
                 )}
                 <IconButton
-                    aria-label={intl.formatMessage({ id: 'close' })}
+                    aria-label={intl.formatMessage({ id: 'dialog.close' })}
                     onClick={() => onClose()}
                     size="small"
                     edge="end"
@@ -133,16 +133,16 @@ export function AppDialog({
             >
                 {onBack && (
                     <Button variant="outlined" startIcon={<ChevronLeftIcon />} onClick={() => onBack()}>
-                        {backLabel ?? <FormattedMessage id="back" />}
+                        {backLabel ?? <FormattedMessage id="dialog.back" />}
                     </Button>
                 )}
                 <Box sx={{ marginLeft: 'auto', display: 'flex', gap: 1 }}>
                     <Button variant="text" onClick={() => (onCancel ?? onClose)()}>
-                        {cancelLabel ?? <FormattedMessage id="cancel" />}
+                        {cancelLabel ?? <FormattedMessage id="dialog.cancel" />}
                     </Button>
                     {onConfirm && (
                         <Button variant="contained" disabled={confirmDisabled} onClick={() => onConfirm()}>
-                            {confirmLabel ?? <FormattedMessage id="validate" />}
+                            {confirmLabel ?? <FormattedMessage id="dialog.validate" />}
                         </Button>
                     )}
                 </Box>
