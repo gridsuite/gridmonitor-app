@@ -15,10 +15,30 @@ import type { GetExecutionResultsApiArg } from './monitor.generated';
 
 describe('monitorApi enhancements', () => {
     describe('getExecutionResults', () => {
-        it('should serialize multiple sort criteria as separate query parameters', async () => {
+        it.each([
+            {
+                description: 'sort is undefined',
+                sort: undefined,
+                expectedSort: [],
+            },
+            {
+                description: 'sort is an empty array',
+                sort: [],
+                expectedSort: [''],
+            },
+            {
+                description: 'sort is not an array',
+                sort: 'fault.faultType,asc',
+                expectedSort: ['fault.faultType,asc'],
+            },
+            {
+                description: 'sort is an array with two elements',
+                sort: ['fault.faultType,asc', 'feederResults.connectableId,asc'],
+                expectedSort: ['fault.faultType,asc', 'feederResults.connectableId,asc'],
+            },
+        ])('should preserve the original request when $description', async ({ sort, expectedSort }) => {
             // prepare params for the query
             const executionId = 'execution-1';
-            const sort = ['fault.faultType,asc', 'feederResults.connectableId,asc'];
             const filters = JSON.stringify([
                 {
                     column: 'feederResults.connectableId',
@@ -57,7 +77,7 @@ describe('monitorApi enhancements', () => {
                 resultType: 'ALL_BUSES',
                 page: 0,
                 size: 25,
-                sort,
+                sort: sort as GetExecutionResultsApiArg['sort'],
                 filters,
             };
 
@@ -74,7 +94,7 @@ describe('monitorApi enhancements', () => {
             const { searchParams } = receivedUrl!;
 
             // Each sort criterion must be a separate query parameter.
-            expect(searchParams.getAll('sort')).toEqual(sort);
+            expect(searchParams.getAll('sort')).toEqual(expectedSort);
 
             // Other query parameters must remain unchanged.
             expect(searchParams.get('resultType')).toBe('ALL_BUSES');
