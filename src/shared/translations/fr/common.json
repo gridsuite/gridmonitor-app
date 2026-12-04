@@ -1,4 +1,11 @@
 {
+    "common.undefined": "Non défini",
+
+    "dialog.back": "Précédent",
+    "dialog.cancel": "Annuler",
+    "dialog.close": "Fermer",
+    "dialog.next": "Suivant",
+    "dialog.validate": "Valider",
     "close": "Fermer",
     "cancel": "Annuler",
     "validate": "Valider",
@@ -20,6 +27,12 @@
     "filter.blank": "Est vide",
     "filter.notBlank": "N'est pas vide",
 
+    "table.resultsNotAvailable": "Résultat non disponible.",
+
+    "topBar.configuration": "Configuration",
+    "topBar.configurationMode": "Mode configuration",
+    "topBar.executeProcess": "Lancer une analyse",
+    "topBar.launchHistory": "Historique d'exécution",
     "ProcessType": "Type",
     "ProcessStatus": "Statut",
     "ProcessLaunchedBy": "Lancé par",

@@ -6,24 +6,20 @@
  */
 
 import { createSlice } from '@reduxjs/toolkit';
-import { PROCESS_EXECUTION, SortWay, TableSortConfig, TableType } from '@gridsuite/commons-ui';
-import { tableStateReducers } from '../../../../shared/lib/aggrid-table-state/table-state.reducers';
-import { ProcessTablesState } from './process-execution-list.type';
+import { SortWay, TableSortConfig } from '@gridsuite/commons-ui';
+import { tableStateReducers } from 'shared/lib/aggrid-table-state/table-state.reducers';
+import { TableState } from 'shared/lib/aggrid-table-state/table-state.type';
 import { PROCESS_EXECUTION_LIST, PROCESS_EXECUTION_LIST_STORE } from './process-execution-list.constants';
 
 const initialSortState: TableSortConfig = {
     [PROCESS_EXECUTION_LIST]: [{ colId: 'processScheduledAt', sort: SortWay.DESC }],
 };
 
-const initialProcessExecutionListFilterState = {
+const initialFilterState = {
     [PROCESS_EXECUTION_LIST]: [],
 };
 
-const initialLogsFilterState = {
-    [PROCESS_EXECUTION]: [],
-};
-
-const initialState: ProcessTablesState = {
+const initialState: TableState = {
     tableSort: {
         [PROCESS_EXECUTION_LIST_STORE]: {
             ...initialSortState,
@@ -31,15 +27,9 @@ const initialState: ProcessTablesState = {
     },
     tableFilters: {
         [PROCESS_EXECUTION_LIST_STORE]: {
-            ...initialProcessExecutionListFilterState,
+            ...initialFilterState,
         },
-        [TableType.Logs]: {
-            ...initialLogsFilterState,
-        },
-        [TableType.SecurityAnalysis]: {},
-        [TableType.ShortcircuitAnalysis]: {},
     },
-    tables: { uuid: null },
 };
 
 const processExecutionListSlice = createSlice({

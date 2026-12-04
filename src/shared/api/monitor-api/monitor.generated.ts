@@ -244,7 +244,8 @@ export type UpdateProcessConfigApiResponse = unknown;
 export type UpdateProcessConfigApiArg = {
   /** process config UUID */
   uuid: string;
-  body: LoadFlowConfig | SecurityAnalysisConfig | ShortCircuitConfig;
+  body:
+    LoadFlowConfig | PccMinConfig | SecurityAnalysisConfig | ShortCircuitConfig;
 };
 export type DeleteProcessConfigApiResponse = unknown;
 export type DeleteProcessConfigApiArg = {
@@ -266,7 +267,8 @@ export type GetProcessConfigsApiArg = {
 export type CreateProcessConfigApiResponse =
   /** status 200 process config was created */ string;
 export type CreateProcessConfigApiArg = {
-  body: LoadFlowConfig | SecurityAnalysisConfig | ShortCircuitConfig;
+  body:
+    LoadFlowConfig | PccMinConfig | SecurityAnalysisConfig | ShortCircuitConfig;
 };
 export type DuplicateProcessConfigApiResponse =
   /** status 200 process config was duplicated */ string;
@@ -416,6 +418,14 @@ export type LoadFlowConfig = {
     loadflowParametersUuid: string;
     modifications: ModificationInfo[];
   };
+export type PccMinConfig = {
+  processType: "PccMinConfig";
+} & ProcessConfigBase & {
+    shortCircuitParametersUuid: string;
+    pccMinParametersUuid: string;
+    modifications: ModificationInfo[];
+    watchedGenerators: string[];
+  };
 export type SecurityAnalysisConfig = {
   processType: "SecurityAnalysisConfig";
 } & ProcessConfigBase & {
@@ -431,7 +441,8 @@ export type ShortCircuitConfig = {
   };
 export type PersistedProcessConfig = {
   id?: string;
-  processConfig?: LoadFlowConfig | SecurityAnalysisConfig | ShortCircuitConfig;
+  processConfig?:
+    LoadFlowConfig | PccMinConfig | SecurityAnalysisConfig | ShortCircuitConfig;
 };
 export type CsvExportRequest = {
   headers?: string[];
@@ -517,6 +528,7 @@ export enum ProcessType {
   SecurityAnalysis = "SECURITY_ANALYSIS",
   Loadflow = "LOADFLOW",
   ShortCircuit = "SHORT_CIRCUIT",
+  PccMin = "PCC_MIN",
 }
 export enum ProcessStatus {
   Scheduled = "SCHEDULED",

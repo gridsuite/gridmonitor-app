@@ -76,12 +76,12 @@ export function ChangeAutomaticProcessConfigDialog({
             onCancel={handleClose}
             onConfirm={handleConfirm}
             confirmDisabled={isLoading || !isValid}
-            title={<FormattedMessage id="changeAutomaticProcessConfigTitle" />}
+            title={<FormattedMessage id="processConfig.modify.title" />}
         >
             <CustomFormProvider {...form} validationSchema={validationSchema}>
                 <Stack spacing={2} sx={{ mt: 2 }}>
                     <Typography>
-                        {intl.formatMessage({ id: 'AnalysisType' })} :{' '}
+                        {intl.formatMessage({ id: 'processConfig.analysisType' })} :{' '}
                         {intl.formatMessage({ id: processType, defaultMessage: processType })}
                     </Typography>
                     <DirectoryItemsInput

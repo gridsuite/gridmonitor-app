@@ -8,6 +8,7 @@ import { ProcessType } from './monitor.generated';
 
 export enum NotificationType {
     PROCESS_EXECUTION_UPDATED = 'PROCESS_EXECUTION_UPDATED',
+    PROCESS_EXECUTION_STEPS_UPDATED = 'PROCESS_EXECUTION_STEPS_UPDATED',
     AUTOMATIC_PROCESS_CONFIG_UPDATED = 'AUTOMATIC_PROCESS_CONFIG_UPDATED',
 }
 
@@ -31,8 +32,12 @@ export type MonitorAutomaticProcessConfigEventData = {
 
 // Predicates
 
-export function isProcessExecutionUpdateNotification(notif: any): notif is MonitorExecutionEventData {
+export function isProcessExecutionUpdateNotification(notif: any): boolean {
     return notif?.headers?.updateType === NotificationType.PROCESS_EXECUTION_UPDATED;
+}
+
+export function isProcessStepUpdateNotification(notif: any): boolean {
+    return notif?.headers?.updateType === NotificationType.PROCESS_EXECUTION_STEPS_UPDATED;
 }
 
 export function isAutomaticProcessConfigUpdateNotification(

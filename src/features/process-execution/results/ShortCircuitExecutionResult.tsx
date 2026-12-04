@@ -23,11 +23,11 @@ import type { DisplayedColumnsChangedEvent, GridReadyEvent, RowDataUpdatedEvent 
 import { ProcessStatus, downloadExecutionResultsCsv } from 'shared/api/monitor-api';
 import { SHORT_CIRCUIT_RESULT_TYPES } from 'shared/api/monitor-api/result-subtypes';
 import { useShortCircuitExecutionResults } from './hooks/use-execution-results';
-import { ProcessExecutionListProvider } from '../list/ProcessExecutionListProvider';
 import { EMPTY_RESULT_FILTERS, EMPTY_RESULT_SORT } from './result-column-filters';
 import { prepareShortCircuitQuery, serializeResultQuery } from './result-query-adapters';
 import { useResultPagination } from './hooks/use-result-pagination';
 import { useAppSelector } from '../../../app/store/hooks';
+import { ExecutionResultProvider } from './ExecutionResultProvider';
 
 const RESULT_TYPE = SHORT_CIRCUIT_RESULT_TYPES.AllBuses;
 const FILTER_TAB = mappingTabs(ShortCircuitAnalysisType.ALL_BUSES);
@@ -47,12 +47,12 @@ export function ShortCircuitExecutionResultTable({
     const { snackError } = useSnackMessage();
     const sort = useAppSelector(
         (state) =>
-            state.processExecutionList.tableSort[SHORTCIRCUIT_ANALYSIS_RESULT_SORT_STORE]?.[FILTER_TAB] ??
+            state.processExecutionResult.tableSort[SHORTCIRCUIT_ANALYSIS_RESULT_SORT_STORE]?.[FILTER_TAB] ??
             EMPTY_RESULT_SORT
     );
     const filters = useAppSelector(
         (state) =>
-            state.processExecutionList.tableFilters[TableType.ShortcircuitAnalysis]?.[FILTER_TAB] ??
+            state.processExecutionResult.tableFilters[TableType.ShortcircuitAnalysis]?.[FILTER_TAB] ??
             EMPTY_RESULT_FILTERS
     );
     const query = useMemo(() => prepareShortCircuitQuery(filters, sort), [filters, sort]);
@@ -94,13 +94,13 @@ export function ShortCircuitExecutionResultTable({
 
     const handleExportError = useCallback(
         (error: unknown) => {
-            snackWithFallback(snackError, error, { headerId: 'shortCircuitAnalysisCsvResultsError' });
+            snackWithFallback(snackError, error, { headerId: 'processExecution.results.sc.csvDownloadError' });
         },
         [snackError]
     );
 
     return (
-        <ProcessExecutionListProvider>
+        <ExecutionResultProvider>
             <Box
                 sx={{
                     display: 'flex',
@@ -173,6 +173,6 @@ export function ShortCircuitExecutionResultTable({
                     />
                 </Box>
             </Box>
-        </ProcessExecutionListProvider>
+        </ExecutionResultProvider>
     );
 }

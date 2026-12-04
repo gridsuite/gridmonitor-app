@@ -11,7 +11,12 @@ import { IntlProvider } from 'react-intl';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppDialog, AppDialogProps } from './AppDialog';
 
-const messages = { close: 'Close', back: 'Back', cancel: 'Cancel', validate: 'Validate' };
+const messages = {
+    'dialog.close': 'Close',
+    'dialog.back': 'Back',
+    'dialog.cancel': 'Cancel',
+    'dialog.validate': 'Validate',
+};
 const onClose = vi.fn();
 const onBack = vi.fn();
 const onCancel = vi.fn();

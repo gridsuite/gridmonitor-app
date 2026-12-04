@@ -120,7 +120,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
             <Breadcrumbs separator="/">
                 <Link component={RouterLink} to={APP_PATHS.process.results} underline="hover">
                     <Typography variant="subtitle1">
-                        <FormattedMessage id="processLaunchHistory" />
+                        <FormattedMessage id="processExecution.title" />
                     </Typography>
                 </Link>
 
@@ -166,7 +166,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                         </Button>
 
                         <Button variant="contained" disabled>
-                            <FormattedMessage id="compare.agregate" />
+                            <FormattedMessage id="processExecution.details.compareAggregate" />
                         </Button>
 
                         <IconButton color="primary" onClick={handleOpenMenu} aria-label="more">
@@ -184,7 +184,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                 {!executionCompleted && (
                     <Box sx={{ p: 1, bgcolor: boxBackground }}>
                         <Typography variant="subtitle1" sx={{ px: 1, mb: 2 }}>
-                            <FormattedMessage id="analysisProgress" />
+                            <FormattedMessage id="processExecution.details.analysisProgress" />
                         </Typography>
                         <ResponsiveStepper steps={steps} />
                     </Box>
@@ -217,29 +217,33 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                             }}
                         >
                             <InfoItem
-                                label="ProcessLaunchedBy"
+                                label="processExecution.details.launchedBy"
                                 value={execution.userIdentity ?? execution.userId}
                                 infoType={InfoItemType.User}
                             />
 
                             <InfoItem
-                                label="ProcessScheduledAt"
+                                label="processExecution.details.scheduledAt"
                                 value={getFormattedDate(intl.locale, execution.scheduledAt).formattedDate}
                             />
 
                             <InfoItem
-                                label="ProcessStartedAt"
+                                label="processExecution.details.startedAt"
                                 value={getFormattedDate(intl.locale, execution.startedAt).formattedDate}
                             />
 
                             <InfoItem
-                                label="ProcessCompletedAt"
+                                label="processExecution.details.completedAt"
                                 value={getFormattedDate(intl.locale, execution.completedAt).formattedDate}
                             />
 
-                            <InfoItem label="configuration" value={processConfigName} infoType={InfoItemType.Url} />
+                            <InfoItem
+                                label="processExecution.details.configuration"
+                                value={processConfigName}
+                                infoType={InfoItemType.Url}
+                            />
 
-                            <InfoItem label="case" value={caseName} />
+                            <InfoItem label="processExecution.details.case" value={caseName} />
                         </Grid>
                     </AccordionDetails>
                 </Accordion>
@@ -263,7 +267,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                     >
                         <RotateRightOutlined sx={{ fontSize: 24 }} />
                         <Typography variant="body1">
-                            <FormattedMessage id="resultsNotAvailable" />
+                            <FormattedMessage id="table.resultsNotAvailable" />
                         </Typography>
                     </Stack>
                 )}

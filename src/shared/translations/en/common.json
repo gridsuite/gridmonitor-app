@@ -1,4 +1,11 @@
 {
+    "common.undefined": "Undefined",
+
+    "dialog.back": "Back",
+    "dialog.cancel": "Cancel",
+    "dialog.close": "Close",
+    "dialog.next": "Next",
+    "dialog.validate": "Validate",
     "close": "Close",
     "cancel": "Cancel",
     "validate": "Validate",
@@ -20,6 +27,7 @@
     "filter.blank": "Is empty",
     "filter.notBlank": "Is not empty",
 
+    "table.resultsNotAvailable": "Results not available.",
     "ProcessType": "Type",
     "ProcessStatus": "Status",
     "ProcessLaunchedBy": "Launched by",
@@ -43,6 +51,10 @@
     "FAILED": "Failed",
     "CANCELED": "Canceled",
 
+    "topBar.configuration": "Configuration",
+    "topBar.configurationMode": "Configuration mode",
+    "topBar.executeProcess": "Execute process",
+    "topBar.launchHistory": "Launch history",
     "ProcessExecutionHistory": "Process execution history",
     "Refresh": "Refresh",
     "nav.launchHistory": "Launch history",

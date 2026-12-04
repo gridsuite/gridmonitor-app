@@ -20,7 +20,7 @@ export function ConfigModifyCellRenderer({ data, onModify }: Readonly<ConfigModi
     return (
         <Button size="small" variant="contained" onClick={() => onModify(data)}>
             <WifiProtectedSetup />
-            <FormattedMessage id="modify" />
+            <FormattedMessage id="processConfig.modify.button" />
         </Button>
     );
 }

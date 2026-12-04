@@ -14,8 +14,8 @@ import {
     useNotificationsListener,
 } from '@gridsuite/commons-ui';
 import { isProcessExecutionUpdateNotification } from 'shared/api/monitor-api';
-import { ProcessExecutionListProvider } from '../list/ProcessExecutionListProvider';
 import { useReportViewerProvider } from './hooks/use-report-viewer-provider';
+import { ProcessLogsProvider } from './ProcessLogsProvider';
 
 type ProcessReportViewerProviderProps = PropsWithChildren<{
     executionId: string;
@@ -61,10 +61,10 @@ export function ProcessReportViewerProvider({ executionId, children }: Readonly<
     );
 
     return (
-        <ProcessExecutionListProvider>
+        <ProcessLogsProvider>
             <ReportFetcherContext.Provider value={fetcherContextValue}>
                 <ReportFilterContext.Provider value={filterContextValue}>{children}</ReportFilterContext.Provider>
             </ReportFetcherContext.Provider>
-        </ProcessExecutionListProvider>
+        </ProcessLogsProvider>
     );
 }

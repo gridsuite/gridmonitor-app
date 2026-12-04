@@ -21,8 +21,8 @@ interface NavBarTab {
 }
 
 const leftTabs: NavBarTab[] = [
-    { icon: <MiscellaneousServices />, labelId: 'nav.configuration', path: APP_PATHS.processConfig.root },
-    { icon: <ListAlt />, labelId: 'nav.launchHistory', path: APP_PATHS.process.results },
+    { icon: <MiscellaneousServices />, labelId: 'topBar.configuration', path: APP_PATHS.processConfig.root },
+    { icon: <ListAlt />, labelId: 'topBar.launchHistory', path: APP_PATHS.process.results },
 ];
 
 function TabLabel({ icon, label }: { readonly icon: ReactNode; readonly label: string }) {
@@ -83,7 +83,7 @@ export function ExecuteButton() {
                 }}
             >
                 <Typography sx={{ display: { xs: 'none', sm: 'inline' } }}>
-                    <FormattedMessage id="nav.executeProcess" />
+                    <FormattedMessage id="topBar.executeProcess" />
                 </Typography>
             </Button>
 
