@@ -51,11 +51,9 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
             endpointDefinition.query = (queryArg) => {
                 // @ts-ignore (query already defined in generated api)
                 const request = originalQuery(queryArg);
-
                 if (typeof request === 'string' || !request.params || request.params instanceof URLSearchParams) {
                     return request;
                 }
-
                 // sort array is in format ['col1,asc', 'col2,desc']
                 // and we want to send them as multiple query parameters like ?sort=col1,asc&sort=col2,desc
                 const { sort, ...params } = request.params;
@@ -67,7 +65,6 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
                     sortParams.append('sort', sortExpression);
                 });
                 const separator = request.url.includes('?') ? '&' : '?';
-                console.log('xxx request', { request });
                 return {
                     ...request,
                     url: `${request.url}${separator}${sortParams.toString()}`,
