@@ -13,13 +13,13 @@ import {
     Breadcrumbs,
     Button,
     Grid,
+    IconButton,
     Link,
     Stack,
     Typography,
     useTheme,
 } from '@mui/material';
-
-import { ExpandMore, MoreVert as MoreVertIcon, RotateRightOutlined } from '@mui/icons-material';
+import { Delete as DeleteIcon, ExpandMore, MoreVert as MoreVertIcon, RotateRightOutlined } from '@mui/icons-material';
 import { grey } from '@mui/material/colors';
 import { MouseEvent, useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
@@ -89,6 +89,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     const menuItems: MenuItemType[] = [
         {
             messageDescriptorId: 'delete',
+            icon: <DeleteIcon fontSize="small" />,
             disabled: ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].some(
                 (status) => status === execution.status?.toUpperCase()
             ),
@@ -168,9 +169,9 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                             <FormattedMessage id="compare.agregate" />
                         </Button>
 
-                        <Button variant="outlined" onClick={handleOpenMenu} aria-label="more">
+                        <IconButton color="primary" onClick={handleOpenMenu} aria-label="more">
                             <MoreVertIcon />
-                        </Button>
+                        </IconButton>
 
                         <CommonContextualMenu
                             open={Boolean(menuAnchorEl)}
