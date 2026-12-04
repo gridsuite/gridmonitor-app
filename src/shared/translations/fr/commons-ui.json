@@ -2,6 +2,7 @@
     "LoadingRemoteData": "Chargement des données…",
 
     "cancel": "Annuler",
+    "delete": "Supprimer",
 
     "grid.noCalculation": "Aucun calcul disponible",
     "grid.running": "Calcul en cours",

@@ -6,6 +6,8 @@
     "dialog.close": "Close",
     "dialog.next": "Next",
     "dialog.validate": "Validate",
+    "dialog.deleteExecutionConfirmation.title": "Delete",
+    "dialog.deleteExecutionConfirmation.description": "Delete the execution and its results ?",
 
     "table.resultsNotAvailable": "Results not available.",
 

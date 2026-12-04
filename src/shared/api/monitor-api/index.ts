@@ -18,6 +18,7 @@ export {
     useExecuteProcessMutation,
     useUpdateAutomaticProcessConfigMutation,
     useGetExecutionQuery,
+    useDeleteExecutionMutation,
     useGetExecutionResultsQuery,
     useGetExecutionReportsQuery,
     useGetExecutionReportsSeveritiesQuery,
