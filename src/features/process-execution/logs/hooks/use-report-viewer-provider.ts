@@ -11,15 +11,14 @@ import {
     MatchPosition,
     PagedLogs,
     PaginationConfig,
-    PROCESS_EXECUTION,
     REPORT_SEVERITY,
     ReportFetcherContextValue,
     SeverityLevel,
-    TableType,
 } from '@gridsuite/commons-ui';
 import { useLazyGetExecutionLogsQuery, useLazyGetExecutionLogsSearchQuery } from '../../../../shared/api/monitor-api';
-import { setTableFilters } from '../../list/store/process-execution-list.slice';
 import { useAppDispatch, useAppSelector } from '../../../../app/store/hooks';
+import { PROCESS_EXECUTION_LOGS, PROCESS_EXECUTION_LOGS_STORE } from '../store/process-logs.constants';
+import { setTableFilters } from '../store/process-logs.slice';
 
 const DEFAULT_PAGE_SIZE = 30;
 
@@ -51,7 +50,7 @@ export const mapReportLogs = (reportLogs: RawReportLog[] = []): Log[] => {
 export function useReportViewerProvider(executionId: string | undefined) {
     const dispatch = useAppDispatch();
     const filters = useAppSelector(
-        (state) => state.processExecutionList.tableFilters?.[TableType.Logs]?.[PROCESS_EXECUTION] ?? []
+        (state) => state.processLogs.tableFilters?.[PROCESS_EXECUTION_LOGS_STORE]?.[PROCESS_EXECUTION_LOGS] ?? []
     );
 
     const [pagination, setPagination] = useState<PaginationConfig>({ page: 0, rowsPerPage: DEFAULT_PAGE_SIZE });
@@ -112,8 +111,8 @@ export function useReportViewerProvider(executionId: string | undefined) {
         (newFilters: FilterConfig[]) => {
             dispatch(
                 setTableFilters({
-                    filterType: TableType.Logs,
-                    filterSubType: PROCESS_EXECUTION,
+                    filterType: PROCESS_EXECUTION_LOGS_STORE,
+                    filterSubType: PROCESS_EXECUTION_LOGS,
                     filters: newFilters,
                 })
             );

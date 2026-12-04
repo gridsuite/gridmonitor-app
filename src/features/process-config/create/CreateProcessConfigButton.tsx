@@ -17,7 +17,7 @@ export function CreateProcessConfigButton() {
     return (
         <>
             <Button variant="contained" onClick={() => setDialogOpen(true)} startIcon={<Add />}>
-                <FormattedMessage id="createConfig" />
+                <FormattedMessage id="processConfig.createConfigButton" />
             </Button>
             <CreateProcessConfigDialog open={dialogOpen} onClose={() => setDialogOpen(false)} />
         </>

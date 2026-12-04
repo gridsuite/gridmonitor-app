@@ -29,6 +29,13 @@ const config = {
             files: ['.github/**/*'],
             options: { tabWidth: 2 },
         },
+        {
+            files: ['src/shared/translations/{en,fr}/**/*.json'],
+            excludeFiles: ['**/commons-ui.json', '**/backend.json'],
+            options: {
+                plugins: ['prettier-plugin-properties', 'prettier-plugin-sort-json'],
+            },
+        },
     ],
 };
 export default config;

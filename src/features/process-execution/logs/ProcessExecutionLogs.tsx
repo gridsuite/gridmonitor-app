@@ -4,7 +4,7 @@
  * License, v. 2.0. If a copy of the MPL was not distributed with this
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
-import { PROCESS_EXECUTION, ReportViewer } from '@gridsuite/commons-ui';
+import { ReportViewer } from '@gridsuite/commons-ui';
 import { FormattedMessage } from 'react-intl';
 import { Box, Breadcrumbs, Link, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router';
@@ -13,6 +13,7 @@ import { useProcessExecutionLogs } from './hooks/use-process-execution-logs';
 import { APP_PATHS } from '../../../app/router/paths';
 import { ExecutionStatus } from '../../../shared/ui/ExecutionStatus';
 import { ProcessExecutionLogsAlert } from './ProcessExecutionLogsAlert';
+import { PROCESS_EXECUTION_LOGS } from './store/process-logs.constants';
 
 export function ProcessExecutionLogs({ executionId = '' }: Readonly<{ executionId?: string }>) {
     const { execution, report, severities, isError, isEmpty, isLoading } = useProcessExecutionLogs(executionId);
@@ -33,7 +34,7 @@ export function ProcessExecutionLogs({ executionId = '' }: Readonly<{ executionI
             <Breadcrumbs separator="/">
                 <Link component={RouterLink} to={APP_PATHS.process.results} underline="hover">
                     <Typography variant="subtitle1">
-                        <FormattedMessage id="processLaunchHistory" />
+                        <FormattedMessage id="processExecution.title" />
                     </Typography>
                 </Link>
 
@@ -58,7 +59,7 @@ export function ProcessExecutionLogs({ executionId = '' }: Readonly<{ executionI
             {report && (
                 <Box sx={{ flex: 1, minHeight: 0, mt: 3 }}>
                     <ProcessReportViewerProvider executionId={executionId}>
-                        <ReportViewer report={report} reportType={PROCESS_EXECUTION} severities={severities} />
+                        <ReportViewer report={report} reportType={PROCESS_EXECUTION_LOGS} severities={severities} />
                     </ProcessReportViewerProvider>
                 </Box>
             )}

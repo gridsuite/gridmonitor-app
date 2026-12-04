@@ -104,7 +104,7 @@ describe('ProcessExecutionLogs', () => {
 
         renderLogsPage();
 
-        expect(screen.getByRole('link', { name: /process launch history/i })).toHaveAttribute(
+        expect(screen.getByRole('link', { name: /process execution history/i })).toHaveAttribute(
             'href',
             '/process/results'
         );

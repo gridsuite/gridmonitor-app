@@ -11,11 +11,11 @@ import { useIntl } from 'react-intl';
 import type { ColDef } from 'ag-grid-community';
 import { LimitViolationResult, RunningStatus, TableType } from '@gridsuite/commons-ui';
 import { ProcessStatus } from 'shared/api/monitor-api';
-import { ProcessExecutionListProvider } from '../list/ProcessExecutionListProvider';
 import { EMPTY_RESULT_FILTERS, EMPTY_RESULT_SORT, makeResultFilterColumn } from './result-column-filters';
 import { prepareLoadFlowQuery } from './result-query-adapters';
 import { useLoadFlowExecutionResults } from './hooks/use-execution-results';
 import { useAppSelector } from '../../../app/store/hooks';
+import { ExecutionResultProvider } from './ExecutionResultProvider';
 
 const RESULT_TYPE = 'LIMIT_VIOLATIONS_CURRENT';
 const COLUMN_FIELDS = [
@@ -38,10 +38,10 @@ export function LoadFlowExecutionResultTable({
 }: Readonly<{ executionId: string; executionStatus?: ProcessStatus }>) {
     const intl = useIntl();
     const filters = useAppSelector(
-        (state) => state.processExecutionList.tableFilters[TableType.Loadflow]?.[RESULT_TYPE] ?? EMPTY_RESULT_FILTERS
+        (state) => state.processExecutionResult.tableFilters[TableType.Loadflow]?.[RESULT_TYPE] ?? EMPTY_RESULT_FILTERS
     );
     const sort = useAppSelector(
-        (state) => state.processExecutionList.tableSort[TableType.Loadflow]?.[RESULT_TYPE] ?? EMPTY_RESULT_SORT
+        (state) => state.processExecutionResult.tableSort[TableType.Loadflow]?.[RESULT_TYPE] ?? EMPTY_RESULT_SORT
     );
     const query = useMemo(() => prepareLoadFlowQuery(filters, sort, intl), [filters, sort, intl]);
     const {
@@ -57,7 +57,7 @@ export function LoadFlowExecutionResultTable({
             COLUMN_FIELDS.map((field) =>
                 makeResultFilterColumn(
                     field,
-                    intl.formatMessage({ id: `results.columns.${field}`, defaultMessage: field }),
+                    intl.formatMessage({ id: `processExecution.results.column.${field}`, defaultMessage: field }),
                     TableType.Loadflow,
                     RESULT_TYPE,
                     intl
@@ -67,7 +67,7 @@ export function LoadFlowExecutionResultTable({
     );
 
     return (
-        <ProcessExecutionListProvider>
+        <ExecutionResultProvider>
             <Box
                 sx={{
                     display: 'flex',
@@ -86,7 +86,7 @@ export function LoadFlowExecutionResultTable({
                         result={violations}
                         isLoadingResult={isFetching}
                         columnDefs={columns}
-                        tableName={intl.formatMessage({ id: 'LoadFlowResultsCurrentViolations' })}
+                        tableName={intl.formatMessage({ id: 'processExecution.results.lf.exportFileName' })}
                         computationStatus={
                             isError || executionStatus === ProcessStatus.Failed
                                 ? RunningStatus.FAILED
@@ -98,6 +98,6 @@ export function LoadFlowExecutionResultTable({
                     />
                 </Box>
             </Box>
-        </ProcessExecutionListProvider>
+        </ExecutionResultProvider>
     );
 }

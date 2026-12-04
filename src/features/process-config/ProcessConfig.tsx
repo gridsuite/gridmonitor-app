@@ -23,7 +23,7 @@ function ProcessConfig() {
                     }}
                 >
                     <Typography variant="h5">
-                        <FormattedMessage id="autoRunConfig" />
+                        <FormattedMessage id="processConfig.title" />
                     </Typography>
                     <CreateProcessConfigButton />
                 </Grid>
