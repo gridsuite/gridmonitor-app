@@ -79,7 +79,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     const handleDeleteExecution = async () => {
         await deleteExecution(execution.id)
             .then(() => {
-                navigate(APP_PATHS.process.results);
+                void navigate(APP_PATHS.process.results);
             })
             .catch(() => {
                 setIsDeleteDialogOpen(false);
@@ -90,8 +90,8 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
         {
             messageDescriptorId: 'delete',
             icon: <DeleteIcon fontSize="small" />,
-            disabled: ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].some(
-                (status) => status === execution.status?.toUpperCase()
+            disabled: ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].includes(
+                execution.status?.toUpperCase() as ProcessStatus
             ),
             callback: () => {
                 handleCloseMenu();
