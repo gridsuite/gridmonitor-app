@@ -78,9 +78,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
 
     const handleDeleteExecution = async () => {
         await deleteExecution(execution.id)
-            .then(() => {
-                void navigate(APP_PATHS.process.results);
-            })
+            .then(() => navigate(APP_PATHS.process.results))
             .catch(() => {
                 setIsDeleteDialogOpen(false);
             });
