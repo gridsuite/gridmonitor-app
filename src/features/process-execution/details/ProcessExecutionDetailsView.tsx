@@ -271,8 +271,8 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                 )}
             </Stack>
             <PopupConfirmationDialog
-                title="popupConfirmationDialog.deleteExecutionConfirmation.title"
-                message="popupConfirmationDialog.deleteExecutionConfirmation.description"
+                title="dialog.deleteExecutionConfirmation.title"
+                message="dialog.deleteExecutionConfirmation.description"
                 validateButtonLabel="delete"
                 openConfirmationPopup={isDeleteDialogOpen}
                 setOpenConfirmationPopup={setIsDeleteDialogOpen}
