@@ -58,7 +58,8 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
                 // and we want to send them as multiple query parameters like ?sort=col1,asc&sort=col2,desc
                 const { sort, ...params } = request.params;
                 if (!Array.isArray(sort) || sort.length === 0) {
-                    return request;
+                    // Return request without sort parameter to prevent RTK-Query from serializing it as ?sort=
+                    return { ...request, params };
                 }
                 const sortParams = new URLSearchParams();
                 sort.forEach((sortExpression) => {

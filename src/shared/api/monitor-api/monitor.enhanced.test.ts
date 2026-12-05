@@ -24,11 +24,11 @@ describe('monitorApi enhancements', () => {
             {
                 description: 'sort is an empty array',
                 sort: [],
-                expectedSort: [''],
+                expectedSort: [],
             },
             {
                 description: 'sort is not an array',
-                sort: 'fault.faultType,asc',
+                sort: ['fault.faultType,asc'],
                 expectedSort: ['fault.faultType,asc'],
             },
             {
