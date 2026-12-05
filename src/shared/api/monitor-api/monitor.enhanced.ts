@@ -43,6 +43,36 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
         getAutomaticProcessConfigsHistory: {
             providesTags: [{ type: MonitorTags.AutomaticProcessConfigs }],
         },
+        getExecutionResults(endpoint) {
+            const endpointDefinition = endpoint;
+            const originalQuery = endpointDefinition.query;
+
+            // override with customized sort serialization.
+            endpointDefinition.query = (queryArg) => {
+                // @ts-ignore (query already defined in generated api)
+                const request = originalQuery(queryArg);
+                if (typeof request === 'string' || !request.params || request.params instanceof URLSearchParams) {
+                    return request;
+                }
+                // sort array is in format ['col1,asc', 'col2,desc']
+                // and we want to send them as multiple query parameters like ?sort=col1,asc&sort=col2,desc
+                const { sort, ...params } = request.params;
+                if (!Array.isArray(sort) || sort.length === 0) {
+                    // Return request without sort parameter to prevent RTK-Query from serializing it as ?sort=
+                    return { ...request, params };
+                }
+                const sortParams = new URLSearchParams();
+                sort.forEach((sortExpression) => {
+                    sortParams.append('sort', sortExpression);
+                });
+                const separator = request.url.includes('?') ? '&' : '?';
+                return {
+                    ...request,
+                    url: `${request.url}${separator}${sortParams.toString()}`,
+                    params,
+                };
+            };
+        },
     },
 });
 
