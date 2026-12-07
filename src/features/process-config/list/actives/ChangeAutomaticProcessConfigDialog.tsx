@@ -5,11 +5,11 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import {
     CustomFormProvider,
     DirectoryItemsInput,
@@ -44,7 +44,6 @@ export function ChangeAutomaticProcessConfigDialog({
     processType,
     onClose,
 }: Readonly<ChangeAutomaticProcessConfigDialogProps>) {
-    const intl = useIntl();
     const [updateAutomaticProcessConfig, { isLoading }] = useUpdateAutomaticProcessConfigMutation();
 
     const form = useForm<FormData>({
