@@ -72,5 +72,7 @@
     "processExecution.run.step.processType": "Type d'analyse",
     "processExecution.run.title": "Lancer une analyse",
 
+    "processExecution.stop.success.message": "L’exécution a été arrêtée avec succès.",
+
     "processExecution.title": "Historique d'exécution des chaînes"
 }

@@ -5,9 +5,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Done, AccessTime, Autorenew, ErrorOutlineOutlined } from '@mui/icons-material';
+import { Done, AccessTime, Autorenew, ErrorOutlineOutlined, BlockOutlined } from '@mui/icons-material';
 import { Chip, Icon, Stack, useTheme } from '@mui/material';
-import { cyan, purple } from '@mui/material/colors';
+import { cyan, purple, blueGrey } from '@mui/material/colors';
 import { useIntl } from 'react-intl';
 import { ReactNode } from 'react';
 import { ProcessStatus } from 'shared/api/monitor-api';
@@ -31,6 +31,11 @@ export function ExecutionStatus({ value }: Readonly<{ value: string }>) {
         case ProcessStatus.Scheduled:
             colorVal = theme.palette.mode === 'light' ? cyan[800] : cyan[300];
             iconVal = <AccessTime />;
+            break;
+        case ProcessStatus.Canceled:
+        case ProcessStatus.Canceling:
+            colorVal = theme.palette.mode === 'light' ? blueGrey[800] : blueGrey[300];
+            iconVal = <BlockOutlined />;
             break;
         default:
     }
