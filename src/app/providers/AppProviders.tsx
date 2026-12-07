@@ -22,7 +22,7 @@ import App from 'app/App';
 import { appMessages } from 'app/config/app-messages';
 import { getAppTheme } from 'app/config/app-theme';
 import { useNotificationsUrlGenerator } from 'shared/api/ws/use-notifications-url-generator';
-import { usePreferenceWithFallback } from '../../features/preferences/hooks/use-preference-with-fallback';
+import { usePreferenceWithFallback } from 'features/preferences';
 import { SnackRefRegisterer } from './SnackRefRegisterer';
 
 const basename = new URL(document.querySelector('base')?.href ?? '').pathname;
