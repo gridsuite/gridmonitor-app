@@ -19,6 +19,7 @@ import {
 } from '@gridsuite/commons-ui';
 import { AppDialog } from '../../../../shared/ui/AppDialog';
 import { ProcessType, useUpdateAutomaticProcessConfigMutation } from '../../../../shared/api/monitor-api';
+import { ProcessTypeAlert } from '../../../../shared/ui/ProcessTypeAlert';
 
 const validationSchema = yup.object({
     processConfig: yup
@@ -80,10 +81,7 @@ export function ChangeAutomaticProcessConfigDialog({
         >
             <CustomFormProvider {...form} validationSchema={validationSchema}>
                 <Stack spacing={2} sx={{ mt: 2 }}>
-                    <Typography>
-                        {intl.formatMessage({ id: 'processConfig.analysisType' })} :{' '}
-                        {intl.formatMessage({ id: processType, defaultMessage: processType })}
-                    </Typography>
+                    <ProcessTypeAlert processTypeLabel={processType} />
                     <DirectoryItemsInput
                         name="processConfig"
                         elementType={ElementType.PROCESS_CONFIG}
@@ -94,8 +92,8 @@ export function ChangeAutomaticProcessConfigDialog({
                         hideErrorMessage={false}
                         allowMultiSelect={false}
                         showPlaceHolder={false}
-                        label="selectConfiguration"
-                        titleId="selectConfiguration"
+                        label="processConfig.modify.selectConfiguration"
+                        titleId="processConfig.modify.selectConfiguration"
                     />
                 </Stack>
             </CustomFormProvider>
