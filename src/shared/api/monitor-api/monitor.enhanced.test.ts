@@ -27,7 +27,7 @@ describe('monitorApi enhancements', () => {
                 expectedSort: [],
             },
             {
-                description: 'sort is not an array',
+                description: 'sort is an array with one element',
                 sort: ['fault.faultType,asc'],
                 expectedSort: ['fault.faultType,asc'],
             },
