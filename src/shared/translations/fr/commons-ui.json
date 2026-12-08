@@ -3,6 +3,7 @@
 
     "cancel": "Annuler",
     "delete": "Supprimer",
+    "stop": "Arrêter",
 
     "grid.noCalculation": "Aucun calcul disponible",
     "grid.running": "Calcul en cours",

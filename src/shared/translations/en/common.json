@@ -9,6 +9,8 @@
     "dialog.validate": "Validate",
     "dialog.deleteExecutionConfirmation.title": "Delete",
     "dialog.deleteExecutionConfirmation.description": "Delete the execution and its results ?",
+    "dialog.stopExecutionConfirmation.title": "Stop",
+    "dialog.stopExecutionConfirmation.description": "Stop execution ?",
 
     "table.resultsNotAvailable": "Results not available.",
 
