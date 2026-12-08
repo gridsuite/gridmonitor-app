@@ -31,7 +31,6 @@ import { MouseEvent, useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Link as RouterLink, useNavigate } from 'react-router';
 import { CommonContextualMenu, fetchElementNames, MenuItemType, PopupConfirmationDialog } from '@gridsuite/commons-ui';
-import { snackRef } from 'shared/lib/snack-ref';
 import { ExecutionStatus } from '../../../shared/ui/ExecutionStatus';
 import { ProcessExecution, ProcessStatus } from '../../../shared/api/monitor-api';
 import { useDeleteExecution } from './hooks/use-delete-execution';
@@ -91,19 +90,9 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
         setIsConfirmationDialogOpen(false);
 
         if (action === 'stop') {
-            try {
-                await cancelProcessExecution(execution.id);
-                snackRef.success({ messageTxt: intl.formatMessage({ id: 'processExecution.stop.success.message' }) });
-            } catch {
-                // The dialog is already closed;
-            }
+            await cancelProcessExecution(execution.id);
         } else if (action === 'delete') {
-            try {
-                await deleteExecution(execution.id);
-                await navigate(APP_PATHS.process.results);
-            } catch {
-                // The dialog is already closed;
-            }
+            await deleteExecution(execution.id).then(() => navigate(APP_PATHS.process.results));
         }
     };
 

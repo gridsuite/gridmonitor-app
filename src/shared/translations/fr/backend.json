@@ -8,7 +8,7 @@
     "COMPLETED": "Terminé",
     "FAILED": "Echec",
     "CANCELED": "Annulé",
-    "CANCELLING": "Annulation",
+    "CANCELING": "Annulation",
 
     "APPLY_MODIFICATIONS": "Application des modifications",
     "LOAD_NETWORK": "Récupération de la situation",
