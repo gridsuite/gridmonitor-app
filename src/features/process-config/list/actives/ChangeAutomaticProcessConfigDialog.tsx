@@ -5,11 +5,11 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Stack, Typography } from '@mui/material';
+import { Stack } from '@mui/material';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
-import { FormattedMessage, useIntl } from 'react-intl';
+import { FormattedMessage } from 'react-intl';
 import {
     CustomFormProvider,
     DirectoryItemsInput,
@@ -19,6 +19,7 @@ import {
 } from '@gridsuite/commons-ui';
 import { AppDialog } from '../../../../shared/ui/AppDialog';
 import { ProcessType, useUpdateAutomaticProcessConfigMutation } from '../../../../shared/api/monitor-api';
+import { ProcessTypeAlert } from '../../../../shared/ui/ProcessTypeAlert';
 
 const validationSchema = yup.object({
     processConfig: yup
@@ -43,7 +44,6 @@ export function ChangeAutomaticProcessConfigDialog({
     processType,
     onClose,
 }: Readonly<ChangeAutomaticProcessConfigDialogProps>) {
-    const intl = useIntl();
     const [updateAutomaticProcessConfig, { isLoading }] = useUpdateAutomaticProcessConfigMutation();
 
     const form = useForm<FormData>({
@@ -80,10 +80,7 @@ export function ChangeAutomaticProcessConfigDialog({
         >
             <CustomFormProvider {...form} validationSchema={validationSchema}>
                 <Stack spacing={2} sx={{ mt: 2 }}>
-                    <Typography>
-                        {intl.formatMessage({ id: 'processConfig.analysisType' })} :{' '}
-                        {intl.formatMessage({ id: processType, defaultMessage: processType })}
-                    </Typography>
+                    <ProcessTypeAlert processTypeLabel={processType} />
                     <DirectoryItemsInput
                         name="processConfig"
                         elementType={ElementType.PROCESS_CONFIG}
@@ -94,8 +91,8 @@ export function ChangeAutomaticProcessConfigDialog({
                         hideErrorMessage={false}
                         allowMultiSelect={false}
                         showPlaceHolder={false}
-                        label="selectConfiguration"
-                        titleId="selectConfiguration"
+                        label="processConfig.modify.selectConfiguration"
+                        titleId="processConfig.modify.selectConfiguration"
                     />
                 </Stack>
             </CustomFormProvider>

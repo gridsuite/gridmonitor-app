@@ -7,7 +7,7 @@
 
 import { DirectoryItemsInput, ElementType, RadioInput } from '@gridsuite/commons-ui';
 import { Stack } from '@mui/material';
-import { ProcessTypeAlert } from './ProcessTypeAlert';
+import { ProcessTypeAlert } from '../../../../shared/ui/ProcessTypeAlert';
 
 export function CaseStep({ processTypeLabel }: Readonly<{ processTypeLabel?: string }>) {
     return (
