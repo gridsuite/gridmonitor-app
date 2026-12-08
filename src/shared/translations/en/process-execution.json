@@ -72,7 +72,5 @@
     "processExecution.run.step.processType": "Analysis type",
     "processExecution.run.title": "Run analysis",
 
-    "processExecution.stop.success.message": "Execution stopped successfully.",
-
     "processExecution.title": "Process execution history"
 }
