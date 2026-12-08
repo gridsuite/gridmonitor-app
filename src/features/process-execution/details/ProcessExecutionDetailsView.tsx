@@ -19,7 +19,13 @@ import {
     Typography,
     useTheme,
 } from '@mui/material';
-import { Delete as DeleteIcon, ExpandMore, MoreVert as MoreVertIcon, RotateRightOutlined } from '@mui/icons-material';
+import {
+    Delete as DeleteIcon,
+    ExpandMore,
+    MoreVert as MoreVertIcon,
+    RotateRightOutlined,
+    Stop as StopIcon,
+} from '@mui/icons-material';
 import { grey } from '@mui/material/colors';
 import { MouseEvent, useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
@@ -28,6 +34,7 @@ import { CommonContextualMenu, fetchElementNames, MenuItemType, PopupConfirmatio
 import { ExecutionStatus } from '../../../shared/ui/ExecutionStatus';
 import { ProcessExecution, ProcessStatus } from '../../../shared/api/monitor-api';
 import { useDeleteExecution } from './hooks/use-delete-execution';
+import { useCancelProcessExecution } from './hooks/use-cancel-process-execution';
 import { getFormattedDate } from '../../../shared/lib/date-time-formatter';
 import { APP_PATHS } from '../../../app/router/paths';
 import ResponsiveStepper from './steps/ResponsiveStepper';
@@ -46,11 +53,13 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
 
     const [names, setNames] = useState<Record<string, string>>({});
     const [menuAnchorEl, setMenuAnchorEl] = useState<HTMLElement | null>(null);
-    const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+    const [confirmationAction, setConfirmationAction] = useState<'stop' | 'delete' | null>(null);
+    const [isConfirmationDialogOpen, setIsConfirmationDialogOpen] = useState(false);
 
     const intl = useIntl();
     const navigate = useNavigate();
     const { deleteExecution } = useDeleteExecution();
+    const { cancelProcessExecution } = useCancelProcessExecution();
 
     const theme = useTheme();
 
@@ -76,15 +85,30 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     const handleOpenMenu = (event: MouseEvent<HTMLElement>) => setMenuAnchorEl(event.currentTarget);
     const handleCloseMenu = () => setMenuAnchorEl(null);
 
-    const handleDeleteExecution = async () => {
-        await deleteExecution(execution.id)
-            .then(() => navigate(APP_PATHS.process.results))
-            .catch(() => {
-                setIsDeleteDialogOpen(false);
-            });
+    const handleConfirmation = async () => {
+        const action = confirmationAction;
+        setIsConfirmationDialogOpen(false);
+
+        if (action === 'stop') {
+            await cancelProcessExecution(execution.id);
+        } else if (action === 'delete') {
+            await deleteExecution(execution.id).then(() => navigate(APP_PATHS.process.results));
+        }
     };
 
     const menuItems: MenuItemType[] = [
+        {
+            messageDescriptorId: 'stop',
+            icon: <StopIcon fontSize="small" />,
+            disabled: ![ProcessStatus.Running, ProcessStatus.Scheduled].includes(
+                execution.status?.toUpperCase() as ProcessStatus
+            ),
+            callback: () => {
+                handleCloseMenu();
+                setConfirmationAction('stop');
+                setIsConfirmationDialogOpen(true);
+            },
+        },
         {
             messageDescriptorId: 'delete',
             icon: <DeleteIcon fontSize="small" />,
@@ -93,7 +117,8 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
             ),
             callback: () => {
                 handleCloseMenu();
-                setIsDeleteDialogOpen(true);
+                setConfirmationAction('delete');
+                setIsConfirmationDialogOpen(true);
             },
         },
     ];
@@ -271,12 +296,25 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                 )}
             </Stack>
             <PopupConfirmationDialog
-                title="dialog.deleteExecutionConfirmation.title"
-                message="dialog.deleteExecutionConfirmation.description"
-                validateButtonLabel="delete"
-                openConfirmationPopup={isDeleteDialogOpen}
-                setOpenConfirmationPopup={setIsDeleteDialogOpen}
-                handlePopupConfirmation={handleDeleteExecution}
+                title={
+                    confirmationAction === 'stop'
+                        ? 'dialog.stopExecutionConfirmation.title'
+                        : 'dialog.deleteExecutionConfirmation.title'
+                }
+                message={
+                    confirmationAction === 'stop'
+                        ? 'dialog.stopExecutionConfirmation.description'
+                        : 'dialog.deleteExecutionConfirmation.description'
+                }
+                validateButtonLabel={confirmationAction === 'stop' ? 'stop' : 'delete'}
+                openConfirmationPopup={isConfirmationDialogOpen}
+                setOpenConfirmationPopup={setIsConfirmationDialogOpen}
+                handlePopupConfirmation={handleConfirmation}
+                dialogProps={{
+                    maxWidth: 'xs',
+                    slotProps: { paper: { sx: { minWidth: 320 } } },
+                }}
+                validateButtonProps={{ variant: 'contained' }}
             />
         </Box>
     );
