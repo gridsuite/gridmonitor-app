@@ -230,6 +230,17 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/v1/automatic-process-configs/history` }),
     }),
+    updateExecutionRetained: build.mutation<
+      UpdateExecutionRetainedApiResponse,
+      UpdateExecutionRetainedApiArg
+    >({
+      query: (queryArg) => ({
+        url: `/v1/executions/${queryArg.executionId}/retained`,
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(queryArg.body),
+      }),
+    }),
   }),
   overrideExisting: false,
 });
@@ -404,6 +415,11 @@ export type GetAutomaticProcessConfigsApiArg = void;
 export type GetAutomaticProcessConfigsHistoryApiResponse =
   /** status 200 Automatic process configs history */ AutomaticProcessConfigInfos[];
 export type GetAutomaticProcessConfigsHistoryApiArg = void;
+export type UpdateExecutionRetainedApiResponse = unknown;
+export type UpdateExecutionRetainedApiArg = {
+  executionId: string;
+  body: boolean;
+};
 export type ProcessConfigBase = {
   processType: string;
 };
@@ -482,6 +498,7 @@ export type ProcessExecution = {
   reportId?: string;
   userId: string;
   userIdentity?: string;
+  retained?: boolean;
 };
 export type ProcessExecutionStep = {
   id: string;
@@ -590,4 +607,5 @@ export const {
   useGetDebugInfosQuery,
   useGetAutomaticProcessConfigsQuery,
   useGetAutomaticProcessConfigsHistoryQuery,
+  useUpdateExecutionRetainedMutation,
 } = injectedRtkApi;

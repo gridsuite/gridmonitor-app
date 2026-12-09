@@ -16,15 +16,19 @@ import {
     IconButton,
     Link,
     Stack,
+    Tooltip,
     Typography,
     useTheme,
 } from '@mui/material';
 import {
+    Bookmark as BookmarkIcon,
+    BookmarkRemove as BookmarkRemoveIcon,
     Delete as DeleteIcon,
     ExpandMore,
     MoreVert as MoreVertIcon,
     RotateRightOutlined,
     Stop as StopIcon,
+    SafetyCheck,
 } from '@mui/icons-material';
 import { grey } from '@mui/material/colors';
 import { MouseEvent, useEffect, useState } from 'react';
@@ -34,6 +38,7 @@ import { CommonContextualMenu, fetchElementNames, MenuItemType, PopupConfirmatio
 import { ExecutionStatus } from '../../../shared/ui/ExecutionStatus';
 import { ProcessExecution, ProcessStatus } from '../../../shared/api/monitor-api';
 import { useDeleteExecution } from './hooks/use-delete-execution';
+import { useRetainExecution } from './hooks/use-retain-execution';
 import { useCancelProcessExecution } from './hooks/use-cancel-process-execution';
 import { getFormattedDate } from '../../../shared/lib/date-time-formatter';
 import { APP_PATHS } from '../../../app/router/paths';
@@ -60,6 +65,8 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     const navigate = useNavigate();
     const { deleteExecution } = useDeleteExecution();
     const { cancelProcessExecution } = useCancelProcessExecution();
+    const { updateRetained } = useRetainExecution();
+    const isRetained = execution.retained === true;
 
     const theme = useTheme();
 
@@ -96,6 +103,11 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
         }
     };
 
+    const handleToggleRetained = () => {
+        handleCloseMenu();
+        updateRetained(execution.id, !isRetained).catch(() => undefined);
+    };
+
     const menuItems: MenuItemType[] = [
         {
             messageDescriptorId: 'stop',
@@ -110,11 +122,20 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
             },
         },
         {
+            messageDescriptorId: isRetained
+                ? 'processExecution.details.stopRetaining'
+                : 'processExecution.details.retain',
+            icon: isRetained ? <BookmarkRemoveIcon fontSize="small" /> : <BookmarkIcon fontSize="small" />,
+            callback: handleToggleRetained,
+        },
+        {
             messageDescriptorId: 'delete',
             icon: <DeleteIcon fontSize="small" />,
-            disabled: ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].includes(
-                execution.status?.toUpperCase() as ProcessStatus
-            ),
+            disabled:
+                isRetained ||
+                ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].includes(
+                    execution.status?.toUpperCase() as ProcessStatus
+                ),
             callback: () => {
                 handleCloseMenu();
                 setConfirmationAction('delete');
@@ -168,6 +189,12 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                         <Typography variant="h6" noWrap>
                             <FormattedMessage id={execution.type} />
                         </Typography>
+
+                        {isRetained && (
+                            <Tooltip title={intl.formatMessage({ id: 'processExecution.details.retained' })}>
+                                <SafetyCheck color="primary" fontSize="small" sx={{ alignSelf: 'center' }} />
+                            </Tooltip>
+                        )}
 
                         {execution.status && <ExecutionStatus value={execution.status} />}
                     </Stack>
@@ -310,11 +337,6 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                 openConfirmationPopup={isConfirmationDialogOpen}
                 setOpenConfirmationPopup={setIsConfirmationDialogOpen}
                 handlePopupConfirmation={handleConfirmation}
-                dialogProps={{
-                    maxWidth: 'xs',
-                    slotProps: { paper: { sx: { minWidth: 320 } } },
-                }}
-                validateButtonProps={{ variant: 'contained' }}
             />
         </Box>
     );

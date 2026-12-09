@@ -29,6 +29,12 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
         deleteExecution: {
             invalidatesTags: [{ type: MonitorTags.ProcessExecutions, id: 'LIST' }],
         },
+        updateExecutionRetained: {
+            invalidatesTags: (_result, _error, queryArg) => [
+                { type: MonitorTags.ProcessExecution, id: queryArg.executionId },
+                { type: MonitorTags.ProcessExecutions, id: 'LIST' },
+            ],
+        },
         getStepsInfos: {
             providesTags: (_result, _error, queryArg) => [
                 { type: MonitorTags.ProcessExecutionSteps, id: queryArg.executionId },

@@ -23,6 +23,8 @@ import { ProcessDetailCellRenderer } from './renderers/process-detail-cell-rende
 import { ProcessDateCellRenderer } from './renderers/process-date-cell-renderer';
 import { ProcessTypeCellRenderer } from './renderers/process-type-cell-renderer';
 import { ProcessUserCellRenderer } from './renderers/process-user-cell-renderer';
+import { ProcessRetainedCellRenderer } from './renderers/process-retained-cell-renderer';
+import { RetainedFilter } from './RetainedFilter';
 import { PROCESS_EXECUTION_LIST, PROCESS_EXECUTION_LIST_STORE } from './store/process-execution-list.constants';
 
 interface TableParams {
@@ -213,6 +215,30 @@ export const processExecutionListColumnsDefinition = (
                 sortParams,
             },
             valueGetter: (params) => params.data.completedAt,
+        }),
+
+        makeAgGridCustomHeaderColumn({
+            headerName: '',
+            colId: 'retained',
+            field: 'retained',
+            minWidth: 95,
+            maxWidth: 95,
+            resizable: false,
+            cellRenderer: ProcessRetainedCellRenderer,
+            filterParams: createEnumFilterParams(),
+            context: {
+                sortParams,
+                forceDisplayFilterIcon: true,
+                filterComponent: RetainedFilter,
+                filterComponentParams: {
+                    filterParams: {
+                        dataType: FilterDataTypes.TEXT,
+                        debounceMs: 0,
+                        ...filterParams,
+                    },
+                },
+            },
+            valueGetter: (params) => params.data.retained === true,
         }),
 
         // Process details
