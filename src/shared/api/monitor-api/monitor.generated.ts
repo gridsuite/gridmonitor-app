@@ -26,6 +26,16 @@ const injectedRtkApi = api.injectEndpoints({
         method: "DELETE",
       }),
     }),
+    updateExecutionRetained: build.mutation<
+      UpdateExecutionRetainedApiResponse,
+      UpdateExecutionRetainedApiArg
+    >({
+      query: (queryArg) => ({
+        url: `/v1/executions/${queryArg.executionId}/retained`,
+        method: "PUT",
+        body: queryArg.body,
+      }),
+    }),
     updateAutomaticProcessConfig: build.mutation<
       UpdateAutomaticProcessConfigApiResponse,
       UpdateAutomaticProcessConfigApiArg
@@ -230,17 +240,6 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/v1/automatic-process-configs/history` }),
     }),
-    updateExecutionRetained: build.mutation<
-      UpdateExecutionRetainedApiResponse,
-      UpdateExecutionRetainedApiArg
-    >({
-      query: (queryArg) => ({
-        url: `/v1/executions/${queryArg.executionId}/retained`,
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(queryArg.body),
-      }),
-    }),
   }),
   overrideExisting: false,
 });
@@ -262,6 +261,12 @@ export type DeleteProcessConfigApiResponse = unknown;
 export type DeleteProcessConfigApiArg = {
   /** process config UUID */
   uuid: string;
+};
+export type UpdateExecutionRetainedApiResponse = unknown;
+export type UpdateExecutionRetainedApiArg = {
+  /** Execution UUID */
+  executionId: string;
+  body: boolean;
 };
 export type UpdateAutomaticProcessConfigApiResponse = unknown;
 export type UpdateAutomaticProcessConfigApiArg = {
@@ -415,11 +420,6 @@ export type GetAutomaticProcessConfigsApiArg = void;
 export type GetAutomaticProcessConfigsHistoryApiResponse =
   /** status 200 Automatic process configs history */ AutomaticProcessConfigInfos[];
 export type GetAutomaticProcessConfigsHistoryApiArg = void;
-export type UpdateExecutionRetainedApiResponse = unknown;
-export type UpdateExecutionRetainedApiArg = {
-  executionId: string;
-  body: boolean;
-};
 export type ProcessConfigBase = {
   processType: string;
 };
@@ -586,6 +586,7 @@ export const {
   useGetProcessConfigQuery,
   useUpdateProcessConfigMutation,
   useDeleteProcessConfigMutation,
+  useUpdateExecutionRetainedMutation,
   useUpdateAutomaticProcessConfigMutation,
   useGetProcessConfigsQuery,
   useCreateProcessConfigMutation,
@@ -607,5 +608,4 @@ export const {
   useGetDebugInfosQuery,
   useGetAutomaticProcessConfigsQuery,
   useGetAutomaticProcessConfigsHistoryQuery,
-  useUpdateExecutionRetainedMutation,
 } = injectedRtkApi;
