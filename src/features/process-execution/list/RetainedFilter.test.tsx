@@ -5,54 +5,105 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { screen, waitFor, within } from '@testing-library/react';
-import { http, HttpResponse } from 'msw';
-import { expect, it } from 'vitest';
+import { screen, waitFor } from '@testing-library/react';
+import { AllCommunityModule, createGrid, type GridApi } from 'ag-grid-community';
+import { FilterDataTypes, FilterTextComparators, type FilterConfig } from '@gridsuite/commons-ui';
+import { afterEach, describe, expect, it } from 'vitest';
 import { renderWithProviders } from '../../../test-utils/render-with-providers';
-import { server } from '../../../test-utils/msw/server';
-import { ProcessExecutionList } from './ProcessExecutionList';
+import { RetainedFilter } from './RetainedFilter';
+import { ProcessExecutionListProvider } from './ProcessExecutionListProvider';
+import { PROCESS_EXECUTION_LIST, PROCESS_EXECUTION_LIST_STORE } from './store/process-execution-list.constants';
 
-it('filters retained, not retained and unspecified executions', async () => {
-    const execution = {
-        type: 'SECURITY_ANALYSIS',
-        status: 'FAILED',
-        scheduledAt: '2026-01-01T09:55:00Z',
-        startedAt: '2026-01-01T10:00:00Z',
-        completedAt: '2026-01-01T10:05:00Z',
-    };
-    server.use(
-        http.get('*/v1/executions', () =>
-            HttpResponse.json([
-                { ...execution, id: 'one', userIdentity: 'Retained user', retained: true },
-                { ...execution, id: 'two', userIdentity: 'Other user', retained: false },
-                { ...execution, id: 'three', userIdentity: 'Unspecified user' },
-            ])
-        )
-    );
-    const { container, user } = renderWithProviders(<ProcessExecutionList />);
-    expect(await screen.findByText('Retained user')).toBeVisible();
-    const header = container.querySelector<HTMLElement>('.ag-header-cell[col-id="retained"]');
-    if (!header) throw new Error('Retained column header not found');
-    await user.hover(header);
-    await user.click(within(header).getByTestId('FilterAltIcon'));
+describe('RetainedFilter', () => {
+    let api: GridApi | undefined;
 
-    expect(screen.getByRole('radio', { name: 'All' })).toBeChecked();
-    await user.click(screen.getByRole('radio', { name: 'True only' }));
-    await waitFor(() => {
-        expect(screen.getByText('Retained user')).toBeVisible();
-        expect(screen.queryByText('Other user')).not.toBeInTheDocument();
-        expect(screen.queryByText('Unspecified user')).not.toBeInTheDocument();
+    afterEach(() => {
+        api?.destroy();
     });
-    await user.click(screen.getByRole('radio', { name: 'False only' }));
-    await waitFor(() => {
-        expect(screen.queryByText('Retained user')).not.toBeInTheDocument();
-        expect(screen.getByText('Other user')).toBeVisible();
-        expect(screen.getByText('Unspecified user')).toBeVisible();
+
+    function renderFilter(filters: FilterConfig[] = []) {
+        api = createGrid(document.createElement('div'), { theme: 'legacy' }, { modules: [AllCommunityModule] });
+        const result = renderWithProviders(
+            <ProcessExecutionListProvider>
+                <RetainedFilter
+                    api={api}
+                    colId="retained"
+                    filterParams={{
+                        type: PROCESS_EXECUTION_LIST_STORE,
+                        tab: PROCESS_EXECUTION_LIST,
+                        dataType: FilterDataTypes.TEXT,
+                        debounceMs: 0,
+                    }}
+                />
+            </ProcessExecutionListProvider>,
+            {
+                state: {
+                    processExecutionList: {
+                        tableSort: {},
+                        tableFilters: {
+                            [PROCESS_EXECUTION_LIST_STORE]: { [PROCESS_EXECUTION_LIST]: filters },
+                        },
+                    },
+                },
+            }
+        );
+        return {
+            ...result,
+            getFilters: () =>
+                result.store.getState().processExecutionList.tableFilters[PROCESS_EXECUTION_LIST_STORE][
+                    PROCESS_EXECUTION_LIST
+                ],
+        };
+    }
+
+    it.each([
+        [undefined, 'All'],
+        [['true'], 'True only'],
+        [['false'], 'False only'],
+        [['true', 'false'], 'All'],
+    ])('restores selection %j as %s', (value, label) => {
+        renderFilter(
+            value === undefined
+                ? []
+                : [{ column: 'retained', value, type: FilterTextComparators.EQUALS, dataType: FilterDataTypes.TEXT }]
+        );
+
+        expect(screen.getByRole('radio', { name: label })).toBeChecked();
     });
-    await user.click(screen.getByRole('radio', { name: 'All' }));
-    await waitFor(() => {
-        expect(screen.getByText('Retained user')).toBeVisible();
-        expect(screen.getByText('Other user')).toBeVisible();
-        expect(screen.getByText('Unspecified user')).toBeVisible();
+
+    it.each([
+        ['True only', 'true'],
+        ['False only', 'false'],
+    ])('stores an equality filter when selecting %s', async (label, value) => {
+        const { user, getFilters } = renderFilter();
+
+        await user.click(screen.getByRole('radio', { name: label }));
+
+        await waitFor(() => {
+            expect(screen.getByRole('radio', { name: label })).toBeChecked();
+            expect(getFilters()).toEqual([
+                expect.objectContaining({ column: 'retained', value: [value], type: FilterTextComparators.EQUALS }),
+            ]);
+        });
+    });
+
+    it('clears retention filtering with All and preserves other column filters', async () => {
+        const otherFilter: FilterConfig = {
+            column: 'processStatus',
+            value: ['FAILED'],
+            type: FilterTextComparators.EQUALS,
+            dataType: FilterDataTypes.TEXT,
+        };
+        const { user, getFilters } = renderFilter([
+            otherFilter,
+            { column: 'retained', value: ['true'], type: FilterTextComparators.EQUALS, dataType: FilterDataTypes.TEXT },
+        ]);
+
+        await user.click(screen.getByRole('radio', { name: 'All' }));
+
+        await waitFor(() => {
+            expect(screen.getByRole('radio', { name: 'All' })).toBeChecked();
+            expect(getFilters()).toEqual([otherFilter]);
+        });
     });
 });
