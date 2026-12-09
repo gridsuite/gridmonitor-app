@@ -337,6 +337,11 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                 openConfirmationPopup={isConfirmationDialogOpen}
                 setOpenConfirmationPopup={setIsConfirmationDialogOpen}
                 handlePopupConfirmation={handleConfirmation}
+                dialogProps={{
+                    maxWidth: 'xs',
+                    slotProps: { paper: { sx: { minWidth: 320 } } },
+                }}
+                validateButtonProps={{ variant: 'contained' }}
             />
         </Box>
     );
