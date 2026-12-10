@@ -6,7 +6,7 @@
  */
 
 import { backendFetchFile } from '@gridsuite/commons-ui';
-import { downloadBlob } from './download-file';
+import { downloadBlob } from '../../lib/download-file';
 
 export async function downloadDebugFile(executionId: string): Promise<void> {
     const blob = await backendFetchFile(

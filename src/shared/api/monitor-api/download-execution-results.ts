@@ -6,7 +6,7 @@
  */
 
 import { backendFetchFile } from '@gridsuite/commons-ui';
-import { downloadBlob } from './download-file';
+import { downloadBlob } from '../../lib/download-file';
 import type { ExportExecutionResultsCsvApiArg } from './monitor.generated';
 
 function getQueryParams({
