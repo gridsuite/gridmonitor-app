@@ -7,20 +7,20 @@
 
 import { useCallback, useMemo } from 'react';
 import {
-    TableType,
+    ManagedExportCsvButton,
     mappingTabs,
-    SHORTCIRCUIT_ANALYSIS_RESULT_SORT_STORE,
     RunningStatus,
+    SHORTCIRCUIT_ANALYSIS_RESULT_SORT_STORE,
     ShortCircuitAnalysisResultView,
     ShortCircuitAnalysisType,
-    ManagedExportCsvButton,
     snackWithFallback,
+    TableType,
     useSnackMessage,
 } from '@gridsuite/commons-ui';
 import { Box } from '@mui/material';
 import { useIntl } from 'react-intl';
 import type { DisplayedColumnsChangedEvent, GridReadyEvent, RowDataUpdatedEvent } from 'ag-grid-community';
-import { ProcessStatus, downloadExecutionResultsCsv } from 'shared/api/monitor-api';
+import { downloadExecutionResultsCsv, ProcessStatus } from 'shared/api/monitor-api';
 import { SHORT_CIRCUIT_RESULT_TYPES } from 'shared/api/monitor-api/result-subtypes';
 import { useShortCircuitExecutionResults } from './hooks/use-execution-results';
 import { EMPTY_RESULT_FILTERS, EMPTY_RESULT_SORT } from './result-column-filters';
@@ -31,9 +31,10 @@ import { ExecutionResultProvider } from './ExecutionResultProvider';
 
 const RESULT_TYPE = SHORT_CIRCUIT_RESULT_TYPES.AllBuses;
 const FILTER_TAB = mappingTabs(ShortCircuitAnalysisType.ALL_BUSES);
+// FIXME need to fetch effective values present in result from the server, take several values are hardcoded now for demo
 const FILTER_ENUMS = {
-    faultType: ['BUS', 'BRANCH'],
-    limitType: ['LOW_SHORT_CIRCUIT_CURRENT', 'HIGH_SHORT_CIRCUIT_CURRENT'],
+    faultType: ['THREE_PHASE', 'SINGLE_PHASE'], // FaultType in powsybl-core
+    limitType: ['LOW_SHORT_CIRCUIT_CURRENT', 'HIGH_SHORT_CIRCUIT_CURRENT'], // LimitViolationType in powsybl-core
 };
 const noopGridReady = (_event: GridReadyEvent) => undefined;
 const noopRowDataUpdated = (_event: RowDataUpdatedEvent) => undefined;
