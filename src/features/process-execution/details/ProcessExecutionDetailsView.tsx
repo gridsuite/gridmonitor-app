@@ -124,19 +124,24 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                 setIsConfirmationDialogOpen(true);
             },
         },
-        {
-            messageDescriptorId: 'processExecution.details.menu.download',
-            icon: <DownloadIcon fontSize="small" />,
-            disabled: !execution.isDebug,
-            callback: async () => {
-                handleCloseMenu();
-                try {
-                    await downloadDebugFile(execution.id);
-                } catch {
-                    snackRef.error({ messageTxt: intl.formatMessage({ id: 'message.error.downloadDebugFile' }) });
-                }
-            },
-        },
+        ...(execution.isDebug
+            ? [
+                  {
+                      messageDescriptorId: 'processExecution.details.menu.download',
+                      icon: <DownloadIcon fontSize="small" />,
+                      callback: async () => {
+                          handleCloseMenu();
+                          try {
+                              await downloadDebugFile(execution.id);
+                          } catch {
+                              snackRef.error({
+                                  messageTxt: intl.formatMessage({ id: 'message.error.downloadDebugFile' }),
+                              });
+                          }
+                      },
+                  },
+              ]
+            : []),
     ];
 
     const handleAccordionChange = (_event: React.SyntheticEvent, expanded: boolean) => {
