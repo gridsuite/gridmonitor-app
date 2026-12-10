@@ -20,7 +20,6 @@
     "processExecution.details.skippedState": "Skipped",
     "processExecution.details.startedAt": "Started",
 
-
     "processExecution.refreshButton": "Refresh",
 
     "processExecution.results.column.actualOverloadDuration": "Actual overload",

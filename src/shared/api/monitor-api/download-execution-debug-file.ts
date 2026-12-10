@@ -6,23 +6,13 @@
  */
 
 import { backendFetchFile } from '@gridsuite/commons-ui';
+import { downloadBlob } from './download-file';
 
 export async function downloadDebugFile(executionId: string): Promise<void> {
     const blob = await backendFetchFile(
         `${import.meta.env.VITE_API_GATEWAY}/monitor/v1/executions/${encodeURIComponent(executionId)}/debug-infos`,
-        {
-            method: 'GET',
-        }
+        { method: 'GET' }
     );
-    const anchor = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    try {
-        anchor.href = url;
-        anchor.download = 'monitor_debug_archive.zip';
-        document.body.appendChild(anchor);
-        anchor.click();
-    } finally {
-        anchor.remove();
-        URL.revokeObjectURL(url);
-    }
+
+    downloadBlob(blob, 'monitor_debug_archive.zip');
 }
