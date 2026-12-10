@@ -8,8 +8,8 @@
 import { Box, Stack } from '@mui/material';
 import { PropsWithChildren } from 'react';
 import { DevModeBanner, PARAM_DEVELOPER_MODE } from '@gridsuite/commons-ui';
-import { useStableUserProfile } from 'features/authentication/hooks/use-stable-user-profile';
-import { usePreference } from '../../features/preferences/hooks/use-preference';
+import { usePreference } from 'features/preferences';
+import { useStableUserProfile } from 'features/authentication';
 import AppTopBar from './top-bar/AppTopBar';
 import { AppSideBar } from './side-bar/AppSideBar';
 

@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { ProcessExecutionList } from '../../../features/process-execution/list/ProcessExecutionList';
+import { ProcessExecutionList } from 'features/process-execution';
 
 function ProcessExecutionListPage() {
     return <ProcessExecutionList />;

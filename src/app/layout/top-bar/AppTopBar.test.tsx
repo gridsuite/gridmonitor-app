@@ -7,7 +7,7 @@
 
 import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import type { UserProfile } from 'features/authentication/store/authentication.type';
+import type { UserProfile } from 'features/authentication';
 import { renderWithProviders } from 'test-utils/render-with-providers';
 import { APP_PATHS } from '../../router/paths';
 import AppTopBar from './AppTopBar';
