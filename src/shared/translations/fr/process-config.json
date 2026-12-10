@@ -7,6 +7,7 @@
     "processConfig.createConfigButton": "Créer une configuration",
     "processConfig.history": "Historique",
     "processConfig.modify.button": "Modifier",
+    "processConfig.modify.selectConfiguration": "Sélectionner une configuration",
     "processConfig.modify.title": "Changer la configuration de l'analyse automatique",
     "processConfig.title": "Configuration des chaînes automatiques"
 }

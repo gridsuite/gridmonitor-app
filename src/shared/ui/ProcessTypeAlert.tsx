@@ -11,7 +11,7 @@ import { FormattedMessage } from 'react-intl';
 export function ProcessTypeAlert({ processTypeLabel }: Readonly<{ processTypeLabel?: string }>) {
     return (
         <Alert severity="info" sx={{ p: 1 }}>
-            <FormattedMessage id="processType" /> :{' '}
+            <FormattedMessage id="common.analysisType" /> :{' '}
             <strong>
                 <FormattedMessage id={processTypeLabel} />
             </strong>

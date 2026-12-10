@@ -7,6 +7,7 @@
     "processConfig.createConfigButton": "Create a configuration",
     "processConfig.history": "History",
     "processConfig.modify.button": "Modify",
+    "processConfig.modify.selectConfiguration": "Select a configuration",
     "processConfig.modify.title": "Change the automatic analysis configuration",
     "processConfig.title": "Automatic run configuration"
 }

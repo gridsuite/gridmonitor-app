@@ -1,4 +1,5 @@
 {
+    "common.analysisType": "Type d'analyse",
     "common.undefined": "Non défini",
 
     "dialog.back": "Précédent",
@@ -8,6 +9,8 @@
     "dialog.validate": "Valider",
     "dialog.deleteExecutionConfirmation.title": "Supprimer",
     "dialog.deleteExecutionConfirmation.description": "Supprimer l'exécution et ses résultats ?",
+    "dialog.stopExecutionConfirmation.title": "Arrêter",
+    "dialog.stopExecutionConfirmation.description": "Arrêter l'exécution ?",
 
     "table.resultsNotAvailable": "Résultat non disponible.",
 
