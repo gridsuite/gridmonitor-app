@@ -19,6 +19,14 @@
     "processExecution.details.skippedState": "Non exécutée",
     "processExecution.details.startedAt": "Commencé",
 
+    "processExecution.details.retain": "Conserver",
+    "processExecution.details.retained": "Conservée",
+    "processExecution.details.stopRetaining": "Ne plus conserver",
+
+    "processExecution.filter.retained.all": "Tous",
+    "processExecution.filter.retained.false": "Uniquement faux",
+    "processExecution.filter.retained.true": "Uniquement vrai",
+
     "processExecution.refreshButton": "Actualiser",
 
     "processExecution.results.column.actualOverloadDuration": "Tempo effective",

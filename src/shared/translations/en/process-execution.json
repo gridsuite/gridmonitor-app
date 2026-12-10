@@ -19,6 +19,14 @@
     "processExecution.details.skippedState": "Skipped",
     "processExecution.details.startedAt": "Started",
 
+    "processExecution.details.retain": "Retain",
+    "processExecution.details.retained": "Retained",
+    "processExecution.details.stopRetaining": "Stop retaining",
+
+    "processExecution.filter.retained.all": "All",
+    "processExecution.filter.retained.false": "False only",
+    "processExecution.filter.retained.true": "True only",
+
     "processExecution.refreshButton": "Refresh",
 
     "processExecution.results.column.actualOverloadDuration": "Actual overload",

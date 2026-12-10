@@ -143,6 +143,61 @@ describe('ProcessExecutionDetailsView', () => {
         expect(await screen.findByText('Load-flow configuration')).toBeInTheDocument();
     });
 
+    describe('retain execution', () => {
+        const completed = { ...execution, status: ProcessStatus.Completed };
+
+        it('retains the execution from the menu', async () => {
+            const onRetain = vi.fn();
+            server.use(
+                http.put('*/v1/executions/execution-1/retained', async ({ request }) => {
+                    onRetain(await request.json());
+                    return new HttpResponse(null, { status: 200 });
+                })
+            );
+            const { user } = renderWithProviders(
+                <TestMessages>
+                    <ProcessExecutionDetailsView execution={completed} steps={steps} />
+                </TestMessages>
+            );
+
+            expect(screen.queryByTestId('SafetyCheckIcon')).not.toBeInTheDocument();
+            await user.click(screen.getByRole('button', { name: 'more' }));
+            expect(await screen.findByRole('menuitem', { name: 'Delete' })).not.toHaveAttribute(
+                'aria-disabled',
+                'true'
+            );
+            await user.click(screen.getByRole('menuitem', { name: 'Retain' }));
+
+            await waitFor(() => expect(onRetain).toHaveBeenCalledWith(true));
+        });
+
+        it('shows the retained icon, offers to stop retaining and disables delete', async () => {
+            const onRetain = vi.fn();
+            server.use(
+                http.put('*/v1/executions/execution-1/retained', async ({ request }) => {
+                    onRetain(await request.json());
+                    return new HttpResponse(null, { status: 200 });
+                })
+            );
+            const { user } = renderWithProviders(
+                <TestMessages>
+                    <ProcessExecutionDetailsView execution={{ ...completed, retained: true }} steps={steps} />
+                </TestMessages>
+            );
+
+            const icon = screen.getByLabelText('Retained');
+            expect(icon).toHaveAttribute('data-testid', 'SafetyCheckIcon');
+            await user.hover(icon);
+            expect(await screen.findByRole('tooltip')).toHaveTextContent('Retained');
+            await user.click(screen.getByRole('button', { name: 'more' }));
+            expect(await screen.findByRole('menuitem', { name: 'Delete' })).toHaveAttribute('aria-disabled', 'true');
+            expect(screen.queryByRole('menuitem', { name: 'Retain' })).not.toBeInTheDocument();
+            await user.click(screen.getByRole('menuitem', { name: 'Stop retaining' }));
+
+            await waitFor(() => expect(onRetain).toHaveBeenCalledWith(false));
+        });
+    });
+
     describe('delete execution', () => {
         it.each([
             [ProcessStatus.Completed, false],

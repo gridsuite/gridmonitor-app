@@ -26,6 +26,16 @@ const injectedRtkApi = api.injectEndpoints({
         method: "DELETE",
       }),
     }),
+    updateExecutionRetained: build.mutation<
+      UpdateExecutionRetainedApiResponse,
+      UpdateExecutionRetainedApiArg
+    >({
+      query: (queryArg) => ({
+        url: `/v1/executions/${queryArg.executionId}/retained`,
+        method: "PUT",
+        body: queryArg.body,
+      }),
+    }),
     updateAutomaticProcessConfig: build.mutation<
       UpdateAutomaticProcessConfigApiResponse,
       UpdateAutomaticProcessConfigApiArg
@@ -251,6 +261,12 @@ export type DeleteProcessConfigApiResponse = unknown;
 export type DeleteProcessConfigApiArg = {
   /** process config UUID */
   uuid: string;
+};
+export type UpdateExecutionRetainedApiResponse = unknown;
+export type UpdateExecutionRetainedApiArg = {
+  /** Execution UUID */
+  executionId: string;
+  body: boolean;
 };
 export type UpdateAutomaticProcessConfigApiResponse = unknown;
 export type UpdateAutomaticProcessConfigApiArg = {
@@ -482,6 +498,7 @@ export type ProcessExecution = {
   reportId?: string;
   userId: string;
   userIdentity?: string;
+  retained?: boolean;
 };
 export type ProcessExecutionStep = {
   id: string;
@@ -569,6 +586,7 @@ export const {
   useGetProcessConfigQuery,
   useUpdateProcessConfigMutation,
   useDeleteProcessConfigMutation,
+  useUpdateExecutionRetainedMutation,
   useUpdateAutomaticProcessConfigMutation,
   useGetProcessConfigsQuery,
   useCreateProcessConfigMutation,
