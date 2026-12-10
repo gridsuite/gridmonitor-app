@@ -482,6 +482,7 @@ export type ProcessExecution = {
   reportId?: string;
   userId: string;
   userIdentity?: string;
+  isDebug?: boolean;
 };
 export type ProcessExecutionStep = {
   id: string;

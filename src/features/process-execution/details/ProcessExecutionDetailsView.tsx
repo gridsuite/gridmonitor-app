@@ -21,6 +21,7 @@ import {
 } from '@mui/material';
 import {
     Delete as DeleteIcon,
+    Download as DownloadIcon,
     ExpandMore,
     MoreVert as MoreVertIcon,
     RotateRightOutlined,
@@ -31,6 +32,8 @@ import { MouseEvent, useEffect, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
 import { Link as RouterLink, useNavigate } from 'react-router';
 import { CommonContextualMenu, fetchElementNames, MenuItemType, PopupConfirmationDialog } from '@gridsuite/commons-ui';
+import { downloadDebugFile } from 'shared/api/monitor-api/download-execution-debug-file';
+import { snackRef } from 'shared/lib/snack-ref';
 import { ExecutionStatus } from '../../../shared/ui/ExecutionStatus';
 import { ProcessExecution, ProcessStatus } from '../../../shared/api/monitor-api';
 import { useDeleteExecution } from './hooks/use-delete-execution';
@@ -119,6 +122,19 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                 handleCloseMenu();
                 setConfirmationAction('delete');
                 setIsConfirmationDialogOpen(true);
+            },
+        },
+        {
+            messageDescriptorId: 'processExecution.details.menu.download',
+            icon: <DownloadIcon fontSize="small" />,
+            disabled: !execution.isDebug,
+            callback: async () => {
+                handleCloseMenu();
+                try {
+                    await downloadDebugFile(execution.id);
+                } catch {
+                    snackRef.error({ messageTxt: intl.formatMessage({ id: 'message.error.downloadDebugFile' }) });
+                }
             },
         },
     ];
