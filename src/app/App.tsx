@@ -18,13 +18,13 @@ import {
     selectAuthenticationRouterError,
     selectShowAuthenticationRouterLogin,
     selectSignInCallbackError,
-} from 'features/authentication/store/authentication.selectors';
+    useStableUserProfile,
+} from 'features/authentication';
 import { fetchIdpSettings } from 'shared/config/idp-settings';
 import { getErrorMessage } from '../shared/lib/get-error-message';
 import { useConfigDataInvalidationListener } from './notifications/use-config-data-invalidation-listener';
 import { useMonitorDataInvalidationsListener } from './notifications/use-monitor-data-invalidation-listener';
 import { AppRouter } from './router/AppRouter';
-import { useStableUserProfile } from '../features/authentication/hooks/use-stable-user-profile';
 import { AppLayout } from './layout/AppLayout';
 import { useAppDispatch, useAppSelector } from './store/hooks';
 import { useGlobalInvalidationListener } from './notifications/use-global-invalidation-on-reconnect';
