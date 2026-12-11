@@ -20,7 +20,7 @@
     "processExecution.details.startedAt": "Commencé",
 
     "processExecution.details.retain": "Conserver",
-    "processExecution.details.retained": "Conservée",
+    "processExecution.details.retained": "Conservée (protégée contre la suppression)",
     "processExecution.details.stopRetaining": "Ne plus conserver",
 
     "processExecution.filter.retained.all": "Tous",

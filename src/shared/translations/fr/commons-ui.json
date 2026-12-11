@@ -40,5 +40,10 @@
     "PscMVA": "Pcc (MVA)",
     "deltaCurrentIpMin": "Icc - Icc min (kA)",
     "deltaCurrentIpMax": "Icc - IMACC (kA)",
-    "Side": "Côté"
+    "Side": "Côté",
+
+    "true": "oui",
+    "false": "non",
+    "undefinedValue": "indéfini"
+
 }
