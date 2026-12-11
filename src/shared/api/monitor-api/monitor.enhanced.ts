@@ -36,9 +36,6 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body),
             }),
-            invalidatesTags: (_result, _error, queryArg) => [
-                { type: MonitorTags.ProcessExecutions, id: 'LIST' },
-            ],
         },
         getStepsInfos: {
             providesTags: (_result, _error, queryArg) => [
