@@ -66,7 +66,11 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     const { deleteExecution } = useDeleteExecution();
     const { cancelProcessExecution } = useCancelProcessExecution();
     const { updateRetained } = useRetainExecution();
-    const isDeletable = execution.retained === true;
+    const isRetained = execution.retained === true;
+    const isDeletable = isRetained ||
+                ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].includes(
+                    execution.status?.toUpperCase() as ProcessStatus
+                )
 
     const theme = useTheme();
 
@@ -105,7 +109,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
 
     const handleToggleRetained = () => {
         handleCloseMenu();
-        updateRetained(execution.id, !isDeletable).catch(() => undefined);
+        updateRetained(execution.id, !isRetained).catch(() => undefined);
     };
 
     const menuItems: MenuItemType[] = [
@@ -122,20 +126,17 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
             },
         },
         {
-            messageDescriptorId: isDeletable
+            messageDescriptorId: isRetained
                 ? 'processExecution.details.stopRetaining'
                 : 'processExecution.details.retain',
-            icon: isDeletable ? <BookmarkRemoveIcon fontSize="small" /> : <BookmarkIcon fontSize="small" />,
+            icon: isRetained ? <BookmarkRemoveIcon fontSize="small" /> : <BookmarkIcon fontSize="small" />,
             callback: handleToggleRetained,
         },
         {
             messageDescriptorId: 'delete',
             icon: <DeleteIcon fontSize="small" />,
             disabled:
-                isDeletable ||
-                ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].includes(
-                    execution.status?.toUpperCase() as ProcessStatus
-                ),
+                isDeletable,
             callback: () => {
                 handleCloseMenu();
                 setConfirmationAction('delete');
@@ -190,7 +191,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                             <FormattedMessage id={execution.type} />
                         </Typography>
 
-                        {isDeletable && (
+                        {isRetained && (
                             <Tooltip title={intl.formatMessage({ id: 'processExecution.details.retained' })}>
                                 <SafetyCheck color="primary" fontSize="small" sx={{ alignSelf: 'center' }} />
                             </Tooltip>
