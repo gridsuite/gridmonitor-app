@@ -266,7 +266,7 @@ export type UpdateExecutionRetainedApiResponse = unknown;
 export type UpdateExecutionRetainedApiArg = {
   /** Execution UUID */
   executionId: string;
-  body: boolean;
+  body: string;
 };
 export type UpdateAutomaticProcessConfigApiResponse = unknown;
 export type UpdateAutomaticProcessConfigApiArg = {
@@ -498,6 +498,7 @@ export type ProcessExecution = {
   reportId?: string;
   userId: string;
   userIdentity?: string;
+  isDebug?: boolean;
   retained?: boolean;
 };
 export type ProcessExecutionStep = {
