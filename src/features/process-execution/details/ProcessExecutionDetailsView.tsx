@@ -112,7 +112,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
 
     const handleToggleRetained = () => {
         handleCloseMenu();
-        updateRetained(execution.id, !isRetained).catch(() => undefined);
+        updateRetained(execution.id, (!isRetained).toString()).catch(() => undefined);
     };
 
     const menuItems: MenuItemType[] = [

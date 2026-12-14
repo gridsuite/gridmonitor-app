@@ -12,7 +12,7 @@ export function useRetainExecution() {
     const [updateExecutionRetainedMutation, mutationResult] = useUpdateExecutionRetainedMutation();
 
     const updateRetained = useCallback(
-        async (executionId: string, retained: boolean) =>
+        async (executionId: string, retained: string) =>
             updateExecutionRetainedMutation({ executionId, body: retained }).unwrap(),
         [updateExecutionRetainedMutation]
     );
