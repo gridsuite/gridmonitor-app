@@ -6,6 +6,7 @@
  */
 
 import { backendFetchFile } from '@gridsuite/commons-ui';
+import { downloadBlob } from '../../lib/download-file';
 import type { ExportExecutionResultsCsvApiArg } from './monitor.generated';
 
 function getQueryParams({
@@ -35,15 +36,6 @@ export async function downloadExecutionResultsCsv({
             body: JSON.stringify(csvExportRequest),
         }
     );
-    const anchor = document.createElement('a');
-    const url = URL.createObjectURL(blob);
-    try {
-        anchor.href = url;
-        anchor.download = fileName;
-        document.body.appendChild(anchor);
-        anchor.click();
-    } finally {
-        anchor.remove();
-        URL.revokeObjectURL(url);
-    }
+
+    downloadBlob(blob, fileName);
 }

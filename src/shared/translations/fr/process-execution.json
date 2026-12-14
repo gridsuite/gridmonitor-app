@@ -14,6 +14,7 @@
     "processExecution.details.configuration": "Configuration",
     "processExecution.details.elapsedTime": "Temps écoulé : {date}",
     "processExecution.details.launchedBy": "Lancé par",
+    "processExecution.details.menu.download": "Données de debug",
     "processExecution.details.pendingState": "En attente",
     "processExecution.details.scheduledAt": "Programmé",
     "processExecution.details.skippedState": "Non exécutée",

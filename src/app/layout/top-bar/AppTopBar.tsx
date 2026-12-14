@@ -8,9 +8,9 @@
 import { AppBar, Divider, Grid, Toolbar, useTheme } from '@mui/material';
 import { useLocation } from 'react-router';
 import { mergeSx } from '@gridsuite/commons-ui';
+import { UserProfile } from 'features/authentication';
 import { ExecuteButton, SettingsTabs } from './AppNavBar';
 import { ConfigurationModeToggle } from './ConfigurationModeToggle';
-import { UserProfile } from '../../../features/authentication/store/authentication.type';
 import { APP_PATHS } from '../../router/paths';
 
 /** Returns true when the current pathname is a configuration sub-route (toggle ON state) */

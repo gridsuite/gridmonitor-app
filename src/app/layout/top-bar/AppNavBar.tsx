@@ -10,8 +10,7 @@ import { NavLink, useLocation } from 'react-router';
 import { ListAlt, MiscellaneousServices, PlayArrow } from '@mui/icons-material';
 import { type ReactNode, useState } from 'react';
 import { FormattedMessage, useIntl } from 'react-intl';
-import { LaunchSuccessDialog } from 'features/process-execution/launch/LaunchSuccessDialog';
-import { ExecuteProcessConfigDialog } from 'features/process-execution/launch/ExecuteProcessConfigDialog';
+import { LaunchSuccessDialog, ExecuteProcessConfigDialog } from 'features/process-execution';
 import { APP_PATHS } from '../../router/paths';
 
 interface NavBarTab {

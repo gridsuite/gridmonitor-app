@@ -224,6 +224,12 @@ const projectConfig = [
                             message:
                                 'Features may use typed Redux hooks, store types and app paths, but not application wiring..',
                         },
+                        {
+                            target: './src/app',
+                            from: './src/features/**/*',
+                            except: ['**/src/features/*/index.ts'],
+                            message: 'Application code may import each feature through its public index.ts.',
+                        },
                     ],
                 },
             ],

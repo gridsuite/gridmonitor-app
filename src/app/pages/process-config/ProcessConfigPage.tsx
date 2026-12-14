@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import ProcessConfig from '../../../features/process-config/ProcessConfig';
+import { ProcessConfig } from 'features/process-config';
 
 function ProcessConfigPage() {
     return <ProcessConfig />;

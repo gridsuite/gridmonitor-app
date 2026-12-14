@@ -6,15 +6,17 @@
  */
 
 import { combineReducers } from '@reduxjs/toolkit';
-import { authenticationReducer } from 'features/authentication/store/authentication.slice';
 import { configApi } from 'shared/api/config-api';
 import { exploreApi } from 'shared/api/explore-api';
 import { studyApi } from 'shared/api/study-api';
 import { monitorApi } from 'shared/api/monitor-api';
-import { processConfigListReducer } from '../../features/process-config/list/store/process-config-list.slice';
-import { processExecutionListReducer } from '../../features/process-execution/list/store/process-execution-list.slice';
-import { processLogsReducer } from '../../features/process-execution/logs/store/process-logs.slice';
-import { processExecutionResultReducer } from '../../features/process-execution/results/store/process-execution-result.slice';
+import {
+    processExecutionListReducer,
+    processLogsReducer,
+    processExecutionResultReducer,
+} from 'features/process-execution';
+import { authenticationReducer } from 'features/authentication';
+import { processConfigListReducer } from 'features/process-config';
 
 export const reducer = combineReducers({
     authentication: authenticationReducer,

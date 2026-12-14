@@ -75,6 +75,7 @@ src/
 
 - Features and shared modules must not depend on application wiring (routing configuration, providers, store initialization, etc.).
 - From `shared` and `features` directories, a limited set of imports from `app/` is allowed, including route paths, typed Redux hooks and store types. See `eslint.config.js` for the enforced boundaries.
+- Each feature must expose its public API through its index.ts file. Imports from outside the feature must go through that file. See eslint.config.js for the enforced boundaries.
 - Import store types using `import type`. Do not import the runtime store from features or shared modules.
 - Do not import generated RTK Query APIs directly. Use the enhanced API entry points instead.
 - Keep unit tests close to the code they test, using `*.test.ts` or `*.test.tsx`. See [unit test guidelines](docs/UNIT_TEST_GUIDELINES.md).

@@ -6,7 +6,7 @@
  */
 
 import { useParams } from 'react-router';
-import { ProcessExecutionDetails } from '../../../features/process-execution/details/ProcessExecutionDetails';
+import { ProcessExecutionDetails } from 'features/process-execution';
 
 function ProcessExecutionDetailsPage() {
     const { id } = useParams<{ id: string }>();
