@@ -185,7 +185,7 @@ describe('ProcessExecutionDetailsView', () => {
                 </TestMessages>
             );
 
-            const icon = screen.getByLabelText('Retained');
+            const icon = screen.getByLabelText('Retained (protected from deletion)');
             expect(icon).toHaveAttribute('data-testid', 'SafetyCheckIcon');
             await user.hover(icon);
             expect(await screen.findByRole('tooltip')).toHaveTextContent('Retained');
