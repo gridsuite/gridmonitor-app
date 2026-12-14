@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { renderWithProviders } from '../../../test-utils/render-with-providers';
@@ -17,6 +17,10 @@ vi.mock('@gridsuite/commons-ui', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@gridsuite/commons-ui')>();
     return {
         ...actual,
+        useCustomAggridColumnFilter: (
+            colId: string,
+            filterParams: Parameters<typeof actual.useCustomAggridColumnFilter>[1]
+        ) => actual.useCustomAggridColumnFilter(colId, { ...filterParams, debounceMs: 0 }),
         fetchElementNames: vi.fn().mockResolvedValue({
             'process-config-1': 'Security Analysis configuration',
             'case-1': 'Test case',
@@ -87,5 +91,66 @@ describe('ProcessExecutionListPage', () => {
         await user.click(screen.getByRole('button', { name: 'Refresh' }));
         expect(await screen.findByRole('link', { name: 'Finished' })).toBeVisible();
         await waitFor(() => expect(screen.queryByRole('link', { name: 'Failed' })).not.toBeInTheDocument());
+    });
+
+    it('shows, sorts and filters retained executions, including executions without a retention flag', async () => {
+        server.use(
+            http.get('*/v1/executions', () =>
+                HttpResponse.json([
+                    { ...execution, id: 'retained', userIdentity: 'Retained user', retained: true },
+                    { ...execution, id: 'not-retained', userIdentity: 'Not retained user', retained: false },
+                    { ...execution, id: 'unspecified', userIdentity: 'Unspecified user' },
+                ])
+            )
+        );
+        const { container, user } = renderWithProviders(<ProcessExecutionList />);
+        expect(await screen.findByText('Retained user')).toBeVisible();
+        expect(screen.getAllByTestId('SafetyCheckIcon')).toHaveLength(1);
+        expect(screen.getByText('Not retained user')).toBeVisible();
+        expect(screen.getByText('Unspecified user')).toBeVisible();
+
+        const launchedByHeader = container.querySelector<HTMLElement>('.ag-header-cell[col-id="processLaunchedBy"]');
+        expect(launchedByHeader).not.toBeNull();
+        if (!launchedByHeader) throw new Error('Launched by column header not found');
+        await user.click(within(launchedByHeader).getByText('Launched by'));
+        await waitFor(() => {
+            const rowIndex = (userName: string) => {
+                const row = screen.getByText(userName).closest('[role="row"]');
+                expect(row).not.toBeNull();
+                return Number(row?.getAttribute('aria-rowindex'));
+            };
+            expect(rowIndex('Not retained user')).toBeLessThan(rowIndex('Retained user'));
+            expect(rowIndex('Retained user')).toBeLessThan(rowIndex('Unspecified user'));
+        });
+
+        const header = container.querySelector<HTMLElement>('.ag-header-cell[col-id="retained"]');
+        expect(header).not.toBeNull();
+        if (!header) throw new Error('Retained column header not found');
+        expect(header).toHaveTextContent('');
+        await user.hover(header);
+        const filterIcon = within(header).getByTestId('FilterAltIcon');
+        await user.click(filterIcon);
+        await user.click(screen.getByRole('combobox'));
+        await user.click(screen.getByRole('option', { name: 'true' }));
+        await waitFor(() => {
+            expect(screen.getByText('Retained user')).toBeVisible();
+            expect(screen.queryByText('Not retained user')).not.toBeInTheDocument();
+            expect(screen.queryByText('Unspecified user')).not.toBeInTheDocument();
+        });
+
+        await user.click(screen.getByRole('combobox'));
+        await user.click(screen.getByRole('option', { name: 'false' }));
+        await waitFor(() => {
+            expect(screen.queryByText('Retained user')).not.toBeInTheDocument();
+            expect(screen.getByText('Not retained user')).toBeVisible();
+            expect(screen.getByText('Unspecified user')).toBeVisible();
+        });
+
+        await user.click(screen.getByTestId('ClearIcon'));
+        await waitFor(() => {
+            expect(screen.getByText('Retained user')).toBeVisible();
+            expect(screen.getByText('Not retained user')).toBeVisible();
+            expect(screen.getByText('Unspecified user')).toBeVisible();
+        });
     });
 });

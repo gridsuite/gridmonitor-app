@@ -12,6 +12,8 @@
     "dialog.stopExecutionConfirmation.title": "Stop",
     "dialog.stopExecutionConfirmation.description": "Stop execution ?",
 
+    "message.error.downloadDebugFile" : "Could not download the debug file",
+
     "table.resultsNotAvailable": "Results not available.",
 
     "topBar.configuration": "Configuration",

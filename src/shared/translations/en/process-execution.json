@@ -14,10 +14,19 @@
     "processExecution.details.configuration": "Configuration",
     "processExecution.details.elapsedTime": "Elapsed time : {date}",
     "processExecution.details.launchedBy": "Launched by",
+    "processExecution.details.menu.download": "Debug data",
     "processExecution.details.pendingState": "Pending",
     "processExecution.details.scheduledAt": "Scheduled",
     "processExecution.details.skippedState": "Skipped",
     "processExecution.details.startedAt": "Started",
+
+    "processExecution.details.retain": "Retain",
+    "processExecution.details.retained": "Retained (protected from deletion)",
+    "processExecution.details.stopRetaining": "Stop retaining",
+
+    "processExecution.filter.retained.all": "All",
+    "processExecution.filter.retained.false": "False only",
+    "processExecution.filter.retained.true": "True only",
 
     "processExecution.refreshButton": "Refresh",
 
