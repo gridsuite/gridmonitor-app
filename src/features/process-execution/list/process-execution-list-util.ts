@@ -18,11 +18,14 @@ import {
     CustomAggridAutocompleteFilterParams,
 } from '@gridsuite/commons-ui';
 import { IntlShape } from 'react-intl';
+import { CustomAggridBooleanFilter } from 'shared/components/ag-grid/custom-aggrid-boolean-filter';
 import { ProcessStatusCellRenderer } from './renderers/process-status-cell-renderer';
 import { ProcessDetailCellRenderer } from './renderers/process-detail-cell-renderer';
 import { ProcessDateCellRenderer } from './renderers/process-date-cell-renderer';
 import { ProcessTypeCellRenderer } from './renderers/process-type-cell-renderer';
 import { ProcessUserCellRenderer } from './renderers/process-user-cell-renderer';
+import { ProcessRetainedCellRenderer } from './renderers/process-retained-cell-renderer';
+import { booleanFilterParams } from './boolean-filter-params';
 import { PROCESS_EXECUTION_LIST, PROCESS_EXECUTION_LIST_STORE } from './store/process-execution-list.constants';
 
 interface TableParams {
@@ -213,6 +216,29 @@ export const processExecutionListColumnsDefinition = (
                 sortParams,
             },
             valueGetter: (params) => params.data.completedAt,
+        }),
+
+        makeAgGridCustomHeaderColumn({
+            headerName: '',
+            colId: 'retained',
+            field: 'retained',
+            minWidth: 95,
+            maxWidth: 95,
+            resizable: false,
+            cellRenderer: ProcessRetainedCellRenderer,
+            filterParams: booleanFilterParams,
+            context: {
+                sortParams,
+                forceDisplayFilterIcon: true,
+                filterComponent: CustomAggridBooleanFilter,
+                filterComponentParams: {
+                    filterParams: {
+                        dataType: FilterDataTypes.BOOLEAN,
+                        ...filterParams,
+                    },
+                },
+            },
+            valueGetter: (params) => params.data.retained === true,
         }),
 
         // Process details
