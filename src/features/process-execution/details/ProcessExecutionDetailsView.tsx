@@ -70,10 +70,11 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
     const { cancelProcessExecution } = useCancelProcessExecution();
     const { updateRetained } = useRetainExecution();
     const isRetained = execution.retained === true;
-    const isDeletable = isRetained ||
-                ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].includes(
-                    execution.status?.toUpperCase() as ProcessStatus
-                )
+    const isDeletable =
+        isRetained ||
+        ![ProcessStatus.Completed, ProcessStatus.Failed, ProcessStatus.Canceled].includes(
+            execution.status?.toUpperCase() as ProcessStatus
+        );
 
     const theme = useTheme();
 
@@ -138,8 +139,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
         {
             messageDescriptorId: 'delete',
             icon: <DeleteIcon fontSize="small" />,
-            disabled:
-                isDeletable,
+            disabled: isDeletable,
             callback: () => {
                 handleCloseMenu();
                 setConfirmationAction('delete');
