@@ -6,7 +6,7 @@
  */
 
 import { PayloadAction } from '@reduxjs/toolkit';
-import { FilterConfig, SortConfig, TableColumnFilter, TableSort, TableType } from '@gridsuite/commons-ui';
+import { FilterConfig, SortConfig, TableColumnFilter, TableSort } from '@gridsuite/commons-ui';
 
 export type SetTableSortPayload = {
     table: string;
@@ -15,7 +15,7 @@ export type SetTableSortPayload = {
 };
 
 export type SetTableFiltersPayload = {
-    filterType: TableType;
+    filterType: string;
     filterSubType: string;
     filters: FilterConfig[];
 };
