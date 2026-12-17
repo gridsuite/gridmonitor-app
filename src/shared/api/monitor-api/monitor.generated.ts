@@ -491,7 +491,7 @@ export type ProcessExecution = {
   id: string;
   type: string;
   caseUuid: string;
-  caseName?: string;
+  caseName: string;
   processConfigId: string;
   status: ProcessStatus;
   triggerType: ProcessExecutionTriggerType;
