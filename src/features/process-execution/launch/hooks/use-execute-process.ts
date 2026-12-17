@@ -12,6 +12,7 @@ import type { ExecuteProcessConfigFormData } from '../ExecuteProcessConfigDialog
 export function toExecuteProcessApiArg(values: ExecuteProcessConfigFormData): ExecuteProcessApiArg {
     return {
         caseUuid: values.case?.[0].id,
+        caseName: values.case?.[0].name,
         processConfigUuid: values.processConfig?.[0].id,
         isDebug: values.debugMode,
     };

@@ -28,7 +28,6 @@ vi.mock('@gridsuite/commons-ui', async (importOriginal) => {
         ...actual,
         fetchElementNames: vi.fn().mockResolvedValue({
             'process-config-1': 'Load-flow configuration',
-            'case-1': 'Test case',
         }),
         UserAvatar: ({ label }: { label: string }) => <span>{label}</span>,
     };
@@ -49,6 +48,7 @@ const execution: ProcessExecution = {
     id: 'execution-1',
     type: 'LOADFLOW',
     caseUuid: 'case-1',
+    caseName: 'Test case',
     processConfigId: 'process-config-1',
     status: ProcessStatus.Running,
     triggerType: ProcessExecutionTriggerType.Manual,

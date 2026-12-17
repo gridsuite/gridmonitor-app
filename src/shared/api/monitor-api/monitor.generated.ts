@@ -111,6 +111,7 @@ const injectedRtkApi = api.injectEndpoints({
         method: "POST",
         params: {
           caseUuid: queryArg.caseUuid,
+          caseName: queryArg.caseName,
           processConfigUuid: queryArg.processConfigUuid,
           isDebug: queryArg.isDebug,
         },
@@ -316,6 +317,8 @@ export type ExecuteProcessApiResponse =
 export type ExecuteProcessApiArg = {
   /** Case uuid */
   caseUuid: string;
+  /** Case name */
+  caseName: string;
   /** Process config uuid */
   processConfigUuid: string;
   isDebug?: boolean;
@@ -488,6 +491,7 @@ export type ProcessExecution = {
   id: string;
   type: string;
   caseUuid: string;
+  caseName?: string;
   processConfigId: string;
   status: ProcessStatus;
   triggerType: ProcessExecutionTriggerType;

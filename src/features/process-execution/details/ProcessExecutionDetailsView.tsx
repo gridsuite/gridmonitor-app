@@ -78,12 +78,11 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
 
     const theme = useTheme();
 
-    const caseName = names[execution.caseUuid];
     const processConfigName = names[execution.processConfigId];
 
     useEffect(() => {
         let active = true;
-        fetchElementNames(new Set([execution.processConfigId, execution.caseUuid]))
+        fetchElementNames(new Set([execution.processConfigId]))
             .then((result) => {
                 if (active) setNames(result);
             })
@@ -93,7 +92,7 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
         return () => {
             active = false;
         };
-    }, [execution.processConfigId, execution.caseUuid]);
+    }, [execution.processConfigId]);
 
     const boxBackground = theme.palette.mode === 'dark' ? grey[900] : grey[100];
 
@@ -312,10 +311,10 @@ export function ProcessExecutionDetailsView({ execution, steps }: Readonly<Proce
                             <InfoItem
                                 label="processExecution.details.configuration"
                                 value={processConfigName}
-                                infoType={InfoItemType.Url}
+                                infoType={processConfigName == null ? InfoItemType.NotFound : InfoItemType.Url}
                             />
 
-                            <InfoItem label="processExecution.details.case" value={caseName} />
+                            <InfoItem label="processExecution.details.case" value={execution.caseName} />
                         </Grid>
                     </AccordionDetails>
                 </Accordion>
