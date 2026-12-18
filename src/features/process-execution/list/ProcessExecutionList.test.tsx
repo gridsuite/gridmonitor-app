@@ -23,7 +23,6 @@ vi.mock('@gridsuite/commons-ui', async (importOriginal) => {
         ) => actual.useCustomAggridColumnFilter(colId, { ...filterParams, debounceMs: 0 }),
         fetchElementNames: vi.fn().mockResolvedValue({
             'process-config-1': 'Security Analysis configuration',
-            'case-1': 'Test case',
         }),
         UserAvatar: ({ label }: { label: string }) => <span>{label}</span>,
     };
@@ -37,6 +36,7 @@ const execution = {
     startedAt: '2026-01-01T10:00:00Z',
     completedAt: '2026-01-01T10:05:00Z',
     caseUuid: 'case-1',
+    caseName: 'Test case',
     processConfigId: 'process-config-1',
 };
 

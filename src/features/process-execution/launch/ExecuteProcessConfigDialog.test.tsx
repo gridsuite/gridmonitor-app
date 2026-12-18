@@ -21,9 +21,13 @@ vi.mock('@gridsuite/commons-ui', async (importOriginal) => ({
             <button
                 type="button"
                 onClick={() =>
-                    setValue(name, [{ id: name === 'case' ? 'case-1' : 'config-1', name: 'Selected item' }], {
-                        shouldValidate: true,
-                    })
+                    setValue(
+                        name,
+                        [{ id: name === 'case' ? 'case-1' : 'config-1', name: name === 'case' ? 'case1' : 'config1' }],
+                        {
+                            shouldValidate: true,
+                        }
+                    )
                 }
             >
                 Select {name}
@@ -68,6 +72,7 @@ describe('ExecuteProcessConfigDialog', () => {
         expect(requests).toHaveLength(1);
         expect(Object.fromEntries(requests[0].searchParams)).toEqual({
             caseUuid: 'case-1',
+            caseName: 'case1',
             processConfigUuid: 'config-1',
             isDebug: 'true',
         });

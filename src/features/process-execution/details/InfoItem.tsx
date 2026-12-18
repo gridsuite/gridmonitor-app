@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { Box, Grid, Link, Typography } from '@mui/material';
+import { Box, Chip, Grid, Link, Typography } from '@mui/material';
 
 import { FormattedMessage } from 'react-intl';
 import { Link as RouterLink } from 'react-router';
@@ -15,6 +15,7 @@ export enum InfoItemType {
     Text = 'text',
     Url = 'url',
     User = 'user',
+    NotFound = 'not found',
 }
 
 type InfoItemProps = {
@@ -28,6 +29,9 @@ export function InfoItem({ label, value, infoType = InfoItemType.Text, path }: R
     let content: React.ReactNode;
 
     switch (infoType) {
+        case InfoItemType.NotFound:
+            content = <Chip color="error" size="small" label={<FormattedMessage id="elementNotFound" />} />;
+            break;
         case InfoItemType.User:
             content = <UserAvatar size="small" label={value} backgroundColor="grey" />;
             break;
