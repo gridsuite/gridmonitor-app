@@ -13,6 +13,7 @@ describe('toExecuteProcessApiArg', () => {
     it('maps selected config', () => {
         expect(toExecuteProcessApiArg(executionValues())).toEqual({
             caseUuid: 'case-1',
+            caseName: 'Network case',
             processConfigUuid: 'config-1',
             isDebug: false,
         });
