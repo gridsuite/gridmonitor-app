@@ -9,6 +9,7 @@ import { Alert, Box } from '@mui/material';
 import { FormattedMessage } from 'react-intl';
 import { ProcessStatus, ProcessType } from 'shared/api/monitor-api';
 import { LoadFlowExecutionResultTable } from './LoadFlowExecutionResult';
+import { PccMinExecutionResultTable } from './PccMinExecutionResult';
 import { SecurityAnalysisExecutionResultTable } from './SecurityAnalysisExecutionResult';
 import { ShortCircuitExecutionResultTable } from './ShortCircuitExecutionResult';
 
@@ -33,6 +34,9 @@ export function ExecutionResultPanel({
             break;
         case ProcessType.ShortCircuit:
             ResultTable = ShortCircuitExecutionResultTable;
+            break;
+        case ProcessType.PccMin:
+            ResultTable = PccMinExecutionResultTable;
             break;
         default:
             return (

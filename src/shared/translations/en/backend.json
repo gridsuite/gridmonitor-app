@@ -2,6 +2,7 @@
     "SECURITY_ANALYSIS": "Security analysis",
     "LOADFLOW": "LoadFlow",
     "SHORT_CIRCUIT": "Short-Circuit analysis",
+    "PCC_MIN": "Pcc min N-1",
 
     "SCHEDULED": "Scheduled",
     "RUNNING": "Running",

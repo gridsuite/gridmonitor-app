@@ -31,6 +31,13 @@
     "processExecution.refreshButton": "Refresh",
 
     "processExecution.results.column.actualOverloadDuration": "Actual overload",
+    "processExecution.results.column.busId": "Bus",
+    "processExecution.results.column.iccMinTri": "Icc min (kA)",
+    "processExecution.results.column.limitingEquipment": "Contingency",
+    "processExecution.results.column.pccMinTri": "Pcc min (MVA)",
+    "processExecution.results.column.r": "R (Ω)",
+    "processExecution.results.column.voltageLevelId": "Voltage level",
+    "processExecution.results.column.x": "X (Ω)",
     "processExecution.results.column.bus": "Bus",
     "processExecution.results.column.calculatedValue": "Calculated value (A or kV)",
     "processExecution.results.column.contingencyId": "Contingency",
@@ -59,6 +66,7 @@
     "processExecution.results.column.violationType": "Violation type",
 
     "processExecution.results.lf.exportFileName": "Current violations",
+    "processExecution.results.pccMin.csvDownloadError": "An error occurred while exporting the PCC min results",
     "processExecution.results.sa.constraintsFromContingencies": "Contingencies -> violations",
     "processExecution.results.sa.contingenciesFromConstraints": "Violations -> contingencies",
     "processExecution.results.sa.csvDownloadError": "An error occurred while exporting the security analysis results",
