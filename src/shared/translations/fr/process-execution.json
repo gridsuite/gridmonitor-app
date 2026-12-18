@@ -31,6 +31,13 @@
     "processExecution.refreshButton": "Actualiser",
 
     "processExecution.results.column.actualOverloadDuration": "Tempo effective",
+    "processExecution.results.column.busId": "Nœud électrique",
+    "processExecution.results.column.iccMinTri": "Icc min (kA)",
+    "processExecution.results.column.limitingEquipment": "Aléa",
+    "processExecution.results.column.pccMinTri": "Pcc min (MVA)",
+    "processExecution.results.column.r": "R (Ω)",
+    "processExecution.results.column.voltageLevelId": "Poste",
+    "processExecution.results.column.x": "X (Ω)",
     "processExecution.results.column.bus": "Poste",
     "processExecution.results.column.calculatedValue": "Valeur calculée (A ou kV)",
     "processExecution.results.column.contingencyId": "Incident",
@@ -59,6 +66,7 @@
     "processExecution.results.column.violationType": "Type de violation",
 
     "processExecution.results.lf.exportFileName": "Violations de courant",
+    "processExecution.results.pccMin.csvDownloadError": "Une erreur est survenue lors de l'export des résultats de PCC min",
     "processExecution.results.sa.constraintsFromContingencies": "Aléas -> contraintes",
     "processExecution.results.sa.contingenciesFromConstraints": "Contraintes -> aléas",
     "processExecution.results.sa.csvDownloadError": "Une erreur est survenue lors de l'export des résultats de l'analyse de sécurité",

@@ -15,11 +15,13 @@ const initialState: TableState = {
         [TableType.SecurityAnalysis]: {},
         [TableType.ShortcircuitAnalysis]: {},
         [TableType.Loadflow]: {},
+        [TableType.PccMin]: {},
     },
     tableFilters: {
         [TableType.SecurityAnalysis]: {},
         [TableType.ShortcircuitAnalysis]: {},
         [TableType.Loadflow]: {},
+        [TableType.PccMin]: {},
     },
 };
 
