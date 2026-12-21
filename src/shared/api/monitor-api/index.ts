@@ -14,6 +14,7 @@ export {
     useGetProcessConfigQuery,
     useGetAutomaticProcessConfigsQuery,
     useGetAutomaticProcessConfigsHistoryQuery,
+    useGetAutomaticProcessExecutionsQuery,
     useGetStepsInfosQuery,
     useGetProcessExecutionsQuery,
     useExecuteProcessMutation,
