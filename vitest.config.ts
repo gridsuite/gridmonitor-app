@@ -34,6 +34,32 @@ export default mergeConfig(
                     'src/**/*.type.ts',
                 ],
             },
+            deps: {
+                optimizer: {
+                    client: {
+                        enabled: true,
+                        // Prebundle large or frequently imported dependencies to reduce test startup time
+                        include: [
+                            '@gridsuite/commons-ui',
+                            'react-router',
+                            '@mui/material',
+                            '@mui/icons-material',
+                            'react-hook-form',
+                        ],
+                        // Skip prebundling for dependencies that need a shared runtime instance (e.g. React or Emotion)
+                        exclude: [
+                            'react',
+                            'react-dom',
+                            'react-redux',
+                            'react-intl',
+                            '@emotion/react',
+                            '@emotion/styled',
+                            'uuid',
+                            'react-window',
+                        ],
+                    },
+                },
+            },
         },
     })
 );
