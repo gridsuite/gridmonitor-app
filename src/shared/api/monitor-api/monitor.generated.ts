@@ -463,7 +463,7 @@ export type Report = {
     message?: string;
     severity?: Severity;
     depth?: number;
-    subReports?: any[];
+    subReports?: Report[];
 };
 export type ReportLog = {
     message?: string;

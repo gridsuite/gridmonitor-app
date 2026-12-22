@@ -56,9 +56,7 @@ describe('AutomaticProcessExecutionList', () => {
     });
 
     it('navigates to execution details when a row is clicked', async () => {
-        server.use(
-            http.get('*/v1/automatic-executions', () => HttpResponse.json([execution]))
-        );
+        server.use(http.get('*/v1/automatic-executions', () => HttpResponse.json([execution])));
         const { user } = renderWithProviders(
             <>
                 <AutomaticProcessExecutionList />
@@ -107,9 +105,7 @@ describe('AutomaticProcessExecutionList', () => {
     });
 
     it('refreshes execution data', async () => {
-        server.use(
-            http.get('*/v1/automatic-executions', () => HttpResponse.json([execution]))
-        );
+        server.use(http.get('*/v1/automatic-executions', () => HttpResponse.json([execution])));
         const { user } = renderWithProviders(<AutomaticProcessExecutionList />);
         expect(await screen.findByRole('link', { name: 'Failed' })).toBeVisible();
         server.use(
