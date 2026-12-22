@@ -6,7 +6,7 @@
  */
 
 import { screen, waitFor } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { http, HttpResponse } from 'msw';
 import { AutomaticProcessExecutionList } from './AutomaticProcessExecutionList';
 import { LOCATION_OBSERVER_TEST_ID, LocationObserver } from '../../../test-utils/create-test-context';
@@ -22,28 +22,22 @@ const execution = {
     startedAt: '2026-01-01T10:00:00Z',
     completedAt: '2026-01-01T10:05:00Z',
     caseUuid: 'case-1',
+    caseName: 'Named case',
     processConfigId: 'config-1',
     executionEnvName: 'environment',
     userId: 'user-1',
 };
 
 describe('AutomaticProcessExecutionList', () => {
-    it('loads unique case names, displays execution data and opens details from a case link', async () => {
-        const requestedIds: string[][] = [];
-        const namesResponse = Promise.withResolvers<void>();
+    it('displays execution data and opens details from the status link', async () => {
         server.use(
             http.get('*/v1/automatic-executions', () =>
                 HttpResponse.json([
                     execution,
                     { ...execution, id: 'execution-2' },
-                    { ...execution, id: 'execution-3', caseUuid: 'case-2' },
+                    { ...execution, id: 'execution-3', caseUuid: 'case-2', caseName: 'Second case' },
                 ])
-            ),
-            http.get('*/v1/explore/elements/name', async ({ request }) => {
-                requestedIds.push(new URL(request.url).searchParams.getAll('ids'));
-                await namesResponse.promise;
-                return HttpResponse.json({ 'case-1': 'Named case' });
-            })
+            )
         );
         const { user } = renderWithProviders(
             <>
@@ -52,22 +46,18 @@ describe('AutomaticProcessExecutionList', () => {
             </>
         );
 
-        expect(await screen.findAllByRole('link', { name: 'case-1' })).toHaveLength(2);
-        namesResponse.resolve();
-        expect(await screen.findAllByRole('link', { name: 'Named case' })).toHaveLength(2);
-        expect(screen.getByRole('link', { name: 'case-2' })).toBeVisible();
+        expect(await screen.findAllByText('Named case')).toHaveLength(2);
+        expect(screen.getByText('Second case')).toBeVisible();
         expect(screen.getAllByRole('link', { name: 'Failed' })).toHaveLength(3);
         expect(screen.getByRole('columnheader', { name: /^Case/ })).toBeInTheDocument();
-        expect(requestedIds).toEqual([['case-1,case-2']]);
 
-        await user.click(screen.getAllByRole('link', { name: 'Named case' })[0]);
+        await user.click(screen.getAllByRole('link', { name: 'Failed' })[0]);
         expect(screen.getByTestId(LOCATION_OBSERVER_TEST_ID)).toHaveTextContent('/process/results/execution-1');
     });
 
     it('navigates to execution details when a row is clicked', async () => {
         server.use(
-            http.get('*/v1/automatic-executions', () => HttpResponse.json([execution])),
-            http.get('*/v1/explore/elements/name', () => HttpResponse.json({ 'case-1': 'Named case' }))
+            http.get('*/v1/automatic-executions', () => HttpResponse.json([execution]))
         );
         const { user } = renderWithProviders(
             <>
@@ -75,8 +65,8 @@ describe('AutomaticProcessExecutionList', () => {
                 <LocationObserver />
             </>
         );
-        const link = await screen.findByRole('link', { name: 'Named case' });
-        const row = link.closest('[role="row"]');
+        const caseName = await screen.findByText('Named case');
+        const row = caseName.closest('[role="row"]');
         expect(row).not.toBeNull();
         if (!row) throw new Error('Execution row not found');
         await user.click(row);
@@ -85,31 +75,27 @@ describe('AutomaticProcessExecutionList', () => {
 
     it('shows loading and then the empty state without requesting case names', async () => {
         const response = Promise.withResolvers<void>();
-        const getNames = vi.fn(() => HttpResponse.json({}));
         server.use(
             http.get('*/v1/automatic-executions', async () => {
                 await response.promise;
                 return HttpResponse.json([]);
-            }),
-            http.get('*/v1/explore/elements/name', getNames)
+            })
         );
         renderWithProviders(<AutomaticProcessExecutionList />);
         expect(screen.getByText('Loading process executions...')).toBeVisible();
         response.resolve();
         expect(await screen.findByText('No process executions found.')).toBeVisible();
         expect(screen.queryByText('Loading process executions...')).not.toBeInTheDocument();
-        expect(getNames).not.toHaveBeenCalled();
     });
 
     it('does not request case names when executions have no case UUID', async () => {
-        const getNames = vi.fn(() => HttpResponse.json({}));
         server.use(
-            http.get('*/v1/automatic-executions', () => HttpResponse.json([{ ...execution, caseUuid: '' }])),
-            http.get('*/v1/explore/elements/name', getNames)
+            http.get('*/v1/automatic-executions', () =>
+                HttpResponse.json([{ ...execution, caseUuid: '', caseName: '' }])
+            )
         );
         renderWithProviders(<AutomaticProcessExecutionList />);
         expect(await screen.findByRole('link', { name: 'Failed' })).toBeVisible();
-        expect(getNames).not.toHaveBeenCalled();
     });
 
     it('displays the error state and hides the table and refresh button', async () => {
@@ -122,8 +108,7 @@ describe('AutomaticProcessExecutionList', () => {
 
     it('refreshes execution data', async () => {
         server.use(
-            http.get('*/v1/automatic-executions', () => HttpResponse.json([execution])),
-            http.get('*/v1/explore/elements/name', () => HttpResponse.json({ 'case-1': 'Named case' }))
+            http.get('*/v1/automatic-executions', () => HttpResponse.json([execution]))
         );
         const { user } = renderWithProviders(<AutomaticProcessExecutionList />);
         expect(await screen.findByRole('link', { name: 'Failed' })).toBeVisible();

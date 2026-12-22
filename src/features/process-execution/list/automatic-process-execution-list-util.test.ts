@@ -25,7 +25,7 @@ describe('automaticProcessExecutionListColumnsDefinition', () => {
             },
             createIntlCache()
         );
-        const columns = automaticProcessExecutionListColumnsDefinition(intl, {}, (value) => value);
+        const columns = automaticProcessExecutionListColumnsDefinition(intl, (value) => value);
 
         expect(columns.map((column) => column.colId)).toEqual([
             'processType',
