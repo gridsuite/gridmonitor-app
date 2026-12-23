@@ -149,7 +149,7 @@ describe('ProcessExecutionDetailsView', () => {
         it('retains the execution from the menu', async () => {
             const onRetain = vi.fn();
             server.use(
-                http.put('*/v1/executions/execution-1/retained', async ({ request }) => {
+                http.put('*/v1/executions/execution-1', async ({ request }) => {
                     onRetain(await request.json());
                     return new HttpResponse(null, { status: 200 });
                 })
@@ -168,13 +168,13 @@ describe('ProcessExecutionDetailsView', () => {
             );
             await user.click(screen.getByRole('menuitem', { name: 'Retain' }));
 
-            await waitFor(() => expect(onRetain).toHaveBeenCalledWith(true));
+            await waitFor(() => expect(onRetain).toHaveBeenCalledWith({ retained: true }));
         });
 
         it('shows the retained icon, offers to stop retaining and disables delete', async () => {
             const onRetain = vi.fn();
             server.use(
-                http.put('*/v1/executions/execution-1/retained', async ({ request }) => {
+                http.put('*/v1/executions/execution-1', async ({ request }) => {
                     onRetain(await request.json());
                     return new HttpResponse(null, { status: 200 });
                 })
@@ -194,7 +194,7 @@ describe('ProcessExecutionDetailsView', () => {
             expect(screen.queryByRole('menuitem', { name: 'Retain' })).not.toBeInTheDocument();
             await user.click(screen.getByRole('menuitem', { name: 'Stop retaining' }));
 
-            await waitFor(() => expect(onRetain).toHaveBeenCalledWith(false));
+            await waitFor(() => expect(onRetain).toHaveBeenCalledWith({ retained: false }));
         });
     });
 
