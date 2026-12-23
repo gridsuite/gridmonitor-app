@@ -7,10 +7,12 @@
 
 import { fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { RootState } from '../../../app/store/store';
+import { customParamsSerializer } from './custom-params-serializer';
 
 export const createBaseQuery = (baseUrl: string) =>
     fetchBaseQuery({
         baseUrl,
+        paramsSerializer: customParamsSerializer,
         prepareHeaders: (headers, { getState }) => {
             const state = getState() as RootState;
 
