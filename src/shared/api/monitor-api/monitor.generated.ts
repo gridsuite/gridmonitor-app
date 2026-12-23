@@ -230,6 +230,12 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/v1/automatic-process-configs/history` }),
     }),
+    getAutomaticProcessExecutions: build.query<
+      GetAutomaticProcessExecutionsApiResponse,
+      GetAutomaticProcessExecutionsApiArg
+    >({
+      query: () => ({ url: `/v1/automatic-executions` }),
+    }),
   }),
   overrideExisting: false,
 });
@@ -406,6 +412,9 @@ export type GetAutomaticProcessConfigsApiArg = void;
 export type GetAutomaticProcessConfigsHistoryApiResponse =
   /** status 200 Automatic process configs history */ AutomaticProcessConfigInfos[];
 export type GetAutomaticProcessConfigsHistoryApiArg = void;
+export type GetAutomaticProcessExecutionsApiResponse =
+  /** status 200 The last process executions automatically launched */ ProcessExecution[];
+export type GetAutomaticProcessExecutionsApiArg = void;
 export type ProcessConfigBase = {
   processType: string;
 };
@@ -601,4 +610,5 @@ export const {
   useGetDebugInfosQuery,
   useGetAutomaticProcessConfigsQuery,
   useGetAutomaticProcessConfigsHistoryQuery,
+  useGetAutomaticProcessExecutionsQuery,
 } = injectedRtkApi;
