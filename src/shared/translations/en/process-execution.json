@@ -1,4 +1,7 @@
 {
+    "automaticProcessExecution.title": "Automatic process execution history",
+
+    "processExecution.column.case": "Case",
     "processExecution.column.completedAt": "Finished",
     "processExecution.column.launchedBy": "Launched by",
     "processExecution.column.processStatus": "Status",

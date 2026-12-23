@@ -1,4 +1,7 @@
 {
+    "automaticProcessExecution.title": "Historique d'exécution des chaînes automatiques",
+
+    "processExecution.column.case": "Situation",
     "processExecution.column.completedAt": "Terminé",
     "processExecution.column.launchedBy": "Lancé par",
     "processExecution.column.processStatus": "Statut",

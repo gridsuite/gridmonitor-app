@@ -413,7 +413,7 @@ export type GetAutomaticProcessConfigsHistoryApiResponse =
   /** status 200 Automatic process configs history */ AutomaticProcessConfigInfos[];
 export type GetAutomaticProcessConfigsHistoryApiArg = void;
 export type GetAutomaticProcessExecutionsApiResponse =
-  /** status 200 The last process executions automatically launched */ ProcessExecution[];
+  /** status 200 The process executions automatically launched */ ProcessExecution[];
 export type GetAutomaticProcessExecutionsApiArg = void;
 export type ProcessConfigBase = {
   processType: string;
