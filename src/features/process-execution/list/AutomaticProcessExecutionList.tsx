@@ -33,7 +33,7 @@ export function AutomaticProcessExecutionList() {
                         }}
                     >
                         <Typography variant="h5" sx={{ mt: 3, mb: 3 }}>
-                            <FormattedMessage id="processExecution.title" />
+                            <FormattedMessage id="automaticProcessExecution.title" />
                         </Typography>
 
                         <Button startIcon={<RefreshIcon />} onClick={refresh} variant="outlined" color="primary">
