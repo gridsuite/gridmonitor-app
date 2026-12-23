@@ -9,6 +9,7 @@ import { useCallback } from 'react';
 import { NotificationsUrlKeys, useNotificationsListener } from '@gridsuite/commons-ui';
 import {
     invalidateAllAutomaticProcessConfigs,
+    invalidateAutomaticProcessExecutionsLists,
     invalidateProcessExecution,
     invalidateProcessExecutionReports,
     invalidateProcessExecutionReportsSeverities,
@@ -28,6 +29,7 @@ export const useMonitorDataInvalidationsListener = () => {
         (event: MessageEvent) => {
             const eventData = JSON.parse(event.data);
             if (isProcessExecutionUpdateNotification(eventData)) {
+                invalidateAutomaticProcessExecutionsLists(dispatch);
                 invalidateProcessExecutionsLists(dispatch);
                 if (eventData.headers?.processExecutionId) {
                     invalidateProcessExecution(dispatch, eventData.headers.processExecutionId);

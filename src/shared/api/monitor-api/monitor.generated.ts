@@ -46,17 +46,6 @@ const injectedRtkApi = api.injectEndpoints({
         body: queryArg.body,
       }),
     }),
-    getProcessConfigs: build.query<
-      GetProcessConfigsApiResponse,
-      GetProcessConfigsApiArg
-    >({
-      query: (queryArg) => ({
-        url: `/v1/process-configs`,
-        params: {
-          processType: queryArg.processType,
-        },
-      }),
-    }),
     createProcessConfig: build.mutation<
       CreateProcessConfigApiResponse,
       CreateProcessConfigApiArg
@@ -241,6 +230,12 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/v1/automatic-process-configs/history` }),
     }),
+    getAutomaticProcessExecutions: build.query<
+      GetAutomaticProcessExecutionsApiResponse,
+      GetAutomaticProcessExecutionsApiArg
+    >({
+      query: () => ({ url: `/v1/automatic-executions` }),
+    }),
   }),
   overrideExisting: false,
 });
@@ -274,12 +269,6 @@ export type UpdateAutomaticProcessConfigApiArg = {
   /** process type */
   processType: ProcessType;
   body: string;
-};
-export type GetProcessConfigsApiResponse =
-  /** status 200 The process configs of the given type were returned */ PersistedProcessConfig[];
-export type GetProcessConfigsApiArg = {
-  /** Process type */
-  processType: ProcessType;
 };
 export type CreateProcessConfigApiResponse =
   /** status 200 process config was created */ string;
@@ -423,6 +412,9 @@ export type GetAutomaticProcessConfigsApiArg = void;
 export type GetAutomaticProcessConfigsHistoryApiResponse =
   /** status 200 Automatic process configs history */ AutomaticProcessConfigInfos[];
 export type GetAutomaticProcessConfigsHistoryApiArg = void;
+export type GetAutomaticProcessExecutionsApiResponse =
+  /** status 200 The process executions automatically launched */ ProcessExecution[];
+export type GetAutomaticProcessExecutionsApiArg = void;
 export type ProcessConfigBase = {
   processType: string;
 };
@@ -521,7 +513,7 @@ export type Report = {
   message?: string;
   severity?: Severity;
   depth?: number;
-  subReports?: any[];
+  subReports?: Report[];
 };
 export type ReportLog = {
   message?: string;
@@ -593,7 +585,6 @@ export const {
   useDeleteProcessConfigMutation,
   useUpdateExecutionRetainedMutation,
   useUpdateAutomaticProcessConfigMutation,
-  useGetProcessConfigsQuery,
   useCreateProcessConfigMutation,
   useDuplicateProcessConfigMutation,
   useExportExecutionResultsCsvMutation,
@@ -613,4 +604,5 @@ export const {
   useGetDebugInfosQuery,
   useGetAutomaticProcessConfigsQuery,
   useGetAutomaticProcessConfigsHistoryQuery,
+  useGetAutomaticProcessExecutionsQuery,
 } = injectedRtkApi;

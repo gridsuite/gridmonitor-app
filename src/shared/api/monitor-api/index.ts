@@ -10,10 +10,10 @@ export * from './result-subtypes';
 export { downloadExecutionResultsCsv } from './download-execution-results';
 export {
     useCancelProcessMutation,
-    useGetProcessConfigsQuery,
     useGetProcessConfigQuery,
     useGetAutomaticProcessConfigsQuery,
     useGetAutomaticProcessConfigsHistoryQuery,
+    useGetAutomaticProcessExecutionsQuery,
     useGetStepsInfosQuery,
     useGetProcessExecutionsQuery,
     useExecuteProcessMutation,

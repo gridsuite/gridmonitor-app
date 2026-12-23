@@ -11,6 +11,9 @@ import type { AppDispatch } from '../../../app/store/store';
 
 export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
     endpoints: {
+        getAutomaticProcessExecutions: {
+            providesTags: [{ type: MonitorTags.AutomaticProcessExecutions, id: 'LIST' }],
+        },
         getProcessExecutions: {
             providesTags: [{ type: MonitorTags.ProcessExecutions, id: 'LIST' }],
         },
@@ -21,13 +24,17 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
         },
         cancelProcess: {
             invalidatesTags: (_result, _error, { executionId }) => [
+                { type: MonitorTags.AutomaticProcessExecutions, id: 'LIST' },
                 { type: MonitorTags.ProcessExecutions, id: 'LIST' },
                 { type: MonitorTags.ProcessExecution, id: executionId },
                 { type: MonitorTags.ProcessExecutionSteps, id: executionId },
             ],
         },
         deleteExecution: {
-            invalidatesTags: [{ type: MonitorTags.ProcessExecutions, id: 'LIST' }],
+            invalidatesTags: [
+                { type: MonitorTags.AutomaticProcessExecutions, id: 'LIST' },
+                { type: MonitorTags.ProcessExecutions, id: 'LIST' },
+            ],
         },
         getStepsInfos: {
             providesTags: (_result, _error, queryArg) => [
@@ -82,6 +89,9 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
         },
     },
 });
+
+export const invalidateAutomaticProcessExecutionsLists = (dispatch: AppDispatch) =>
+    dispatch(monitorApi.util.invalidateTags([{ type: MonitorTags.AutomaticProcessExecutions, id: 'LIST' }]));
 
 export const invalidateProcessExecutionsLists = (dispatch: AppDispatch) =>
     dispatch(monitorApi.util.invalidateTags([{ type: MonitorTags.ProcessExecutions, id: 'LIST' }]));

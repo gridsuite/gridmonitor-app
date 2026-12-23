@@ -26,11 +26,13 @@ it('renders the authenticated home route', async () => {
     server.use(
         http.get('*/config/v1/applications/*/parameters/:name', ({ params }) =>
             HttpResponse.json({ name: params.name, value: 'false' })
-        )
+        ),
+        http.get('*/v1/automatic-executions', () => HttpResponse.json([]))
     );
 
     renderWithProviders(<App />);
 
-    expect(await screen.findByRole('heading', { name: 'Connected' })).toBeVisible();
+    expect(await screen.findByText('No process executions found.')).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Automatic process execution history' })).toBeVisible();
     expect(screen.getByRole('switch', { name: 'Configuration mode' })).not.toBeChecked();
 });
