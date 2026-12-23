@@ -114,7 +114,7 @@ Each WebSocket invalidates only its associated queries (config or monitor). Unta
 
 **Important:** When adding a new WebSocket connection, update `useGlobalInvalidationListener` to handle its associated tags.
 
-Only the Backend notifications are allowed to invalidate Quries. 
+Only the backend notifications are allowed to invalidate queries. 
 
 ## License Headers and Dependencies Checking
 
