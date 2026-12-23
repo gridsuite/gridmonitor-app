@@ -65,7 +65,10 @@ export function ChangeAutomaticProcessConfigDialog({
     const handleConfirm = async () => {
         const uuid = getValues().processConfig?.[0]?.id;
         if (!uuid) return;
-        await updateAutomaticProcessConfig({ processType, automaticProcessConfigUpdateRequest: { configUuid: uuid } }).unwrap();
+        await updateAutomaticProcessConfig({
+            processType,
+            automaticProcessConfigUpdateRequest: { configUuid: uuid },
+        }).unwrap();
         handleClose();
     };
 
