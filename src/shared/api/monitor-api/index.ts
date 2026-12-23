@@ -10,7 +10,6 @@ export * from './result-subtypes';
 export { downloadExecutionResultsCsv } from './download-execution-results';
 export {
     useCancelProcessMutation,
-    useGetProcessConfigsQuery,
     useGetProcessConfigQuery,
     useGetAutomaticProcessConfigsQuery,
     useGetAutomaticProcessConfigsHistoryQuery,
@@ -20,7 +19,7 @@ export {
     useUpdateAutomaticProcessConfigMutation,
     useGetExecutionQuery,
     useDeleteExecutionMutation,
-    useUpdateExecutionRetainedMutation,
+    useUpdateExecutionMutation,
     useGetExecutionResultsQuery,
     useGetExecutionReportsQuery,
     useGetExecutionReportsSeveritiesQuery,

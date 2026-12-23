@@ -26,14 +26,26 @@ const injectedRtkApi = api.injectEndpoints({
         method: "DELETE",
       }),
     }),
-    updateExecutionRetained: build.mutation<
-      UpdateExecutionRetainedApiResponse,
-      UpdateExecutionRetainedApiArg
+    getExecution: build.query<GetExecutionApiResponse, GetExecutionApiArg>({
+      query: (queryArg) => ({ url: `/v1/executions/${queryArg.executionId}` }),
+    }),
+    updateExecution: build.mutation<
+      UpdateExecutionApiResponse,
+      UpdateExecutionApiArg
     >({
       query: (queryArg) => ({
-        url: `/v1/executions/${queryArg.executionId}/retained`,
+        url: `/v1/executions/${queryArg.executionId}`,
         method: "PUT",
-        body: queryArg.body,
+        body: queryArg.updateExecutionRequest,
+      }),
+    }),
+    deleteExecution: build.mutation<
+      DeleteExecutionApiResponse,
+      DeleteExecutionApiArg
+    >({
+      query: (queryArg) => ({
+        url: `/v1/executions/${queryArg.executionId}`,
+        method: "DELETE",
       }),
     }),
     updateAutomaticProcessConfig: build.mutation<
@@ -43,18 +55,7 @@ const injectedRtkApi = api.injectEndpoints({
       query: (queryArg) => ({
         url: `/v1/automatic-process-configs/${queryArg.processType}`,
         method: "PUT",
-        body: queryArg.body,
-      }),
-    }),
-    getProcessConfigs: build.query<
-      GetProcessConfigsApiResponse,
-      GetProcessConfigsApiArg
-    >({
-      query: (queryArg) => ({
-        url: `/v1/process-configs`,
-        params: {
-          processType: queryArg.processType,
-        },
+        body: queryArg.automaticProcessConfigUpdateRequest,
       }),
     }),
     createProcessConfig: build.mutation<
@@ -145,18 +146,6 @@ const injectedRtkApi = api.injectEndpoints({
       GetProcessExecutionsApiArg
     >({
       query: () => ({ url: `/v1/executions` }),
-    }),
-    getExecution: build.query<GetExecutionApiResponse, GetExecutionApiArg>({
-      query: (queryArg) => ({ url: `/v1/executions/${queryArg.executionId}` }),
-    }),
-    deleteExecution: build.mutation<
-      DeleteExecutionApiResponse,
-      DeleteExecutionApiArg
-    >({
-      query: (queryArg) => ({
-        url: `/v1/executions/${queryArg.executionId}`,
-        method: "DELETE",
-      }),
     }),
     getStepsInfos: build.query<GetStepsInfosApiResponse, GetStepsInfosApiArg>({
       query: (queryArg) => ({
@@ -263,23 +252,27 @@ export type DeleteProcessConfigApiArg = {
   /** process config UUID */
   uuid: string;
 };
-export type UpdateExecutionRetainedApiResponse = unknown;
-export type UpdateExecutionRetainedApiArg = {
+export type GetExecutionApiResponse =
+  /** status 200 The process execution */ ProcessExecution;
+export type GetExecutionApiArg = {
   /** Execution UUID */
   executionId: string;
-  body: string;
+};
+export type UpdateExecutionApiResponse = unknown;
+export type UpdateExecutionApiArg = {
+  /** Execution UUID */
+  executionId: string;
+  updateExecutionRequest: UpdateExecutionRequest;
+};
+export type DeleteExecutionApiResponse = unknown;
+export type DeleteExecutionApiArg = {
+  executionId: string;
 };
 export type UpdateAutomaticProcessConfigApiResponse = unknown;
 export type UpdateAutomaticProcessConfigApiArg = {
   /** process type */
   processType: ProcessType;
-  body: string;
-};
-export type GetProcessConfigsApiResponse =
-  /** status 200 The process configs of the given type were returned */ PersistedProcessConfig[];
-export type GetProcessConfigsApiArg = {
-  /** Process type */
-  processType: ProcessType;
+  automaticProcessConfigUpdateRequest: AutomaticProcessConfigUpdateRequest;
 };
 export type CreateProcessConfigApiResponse =
   /** status 200 process config was created */ string;
@@ -339,16 +332,6 @@ export type CompareProcessConfigsApiArg = {
 export type GetProcessExecutionsApiResponse =
   /** status 200 The process executions */ ProcessExecution[];
 export type GetProcessExecutionsApiArg = void;
-export type GetExecutionApiResponse =
-  /** status 200 The process execution */ ProcessExecution;
-export type GetExecutionApiArg = {
-  /** Execution UUID */
-  executionId: string;
-};
-export type DeleteExecutionApiResponse = unknown;
-export type DeleteExecutionApiArg = {
-  executionId: string;
-};
 export type GetStepsInfosApiResponse =
   /** status 200 The execution steps statuses */ ProcessExecutionStep[];
 export type GetStepsInfosApiArg = {
@@ -463,6 +446,30 @@ export type PersistedProcessConfig = {
   processConfig?:
     LoadFlowConfig | PccMinConfig | SecurityAnalysisConfig | ShortCircuitConfig;
 };
+export type ProcessExecution = {
+  id: string;
+  type: string;
+  caseUuid: string;
+  caseName: string;
+  processConfigId: string;
+  status: ProcessStatus;
+  triggerType: ProcessExecutionTriggerType;
+  executionEnvName: string;
+  scheduledAt?: string;
+  startedAt?: string;
+  completedAt?: string;
+  reportId?: string;
+  userId: string;
+  userIdentity?: string;
+  isDebug?: boolean;
+  retained?: boolean;
+};
+export type UpdateExecutionRequest = {
+  retained?: boolean;
+};
+export type AutomaticProcessConfigUpdateRequest = {
+  configUuid?: string;
+};
 export type CsvExportRequest = {
   headers?: string[];
   enumValueTranslations?: {
@@ -487,24 +494,6 @@ export type ProcessConfigComparison = {
   identical?: boolean;
   differences?: ProcessConfigFieldComparison[];
 };
-export type ProcessExecution = {
-  id: string;
-  type: string;
-  caseUuid: string;
-  caseName: string;
-  processConfigId: string;
-  status: ProcessStatus;
-  triggerType: ProcessExecutionTriggerType;
-  executionEnvName: string;
-  scheduledAt?: string;
-  startedAt?: string;
-  completedAt?: string;
-  reportId?: string;
-  userId: string;
-  userIdentity?: string;
-  isDebug?: boolean;
-  retained?: boolean;
-};
 export type ProcessExecutionStep = {
   id: string;
   stepType: string;
@@ -521,7 +510,7 @@ export type Report = {
   message?: string;
   severity?: Severity;
   depth?: number;
-  subReports?: any[];
+  subReports?: Report[];
 };
 export type ReportLog = {
   message?: string;
@@ -546,12 +535,6 @@ export type AutomaticProcessConfigInfos = {
   changedAt?: string;
   changedBy?: string;
 };
-export enum ProcessType {
-  SecurityAnalysis = "SECURITY_ANALYSIS",
-  Loadflow = "LOADFLOW",
-  ShortCircuit = "SHORT_CIRCUIT",
-  PccMin = "PCC_MIN",
-}
 export enum ProcessStatus {
   Scheduled = "SCHEDULED",
   Running = "RUNNING",
@@ -563,6 +546,12 @@ export enum ProcessStatus {
 export enum ProcessExecutionTriggerType {
   Manual = "MANUAL",
   Auto = "AUTO",
+}
+export enum ProcessType {
+  SecurityAnalysis = "SECURITY_ANALYSIS",
+  Loadflow = "LOADFLOW",
+  ShortCircuit = "SHORT_CIRCUIT",
+  PccMin = "PCC_MIN",
 }
 export enum StepStatus {
   Scheduled = "SCHEDULED",
@@ -591,9 +580,10 @@ export const {
   useGetProcessConfigQuery,
   useUpdateProcessConfigMutation,
   useDeleteProcessConfigMutation,
-  useUpdateExecutionRetainedMutation,
+  useGetExecutionQuery,
+  useUpdateExecutionMutation,
+  useDeleteExecutionMutation,
   useUpdateAutomaticProcessConfigMutation,
-  useGetProcessConfigsQuery,
   useCreateProcessConfigMutation,
   useDuplicateProcessConfigMutation,
   useExportExecutionResultsCsvMutation,
@@ -602,8 +592,6 @@ export const {
   useGetProcessConfigsMetadataQuery,
   useCompareProcessConfigsQuery,
   useGetProcessExecutionsQuery,
-  useGetExecutionQuery,
-  useDeleteExecutionMutation,
   useGetStepsInfosQuery,
   useGetExecutionResultsQuery,
   useGetExecutionReportsQuery,

@@ -6,15 +6,15 @@
  */
 
 import { useCallback } from 'react';
-import { useUpdateExecutionRetainedMutation } from 'shared/api/monitor-api';
+import { useUpdateExecutionMutation } from 'shared/api/monitor-api';
 
 export function useRetainExecution() {
-    const [updateExecutionRetainedMutation, mutationResult] = useUpdateExecutionRetainedMutation();
+    const [updateExecutionMutation, mutationResult] = useUpdateExecutionMutation();
 
     const updateRetained = useCallback(
-        async (executionId: string, retained: string) =>
-            updateExecutionRetainedMutation({ executionId, body: retained }).unwrap(),
-        [updateExecutionRetainedMutation]
+        async (executionId: string, retained: boolean) =>
+            updateExecutionMutation({ executionId, updateExecutionRequest: { retained } }).unwrap(),
+        [updateExecutionMutation]
     );
 
     return {
