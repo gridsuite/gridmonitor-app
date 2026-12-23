@@ -9,6 +9,7 @@ import { renderHook } from '@testing-library/react';
 import { NotificationsUrlKeys, useNotificationsListener } from '@gridsuite/commons-ui';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+    invalidateAutomaticProcessExecutionsLists,
     invalidateProcessExecutionReports,
     invalidateProcessExecutionReportsSeverities,
     invalidateProcessExecution,
@@ -23,6 +24,7 @@ vi.mock('shared/api/monitor-api', async (importOriginal) => {
 
     return {
         ...actual,
+        invalidateAutomaticProcessExecutionsLists: vi.fn(),
         invalidateProcessExecutionsLists: vi.fn(),
         invalidateProcessExecutionReports: vi.fn(),
         invalidateProcessExecutionReportsSeverities: vi.fn(),
@@ -76,6 +78,21 @@ describe('useProcessInvalidationListener', () => {
         } as MessageEvent);
 
         expect(invalidateProcessExecutionsLists).toHaveBeenCalledTimes(1);
+    });
+
+    it('invalidates automatic process execution lists when receiving a matching update type', () => {
+        const { wrapper } = createTestContext();
+
+        renderHook(() => useMonitorDataInvalidationsListener(), { wrapper });
+
+        listenerCallbackMessage?.({
+            data: JSON.stringify({
+                headers: { updateType: 'PROCESS_EXECUTION_UPDATED' },
+            }),
+        } as MessageEvent);
+
+        expect(invalidateAutomaticProcessExecutionsLists).toHaveBeenCalledTimes(1);
+        expect(invalidateAutomaticProcessExecutionsLists).toHaveBeenCalledWith(expect.anything());
     });
 
     it('invalidates a process execution when receiving an execution update with executionId', () => {
