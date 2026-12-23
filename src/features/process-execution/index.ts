@@ -13,3 +13,4 @@ export { ProcessExecutionLogs } from './logs/ProcessExecutionLogs';
 export { processExecutionListReducer } from './list/store/process-execution-list.slice';
 export { processLogsReducer } from './logs/store/process-logs.slice';
 export { processExecutionResultReducer } from './results/store/process-execution-result.slice';
+export { AutomaticProcessExecutionList } from './list/AutomaticProcessExecutionList';
