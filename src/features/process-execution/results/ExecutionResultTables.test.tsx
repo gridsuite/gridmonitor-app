@@ -7,7 +7,12 @@
 
 import { screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { RunningStatus } from '@gridsuite/commons-ui';
+import {
+    LimitViolationResultProps,
+    RunningStatus,
+    SecurityAnalysisResultNmkProps,
+    ShortCircuitAnalysisResultViewProps,
+} from '@gridsuite/commons-ui';
 import { ProcessStatus } from 'shared/api/monitor-api';
 import { renderWithProviders } from 'test-utils/render-with-providers';
 import { LoadFlowExecutionResultTable } from './LoadFlowExecutionResult';
@@ -30,19 +35,22 @@ vi.mock('@gridsuite/commons-ui', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@gridsuite/commons-ui')>();
     return {
         ...actual,
-        LimitViolationResult: ({ result, computationStatus }: any) => (
+        LimitViolationResult: ({ result, computationStatus }: Partial<LimitViolationResultProps>) => (
             <div data-testid="load-flow-view">
                 {result?.[0]?.subjectId}:{computationStatus}
             </div>
         ),
-        SecurityAnalysisResultNmk: ({ result, securityAnalysisStatus }: any) => (
+        SecurityAnalysisResultNmk: ({ result, securityAnalysisStatus }: Partial<SecurityAnalysisResultNmkProps>) => (
             <div data-testid="security-analysis-view">
                 {result?.content?.length}:{securityAnalysisStatus}
             </div>
         ),
-        ShortCircuitAnalysisResultView: ({ result, analysisStatus }: any) => (
+        ShortCircuitAnalysisResultView: ({
+            result,
+            computationStatus,
+        }: Partial<ShortCircuitAnalysisResultViewProps>) => (
             <div data-testid="short-circuit-view">
-                {result?.[0]?.id}:{analysisStatus}
+                {result?.[0]?.fault?.id}:{computationStatus}
             </div>
         ),
         useSnackMessage: () => ({ snackError: vi.fn() }),
@@ -79,7 +87,7 @@ describe('execution result tables', () => {
 
     it('shows short-circuit results and marks a completed execution as successful', () => {
         shortCircuitResults.mockReturnValue({
-            result: { content: [{ id: 'BUS_1' }], totalElements: 1 },
+            result: { content: [{ fault: { id: 'BUS_1' } }], totalElements: 1 },
             isError: false,
             isFetching: false,
         });

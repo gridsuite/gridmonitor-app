@@ -83,6 +83,6 @@ describe('ChangeAutomaticProcessConfigDialog', () => {
         fireEvent.click(screen.getByRole('button', { name: 'confirm' }));
 
         await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
-        expect(receivedBody).toBe('config_UUID');
+        expect(receivedBody).toBe(JSON.stringify({ configUuid: 'config_UUID' }));
     });
 });

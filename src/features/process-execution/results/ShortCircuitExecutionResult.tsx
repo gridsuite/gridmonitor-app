@@ -7,10 +7,10 @@
 
 import { useCallback, useMemo } from 'react';
 import {
+    getShortCircuitResultColumns,
     ManagedExportCsvButton,
     mappingTabs,
     RunningStatus,
-    SHORTCIRCUIT_ANALYSIS_RESULT_SORT_STORE,
     ShortCircuitAnalysisResultView,
     ShortCircuitAnalysisType,
     snackWithFallback,
@@ -48,8 +48,7 @@ export function ShortCircuitExecutionResultTable({
     const { snackError } = useSnackMessage();
     const sort = useAppSelector(
         (state) =>
-            state.processExecutionResult.tableSort[SHORTCIRCUIT_ANALYSIS_RESULT_SORT_STORE]?.[FILTER_TAB] ??
-            EMPTY_RESULT_SORT
+            state.processExecutionResult.tableSort[TableType.ShortcircuitAnalysis]?.[FILTER_TAB] ?? EMPTY_RESULT_SORT
     );
     const filters = useAppSelector(
         (state) =>
@@ -98,6 +97,15 @@ export function ShortCircuitExecutionResultTable({
             snackWithFallback(snackError, error, { headerId: 'processExecution.results.sc.csvDownloadError' });
         },
         [snackError]
+    );
+
+    const columnDefs = getShortCircuitResultColumns(
+        intl,
+        ShortCircuitAnalysisType.ALL_BUSES,
+        TableType.ShortcircuitAnalysis,
+        TableType.ShortcircuitAnalysis,
+        FILTER_ENUMS,
+        undefined
     );
 
     return (
@@ -149,11 +157,11 @@ export function ShortCircuitExecutionResultTable({
                 >
                     <ShortCircuitAnalysisResultView
                         result={rows}
+                        columnDefs={columnDefs}
                         analysisType={ShortCircuitAnalysisType.ALL_BUSES}
                         isFetching={isFetching}
-                        filterEnums={FILTER_ENUMS}
-                        columnFilters={filters}
-                        analysisStatus={
+                        hasColumnFilters={filters?.length > 0}
+                        computationStatus={
                             isError || executionStatus === ProcessStatus.Failed
                                 ? RunningStatus.FAILED
                                 : RunningStatus.SUCCEED
