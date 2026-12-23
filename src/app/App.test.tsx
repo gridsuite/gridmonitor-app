@@ -33,6 +33,6 @@ it('renders the authenticated home route', async () => {
     renderWithProviders(<App />);
 
     expect(await screen.findByText('No process executions found.')).toBeVisible();
-    expect(screen.getByText('Process execution history')).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Automatic process execution history' })).toBeVisible();
     expect(screen.getByRole('switch', { name: 'Configuration mode' })).not.toBeChecked();
 });
