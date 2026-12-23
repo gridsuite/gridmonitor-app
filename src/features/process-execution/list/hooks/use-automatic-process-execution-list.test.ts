@@ -7,7 +7,12 @@
 
 import { renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { ProcessExecutionTriggerType, ProcessStatus, type ProcessExecution } from '../../../../shared/api/monitor-api';
+import {
+    type ProcessExecution,
+    ProcessExecutionTriggerType,
+    ProcessStatus,
+    ProcessType,
+} from '../../../../shared/api/monitor-api';
 import { mapStepsInfos, useAutomaticProcessExecutionList } from './use-automatic-process-execution-list';
 
 const { getExecutions } = vi.hoisted(() => ({ getExecutions: vi.fn() }));
@@ -19,7 +24,7 @@ vi.mock('../../../../shared/api/monitor-api', async (importOriginal) => ({
 
 const execution: ProcessExecution = {
     id: 'execution-1',
-    type: 'SECURITY_ANALYSIS',
+    type: ProcessType.SecurityAnalysis,
     caseName: 'case1',
     status: ProcessStatus.Failed,
     triggerType: ProcessExecutionTriggerType.Auto,

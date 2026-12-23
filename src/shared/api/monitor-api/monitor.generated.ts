@@ -457,7 +457,7 @@ export type PersistedProcessConfig = {
 };
 export type ProcessExecution = {
   id: string;
-  type: string;
+  type: ProcessType;
   caseUuid: string;
   caseName: string;
   processConfigId: string;
@@ -544,6 +544,12 @@ export type AutomaticProcessConfigInfos = {
   changedAt?: string;
   changedBy?: string;
 };
+export enum ProcessType {
+  SecurityAnalysis = "SECURITY_ANALYSIS",
+  Loadflow = "LOADFLOW",
+  ShortCircuit = "SHORT_CIRCUIT",
+  PccMin = "PCC_MIN",
+}
 export enum ProcessStatus {
   Scheduled = "SCHEDULED",
   Running = "RUNNING",
@@ -555,12 +561,6 @@ export enum ProcessStatus {
 export enum ProcessExecutionTriggerType {
   Manual = "MANUAL",
   Auto = "AUTO",
-}
-export enum ProcessType {
-  SecurityAnalysis = "SECURITY_ANALYSIS",
-  Loadflow = "LOADFLOW",
-  ShortCircuit = "SHORT_CIRCUIT",
-  PccMin = "PCC_MIN",
 }
 export enum StepStatus {
   Scheduled = "SCHEDULED",
