@@ -16,6 +16,7 @@
     "RUN_SC_COMPUTATION": "Simulate",
     "RUN_SA_COMPUTATION": "Simulate",
     "RUN_LF_COMPUTATION": "Simulate",
+    "RUN_PCC_MIN_COMPUTATION": "Simulate",
 
     "ACTIVE_POWER": "Active power",
     "APPARENT_POWER": "Apparent power",

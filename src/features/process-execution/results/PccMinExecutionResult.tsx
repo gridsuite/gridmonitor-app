@@ -7,6 +7,7 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import {
+    getPccMinResultColumns,
     ManagedExportCsvButton,
     PccMinResultView,
     RunningStatus,
@@ -16,17 +17,18 @@ import {
 } from '@gridsuite/commons-ui';
 import { Box } from '@mui/material';
 import { useIntl } from 'react-intl';
-import type { ColDef, GridReadyEvent } from 'ag-grid-community';
+import type { GridReadyEvent } from 'ag-grid-community';
 import { downloadExecutionResultsCsv, ProcessStatus } from 'shared/api/monitor-api';
 import { PCC_MIN_RESULT_TYPE } from 'shared/api/monitor-api/result-subtypes';
 import { usePccMinExecutionResults } from './hooks/use-execution-results';
 import { useResultPagination } from './hooks/use-result-pagination';
-import { EMPTY_RESULT_FILTERS, EMPTY_RESULT_SORT, makeResultFilterColumn } from './result-column-filters';
+import { EMPTY_RESULT_FILTERS, EMPTY_RESULT_SORT } from './result-column-filters';
 import { preparePccMinQuery, serializeResultQuery } from './result-query-adapters';
 import { useAppSelector } from '../../../app/store/hooks';
 import { ExecutionResultProvider } from './ExecutionResultProvider';
 
-const COLUMN_FIELDS = ['busId', 'voltageLevelId', 'limitingEquipment', 'pccMinTri', 'iccMinTri', 'r', 'x'];
+// commons-ui uses this tab internally but does not export its identifier.
+const PCC_MIN_RESULTS_TAB = 'pccMinResults';
 const noopGridReady = (_event: GridReadyEvent) => undefined;
 
 export function PccMinExecutionResultTable({
@@ -39,10 +41,10 @@ export function PccMinExecutionResultTable({
     const [isCsvButtonDisabled, setIsCsvButtonDisabled] = useState(true);
     const filters = useAppSelector(
         (state) =>
-            state.processExecutionResult.tableFilters[TableType.PccMin]?.[PCC_MIN_RESULT_TYPE] ?? EMPTY_RESULT_FILTERS
+            state.processExecutionResult.tableFilters[TableType.PccMin]?.[PCC_MIN_RESULTS_TAB] ?? EMPTY_RESULT_FILTERS
     );
     const sort = useAppSelector(
-        (state) => state.processExecutionResult.tableSort[TableType.PccMin]?.[PCC_MIN_RESULT_TYPE] ?? EMPTY_RESULT_SORT
+        (state) => state.processExecutionResult.tableSort[TableType.PccMin]?.[PCC_MIN_RESULTS_TAB] ?? EMPTY_RESULT_SORT
     );
     const query = useMemo(() => preparePccMinQuery(filters, sort), [filters, sort]);
     const { page, rowsPerPage, setPage, setRowsPerPage } = useResultPagination(
@@ -53,19 +55,7 @@ export function PccMinExecutionResultTable({
         size: rowsPerPage,
         ...query,
     });
-    const columns = useMemo<ColDef[]>(
-        () =>
-            COLUMN_FIELDS.map((field) =>
-                makeResultFilterColumn(
-                    field,
-                    intl.formatMessage({ id: `processExecution.results.column.${field}`, defaultMessage: field }),
-                    TableType.PccMin,
-                    PCC_MIN_RESULT_TYPE,
-                    intl
-                )
-            ),
-        [intl]
-    );
+    const columns = useMemo(() => getPccMinResultColumns(intl, TableType.PccMin, TableType.PccMin, undefined), [intl]);
 
     const exportCsv = useCallback(async () => {
         await downloadExecutionResultsCsv({
