@@ -19,6 +19,7 @@ vi.mock('shared/api/monitor-api', async (importOriginal) => {
             Loadflow: 'LOADFLOW',
             SecurityAnalysis: 'SECURITY_ANALYSIS',
             ShortCircuit: 'SHORT_CIRCUIT',
+            PccMin: 'PCC_MIN',
         },
     };
 });
@@ -33,11 +34,16 @@ vi.mock('./ShortCircuitExecutionResult', () => ({
     ShortCircuitExecutionResultTable: () => <div data-testid="short-circuit-result" />,
 }));
 
+vi.mock('./PccMinExecutionResult', () => ({
+    PccMinExecutionResultTable: () => <div data-testid="pcc-min-result" />,
+}));
+
 describe('ExecutionResultPanel', () => {
     it.each([
         [ProcessType.Loadflow, 'loadflow-result'],
         [ProcessType.SecurityAnalysis, 'security-analysis-result'],
         [ProcessType.ShortCircuit, 'short-circuit-result'],
+        [ProcessType.PccMin, 'pcc-min-result'],
     ])('renders the dedicated result component for %s', (processType, testId) => {
         renderWithProviders(
             <ExecutionResultPanel

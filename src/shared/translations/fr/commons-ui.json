@@ -30,7 +30,13 @@
     "muiTablePaginationLabelRowsPerPageAllBusesSCA": "Défauts par page : ",
 
     "IDNode": "Nœud électrique",
+    "Bus": "Nœud électrique",
     "busVoltageLevel": "Poste",
+    "Contingency": "Aléa",
+    "PccMinTri": "Pcc min (MVA)",
+    "IccMinTri": "Icc min (kA)",
+    "rOhm": "R (Ω)",
+    "xOhm": "X (Ω)",
     "Type": "Type",
     "Feeders": "Départs",
     "IscKA": "Icc (kA)",

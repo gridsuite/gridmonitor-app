@@ -5,7 +5,13 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { type FilterConfig, type SortConfig, FROM_COLUMN_TO_FIELD, convertFilterValues } from '@gridsuite/commons-ui';
+import {
+    type FilterConfig,
+    type SortConfig,
+    FROM_COLUMN_TO_FIELD,
+    FROM_COLUMN_TO_FIELD_PCC_MIN,
+    convertFilterValues,
+} from '@gridsuite/commons-ui';
 import type { IntlShape } from 'react-intl';
 import {
     SECURITY_ANALYSIS_RESULT_TYPES,
@@ -114,6 +120,10 @@ export function prepareShortCircuitQuery(filters: FilterConfig[], sort: SortConf
         };
     });
     return mapQuery(convertedFilters, sort, FROM_COLUMN_TO_FIELD);
+}
+
+export function preparePccMinQuery(filters: FilterConfig[], sort: SortConfig[]) {
+    return mapQuery(filters, sort, FROM_COLUMN_TO_FIELD_PCC_MIN);
 }
 
 export function prepareSecurityAnalysisQuery(
