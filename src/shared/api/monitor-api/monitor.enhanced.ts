@@ -22,20 +22,6 @@ export const monitorApi = monitorGeneratedApi.enhanceEndpoints({
                 { type: MonitorTags.ProcessExecution, id: queryArg.executionId },
             ],
         },
-        cancelProcess: {
-            invalidatesTags: (_result, _error, { executionId }) => [
-                { type: MonitorTags.AutomaticProcessExecutions, id: 'LIST' },
-                { type: MonitorTags.ProcessExecutions, id: 'LIST' },
-                { type: MonitorTags.ProcessExecution, id: executionId },
-                { type: MonitorTags.ProcessExecutionSteps, id: executionId },
-            ],
-        },
-        deleteExecution: {
-            invalidatesTags: [
-                { type: MonitorTags.AutomaticProcessExecutions, id: 'LIST' },
-                { type: MonitorTags.ProcessExecutions, id: 'LIST' },
-            ],
-        },
         getStepsInfos: {
             providesTags: (_result, _error, queryArg) => [
                 { type: MonitorTags.ProcessExecutionSteps, id: queryArg.executionId },
