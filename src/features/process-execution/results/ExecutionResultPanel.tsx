@@ -14,7 +14,7 @@ import { ShortCircuitExecutionResultTable } from './ShortCircuitExecutionResult'
 
 export interface ExecutionResultPanelProps {
     executionId: string;
-    processType: string;
+    processType: ProcessType;
     executionStatus: ProcessStatus;
 }
 
