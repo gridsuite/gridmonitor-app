@@ -32,9 +32,6 @@ const TEXT_FIELDS = new Set([
     'side',
     'status',
     'limitType',
-    'busId',
-    'voltageLevelId',
-    'limitingEquipment',
 ]);
 const ENUM_OPTIONS: Record<string, string[]> = {
     side: ['ONE', 'TWO', 'THREE'],
