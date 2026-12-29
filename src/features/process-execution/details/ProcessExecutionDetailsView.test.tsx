@@ -12,10 +12,11 @@ import { IntlProvider, useIntl } from 'react-intl';
 import { Route, Routes } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-    ProcessStatus,
-    StepStatus,
     type ProcessExecution,
     ProcessExecutionTriggerType,
+    ProcessStatus,
+    ProcessType,
+    StepStatus,
 } from '../../../shared/api/monitor-api';
 import { renderWithProviders } from '../../../test-utils/render-with-providers';
 import { ProcessExecutionDetailsView } from './ProcessExecutionDetailsView';
@@ -46,7 +47,7 @@ class ResizeObserverMock {
 
 const execution: ProcessExecution = {
     id: 'execution-1',
-    type: 'LOADFLOW',
+    type: ProcessType.Loadflow,
     caseUuid: 'case-1',
     caseName: 'Test case',
     processConfigId: 'process-config-1',
