@@ -13,6 +13,14 @@ import { renderWithProviders } from '../../../test-utils/render-with-providers';
 import { APP_PATHS } from '../../router/paths';
 
 describe('ConfigurationModeToggle', () => {
+    it('uses medium 14px subtitle typography for the switch label', () => {
+        renderWithProviders(<ConfigurationModeToggle isConfigurationMode />);
+
+        const label = screen.getByText('Configuration mode');
+        expect(label).toHaveClass('MuiTypography-subtitle2');
+        expect(label).toHaveStyle({ fontSize: '0.875rem', fontWeight: '500' });
+    });
+
     it.each([false, true])('reflects configuration mode %s', (isConfigurationMode) => {
         renderWithProviders(<ConfigurationModeToggle isConfigurationMode={isConfigurationMode} />);
         expect(screen.getByRole('switch', { name: 'Configuration mode' })).toHaveProperty(

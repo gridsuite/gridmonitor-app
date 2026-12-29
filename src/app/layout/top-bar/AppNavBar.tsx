@@ -32,7 +32,7 @@ function TabLabel({ icon, label }: { readonly icon: ReactNode; readonly label: s
         <Tooltip title={label} disableHoverListener={!isXs} disableFocusListener={!isXs} disableTouchListener={!isXs}>
             <Box sx={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 1 }}>
                 {icon}
-                <Typography sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                <Typography variant="subtitle2" sx={{ display: { xs: 'none', sm: 'inline' } }}>
                     <span>{label}</span>
                 </Typography>
             </Box>
@@ -81,7 +81,7 @@ export function ExecuteButton() {
                     },
                 }}
             >
-                <Typography sx={{ display: { xs: 'none', sm: 'inline' } }}>
+                <Typography variant="subtitle2" sx={{ display: { xs: 'none', sm: 'inline' } }}>
                     <FormattedMessage id="topBar.executeProcess" />
                 </Typography>
             </Button>

@@ -59,6 +59,16 @@ describe('SettingsTabs', () => {
         expect(screen.getByRole('tab', { name: 'Launch history' })).toBeInTheDocument();
     });
 
+    it('uses medium 14px subtitle typography for tab labels', () => {
+        renderWithRouter(<SettingsTabs />, APP_PATHS.processConfig.root);
+
+        ['Configuration', 'Launch history'].forEach((label) => {
+            const typography = screen.getByText(label).closest('.MuiTypography-root');
+            expect(typography).toHaveClass('MuiTypography-subtitle2');
+            expect(typography).toHaveStyle({ fontSize: '0.875rem', fontWeight: '500' });
+        });
+    });
+
     it('marks the Configuration tab as selected when on the process-config path', () => {
         renderWithRouter(<SettingsTabs />, APP_PATHS.processConfig.root);
 
@@ -114,6 +124,14 @@ describe('ExecuteButton', () => {
         renderWithRouter(<ExecuteButton />, APP_PATHS.processConfig.root);
 
         expect(screen.getByRole('button', { name: /Execute process/i })).toBeInTheDocument();
+    });
+
+    it('uses medium 14px subtitle typography for the button label', () => {
+        renderWithRouter(<ExecuteButton />, APP_PATHS.processConfig.root);
+
+        const label = screen.getByText('Execute process');
+        expect(label).toHaveClass('MuiTypography-subtitle2');
+        expect(label).toHaveStyle({ fontSize: '0.875rem', fontWeight: '500' });
     });
 
     it('renders an "Execute process" button on the process base path', () => {
