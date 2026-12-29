@@ -2,6 +2,7 @@
     "SECURITY_ANALYSIS": "Analyse de sécurité",
     "LOADFLOW": "Calcul de répartition",
     "SHORT_CIRCUIT": "Calcul de court-circuit",
+    "PCC_MIN": "Pcc min N-1",
 
     "SCHEDULED": "Programmé",
     "RUNNING": "En cours",
@@ -15,6 +16,7 @@
     "RUN_SC_COMPUTATION": "Simulation",
     "RUN_SA_COMPUTATION": "Simulation",
     "RUN_LF_COMPUTATION": "Simulation",
+    "RUN_PCC_MIN_COMPUTATION": "Simulation",
 
     "ACTIVE_POWER": "Puissance active",
     "APPARENT_POWER": "Puissance apparente",

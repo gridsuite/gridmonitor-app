@@ -62,6 +62,7 @@
     "processExecution.results.column.violationType": "Violation type",
 
     "processExecution.results.lf.exportFileName": "Current violations",
+    "processExecution.results.pccMin.csvDownloadError": "An error occurred while exporting the Pcc min results",
     "processExecution.results.sa.constraintsFromContingencies": "Contingencies -> violations",
     "processExecution.results.sa.contingenciesFromConstraints": "Violations -> contingencies",
     "processExecution.results.sa.csvDownloadError": "An error occurred while exporting the security analysis results",
