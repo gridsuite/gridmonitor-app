@@ -30,7 +30,13 @@
     "muiTablePaginationLabelRowsPerPageAllBusesSCA": "Faults per page: ",
 
     "IDNode": "Bus",
+    "Bus": "Bus",
     "busVoltageLevel": "Voltage level",
+    "Contingency": "Contingency",
+    "PccMinTri": "Pcc min (MVA)",
+    "IccMinTri": "Icc min (kA)",
+    "rOhm": "R (Ω)",
+    "xOhm": "X (Ω)",
     "Type": "Type",
     "Feeders": "Feeders",
     "IscKA": "Isc (kA)",

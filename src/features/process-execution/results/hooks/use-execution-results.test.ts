@@ -19,6 +19,7 @@ import {
     useLoadFlowExecutionResults,
     useSecurityAnalysisExecutionResults,
     useShortCircuitExecutionResults,
+    usePccMinExecutionResults,
 } from './use-execution-results';
 
 const { getResults } = vi.hoisted(() => ({ getResults: vi.fn() }));
@@ -117,6 +118,24 @@ describe('calculation-specific execution result hooks', () => {
                 resultType: SHORT_CIRCUIT_RESULT_TYPES.AllBuses,
                 page: 0,
                 size: 25,
+                sort: undefined,
+                filters: undefined,
+            },
+            { skip: false }
+        );
+    });
+
+    it('requests PCC_MIN results with the PCC_MIN result type', () => {
+        mockResult({ content: [], totalElements: 0 });
+
+        renderHook(() => usePccMinExecutionResults('execution', true, { page: 1, size: 10 }));
+
+        expect(getResults).toHaveBeenCalledWith(
+            {
+                executionId: 'execution',
+                resultType: 'PCC_MIN',
+                page: 1,
+                size: 10,
                 sort: undefined,
                 filters: undefined,
             },

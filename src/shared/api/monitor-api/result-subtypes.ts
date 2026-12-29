@@ -21,4 +21,6 @@ export const SHORT_CIRCUIT_RESULT_TYPES = {
 
 export type ShortCircuitResultType = (typeof SHORT_CIRCUIT_RESULT_TYPES)[keyof typeof SHORT_CIRCUIT_RESULT_TYPES];
 
+export const PCC_MIN_RESULT_TYPE = 'PCC_MIN';
+
 export type MonitorResultSubtype = SecurityAnalysisResultType | ShortCircuitResultType | string;
