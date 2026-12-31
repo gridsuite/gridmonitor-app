@@ -5,7 +5,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
     getShortCircuitResultColumns,
     ManagedExportCsvButton,
@@ -18,8 +18,14 @@ import {
     useSnackMessage,
 } from '@gridsuite/commons-ui';
 import { Box } from '@mui/material';
-import { useIntl } from 'react-intl';
-import type { DisplayedColumnsChangedEvent, GridReadyEvent, RowDataUpdatedEvent } from 'ag-grid-community';
+import { IntlShape, useIntl } from 'react-intl';
+import type {
+    ColDef,
+    DisplayedColumnsChangedEvent,
+    GridApi,
+    GridReadyEvent,
+    RowDataUpdatedEvent,
+} from 'ag-grid-community';
 import { downloadExecutionResultsCsv, ProcessStatus } from 'shared/api/monitor-api';
 import { SHORT_CIRCUIT_RESULT_TYPES } from 'shared/api/monitor-api/result-subtypes';
 import { useShortCircuitExecutionResults } from './hooks/use-execution-results';
@@ -38,8 +44,44 @@ const FILTER_ENUMS = {
 };
 const noopGridReady = (_event: GridReadyEvent) => undefined;
 const noopRowDataUpdated = (_event: RowDataUpdatedEvent) => undefined;
-const noopDisplayedColumnsChanged = (_event: DisplayedColumnsChangedEvent) => undefined;
+// shared from study shortcircuit-analysis-result-tab.tsx
+const getDisplayedColumns = (gridApi: GridApi) => {
+    return (
+        (gridApi
+            ?.getColumnDefs()
+            ?.filter((col: ColDef) => !col.hide)
+            ?.map((col) => col.headerName) as string[]) ?? []
+    );
+};
+// shared from study /components/utils/contants.ts
+export enum BranchSide {
+    ONE = 'ONE',
+    TWO = 'TWO',
+}
+// extracted from study shortcircuit-analysis-result-tab.tsx
+const makeEnumValueTranslations = (intl: IntlShape) => {
+    const enumValuesToTranslate = [
+        // FaultType
+        'THREE_PHASE',
+        'SINGLE_PHASE',
+        // LimitViolationType
+        'ACTIVE_POWER',
+        'APPARENT_POWER',
+        'CURRENT',
+        'LOW_VOLTAGE',
+        'HIGH_VOLTAGE',
+        'LOW_SHORT_CIRCUIT_CURRENT',
+        'HIGH_SHORT_CIRCUIT_CURRENT',
+        'OTHER',
+        // BranchSide
+        BranchSide.ONE,
+        BranchSide.TWO,
+    ];
 
+    return Object.fromEntries(
+        enumValuesToTranslate.map((value) => [value, intl.formatMessage({ id: value, defaultMessage: value })])
+    );
+};
 export function ShortCircuitExecutionResultTable({
     executionId,
     executionStatus,
@@ -68,6 +110,14 @@ export function ShortCircuitExecutionResultTable({
     const count = result?.totalElements ?? 0;
     const isExportDisabled = isFetching || isError || rows.length === 0;
 
+    const [csvHeader, setCsvHeader] = useState<string[]>([]);
+    const handleDisplayedColumnsChanged = useCallback((event: DisplayedColumnsChangedEvent) => {
+        if (event?.api) {
+            setCsvHeader(getDisplayedColumns(event.api));
+        }
+    }, []);
+    const enumValueTranslations = useMemo(() => makeEnumValueTranslations(intl), [intl]);
+
     const exportCsv = useCallback(async () => {
         await downloadExecutionResultsCsv({
             executionId,
@@ -75,22 +125,12 @@ export function ShortCircuitExecutionResultTable({
             resultType: RESULT_TYPE,
             ...serializeResultQuery(query),
             csvExportRequest: {
-                headers: [
-                    'IDNode',
-                    'busVoltageLevel',
-                    'Type',
-                    'Feeders',
-                    'IscKA',
-                    'LimitType',
-                    'IscMinKA',
-                    'IscMaxKA',
-                    'PscMVA',
-                ],
-                enumValueTranslations: {},
+                headers: csvHeader,
+                enumValueTranslations,
                 language: intl.locale,
             },
         });
-    }, [executionId, intl.locale, query]);
+    }, [executionId, intl.locale, query, csvHeader, enumValueTranslations]);
 
     const handleExportError = useCallback(
         (error: unknown) => {
@@ -177,7 +217,7 @@ export function ShortCircuitExecutionResultTable({
                             },
                         }}
                         onRowDataUpdated={noopRowDataUpdated}
-                        onDisplayedColumnsChanged={noopDisplayedColumnsChanged}
+                        onDisplayedColumnsChanged={handleDisplayedColumnsChanged}
                         onGridReady={noopGridReady}
                     />
                 </Box>
